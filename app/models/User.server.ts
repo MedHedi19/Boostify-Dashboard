@@ -21,6 +21,9 @@ export interface IUser extends Document {
   certificatePaid?: boolean;
   certificatePaidAt?: Date | null;
   certificatePaidNote?: string | null;
+  empoweringPaid?: boolean;
+  empoweringPaidAt?: Date | null;
+  empoweringPaidNote?: string | null;
   domaine?: number;
   speciality?: number;
   payment?: {
@@ -111,6 +114,18 @@ const userSchema = new Schema<IUser>({
     default: null,
   },
   certificatePaidNote: {
+    type: String,
+    default: null,
+  },
+  empoweringPaid: {
+    type: Boolean,
+    default: false,
+  },
+  empoweringPaidAt: {
+    type: Date,
+    default: null,
+  },
+  empoweringPaidNote: {
     type: String,
     default: null,
   },

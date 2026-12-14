@@ -3,6 +3,7 @@ import { type RouteConfig, index, layout, route } from "@react-router/dev/routes
 export default [
   index("routes/home.tsx"),
   route("api/certificate-payment", "routes/api/certificate-payment.ts"),
+  route("api/empowering-payment", "routes/api/empowering-payment.ts"),
   route("api/quiz-results", "routes/api/quiz-results.ts"),
   route("api/quiz-results/toggle-validate", "routes/api/quiz-results.toggle-validate.ts"),
   layout("components/DashboardLayout.tsx", [
