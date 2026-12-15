@@ -1,0 +1,1416 @@
+{
+  "domains": [
+    {
+      "code": "F01",
+      "label": "Economia, gestão e comércio",
+      "specialties": [
+        {
+          "id": "F01-S001",
+          "label": "Ciências econômicas"
+        },
+        {
+          "id": "F01-S002",
+          "label": "Economia aplicada"
+        },
+        {
+          "id": "F01-S003",
+          "label": "Economia internacional"
+        },
+        {
+          "id": "F01-S004",
+          "label": "Economia quantitativa"
+        },
+        {
+          "id": "F01-S005",
+          "label": "Economia monetária"
+        },
+        {
+          "id": "F01-S006",
+          "label": "Economia do desenvolvimento"
+        },
+        {
+          "id": "F01-S007",
+          "label": "Economia digital"
+        },
+        {
+          "id": "F01-S008",
+          "label": "Econometria"
+        },
+        {
+          "id": "F01-S009",
+          "label": "Finanças"
+        },
+        {
+          "id": "F01-S010",
+          "label": "Finanças internacionais"
+        },
+        {
+          "id": "F01-S011",
+          "label": "Finanças corporativas"
+        },
+        {
+          "id": "F01-S012",
+          "label": "Bancos"
+        },
+        {
+          "id": "F01-S013",
+          "label": "Seguros"
+        },
+        {
+          "id": "F01-S014",
+          "label": "Contabilidade"
+        },
+        {
+          "id": "F01-S015",
+          "label": "Auditoria"
+        },
+        {
+          "id": "F01-S016",
+          "label": "Controle de gestão"
+        },
+        {
+          "id": "F01-S017",
+          "label": "Tributação"
+        },
+        {
+          "id": "F01-S018",
+          "label": "Gestão empresarial"
+        },
+        {
+          "id": "F01-S019",
+          "label": "Management"
+        },
+        {
+          "id": "F01-S020",
+          "label": "Empreendedorismo"
+        },
+        {
+          "id": "F01-S021",
+          "label": "Administração de empresas"
+        },
+        {
+          "id": "F01-S022",
+          "label": "Comércio internacional"
+        },
+        {
+          "id": "F01-S023",
+          "label": "Desenvolvimento de negócios"
+        },
+        {
+          "id": "F01-S024",
+          "label": "Gestão estratégica"
+        }
+      ]
+    },
+    {
+      "code": "F02",
+      "label": "Marketing, comunicação e comércio digital",
+      "specialties": [
+        {
+          "id": "F02-S001",
+          "label": "Marketing"
+        },
+        {
+          "id": "F02-S002",
+          "label": "Marketing estratégico"
+        },
+        {
+          "id": "F02-S003",
+          "label": "Marketing operacional"
+        },
+        {
+          "id": "F02-S004",
+          "label": "E-Marketing"
+        },
+        {
+          "id": "F02-S005",
+          "label": "Marketing digital"
+        },
+        {
+          "id": "F02-S006",
+          "label": "E-Marketing et Digital Strategy"
+        },
+        {
+          "id": "F02-S007",
+          "label": "Comunicação digital"
+        },
+        {
+          "id": "F02-S008",
+          "label": "Comunicação institucional"
+        },
+        {
+          "id": "F02-S009",
+          "label": "Publicidade"
+        },
+        {
+          "id": "F02-S010",
+          "label": "Gestão de marca"
+        },
+        {
+          "id": "F02-S011",
+          "label": "Marketing analytics"
+        },
+        {
+          "id": "F02-S012",
+          "label": "Neuromarketing"
+        },
+        {
+          "id": "F02-S013",
+          "label": "Growth Marketing"
+        },
+        {
+          "id": "F02-S014",
+          "label": "Marketing em mídias sociais"
+        },
+        {
+          "id": "F02-S015",
+          "label": "Marketing de conteúdo"
+        },
+        {
+          "id": "F02-S016",
+          "label": "SEO / SEA"
+        },
+        {
+          "id": "F02-S017",
+          "label": "Automação de marketing"
+        },
+        {
+          "id": "F02-S018",
+          "label": "Marketing de CRM"
+        },
+        {
+          "id": "F02-S019",
+          "label": "Relações públicas"
+        },
+        {
+          "id": "F02-S020",
+          "label": "Comunicação de eventos"
+        }
+      ]
+    },
+    {
+      "code": "F03",
+      "label": "E-Business e comércio eletrônico",
+      "specialties": [
+        {
+          "id": "F03-S001",
+          "label": "E-Business"
+        },
+        {
+          "id": "F03-S002",
+          "label": "E-Commerce"
+        },
+        {
+          "id": "F03-S003",
+          "label": "Digital Business"
+        },
+        {
+          "id": "F03-S004",
+          "label": "Gestão de e-commerce"
+        },
+        {
+          "id": "F03-S005",
+          "label": "Gestão de marketplaces"
+        },
+        {
+          "id": "F03-S006",
+          "label": "Comércio social"
+        },
+        {
+          "id": "F03-S007",
+          "label": "Comércio móvel"
+        },
+        {
+          "id": "F03-S008",
+          "label": "E-commerce internacional"
+        },
+        {
+          "id": "F03-S009",
+          "label": "Empreendedorismo digital"
+        },
+        {
+          "id": "F03-S010",
+          "label": "Gestão de vendas online"
+        },
+        {
+          "id": "F03-S011",
+          "label": "Comércio omnicanal"
+        },
+        {
+          "id": "F03-S012",
+          "label": "Experiência digital do cliente"
+        },
+        {
+          "id": "F03-S013",
+          "label": "Gestão de varejo"
+        },
+        {
+          "id": "F03-S014",
+          "label": "Marketing de afiliados"
+        }
+      ]
+    },
+    {
+      "code": "F04",
+      "label": "Informática de gestão e sistemas de informação",
+      "specialties": [
+        {
+          "id": "F04-S001",
+          "label": "Informática empresarial"
+        },
+        {
+          "id": "F04-S002",
+          "label": "Informática de gestão"
+        },
+        {
+          "id": "F04-S003",
+          "label": "Sistemas de informação gerencial"
+        },
+        {
+          "id": "F04-S004",
+          "label": "Sistemas de informação"
+        },
+        {
+          "id": "F04-S005",
+          "label": "ERP"
+        },
+        {
+          "id": "F04-S006",
+          "label": "Gestão de processos de negócio"
+        },
+        {
+          "id": "F04-S007",
+          "label": "Gestão de TI"
+        },
+        {
+          "id": "F04-S008",
+          "label": "Análise de negócios de TI"
+        },
+        {
+          "id": "F04-S009",
+          "label": "Transformação digital"
+        },
+        {
+          "id": "F04-S010",
+          "label": "Gestão de projetos de TI"
+        },
+        {
+          "id": "F04-S011",
+          "label": "Gestão de bancos de dados"
+        },
+        {
+          "id": "F04-S012",
+          "label": "Aplicações empresariais"
+        },
+        {
+          "id": "F04-S013",
+          "label": "Sistemas de apoio à decisão"
+        },
+        {
+          "id": "F04-S014",
+          "label": "Arquitetura empresarial"
+        }
+      ]
+    },
+    {
+      "code": "F05",
+      "label": "Inteligência artificial, dados e Web Intelligence",
+      "specialties": [
+        {
+          "id": "F05-S001",
+          "label": "Web Intelligence"
+        },
+        {
+          "id": "F05-S002",
+          "label": "Business Intelligence"
+        },
+        {
+          "id": "F05-S003",
+          "label": "Inteligência artificial"
+        },
+        {
+          "id": "F05-S004",
+          "label": "Ciência de dados"
+        },
+        {
+          "id": "F05-S005",
+          "label": "Análise de dados"
+        },
+        {
+          "id": "F05-S006",
+          "label": "Big Data"
+        },
+        {
+          "id": "F05-S007",
+          "label": "Aprendizado de máquina"
+        },
+        {
+          "id": "F05-S008",
+          "label": "Aprendizado profundo"
+        },
+        {
+          "id": "F05-S009",
+          "label": "Engenharia de dados"
+        },
+        {
+          "id": "F05-S010",
+          "label": "Mineração de dados"
+        },
+        {
+          "id": "F05-S011",
+          "label": "Análise web"
+        },
+        {
+          "id": "F05-S012",
+          "label": "Análise preditiva"
+        },
+        {
+          "id": "F05-S013",
+          "label": "Visualização de dados"
+        },
+        {
+          "id": "F05-S014",
+          "label": "Inteligência econômica"
+        },
+        {
+          "id": "F05-S015",
+          "label": "Inteligência competitiva"
+        },
+        {
+          "id": "F05-S016",
+          "label": "Inteligência de decisão"
+        },
+        {
+          "id": "F05-S017",
+          "label": "Processamento de linguagem natural"
+        },
+        {
+          "id": "F05-S018",
+          "label": "IA generativa"
+        },
+        {
+          "id": "F05-S019",
+          "label": "Aplicações empresariais de IA"
+        },
+        {
+          "id": "F05-S020",
+          "label": "Governança de dados"
+        }
+      ]
+    },
+    {
+      "code": "F06",
+      "label": "Informática, desenvolvimento e tecnologias",
+      "specialties": [
+        {
+          "id": "F06-S001",
+          "label": "Informática geral"
+        },
+        {
+          "id": "F06-S002",
+          "label": "Desenvolvimento web"
+        },
+        {
+          "id": "F06-S003",
+          "label": "Desenvolvimento mobile"
+        },
+        {
+          "id": "F06-S004",
+          "label": "Engenharia de software"
+        },
+        {
+          "id": "F06-S005",
+          "label": "Desenvolvimento full stack"
+        },
+        {
+          "id": "F06-S006",
+          "label": "Desenvolvimento front-end"
+        },
+        {
+          "id": "F06-S007",
+          "label": "Desenvolvimento back-end"
+        },
+        {
+          "id": "F06-S008",
+          "label": "Cibersegurança"
+        },
+        {
+          "id": "F06-S009",
+          "label": "Redes de computadores"
+        },
+        {
+          "id": "F06-S010",
+          "label": "Telecomunicações"
+        },
+        {
+          "id": "F06-S011",
+          "label": "Computação em nuvem"
+        },
+        {
+          "id": "F06-S012",
+          "label": "DevOps"
+        },
+        {
+          "id": "F06-S013",
+          "label": "Blockchain"
+        },
+        {
+          "id": "F06-S014",
+          "label": "Internet das Coisas"
+        },
+        {
+          "id": "F06-S015",
+          "label": "No-Code / Low-Code"
+        },
+        {
+          "id": "F06-S016",
+          "label": "Administração de sistemas"
+        },
+        {
+          "id": "F06-S017",
+          "label": "Arquitetura de software"
+        },
+        {
+          "id": "F06-S018",
+          "label": "Informática de inteligência de negócios"
+        }
+      ]
+    },
+    {
+      "code": "F07",
+      "label": "Engenharia e tecnologias industriais",
+      "specialties": [
+        {
+          "id": "F07-S001",
+          "label": "Engenharia industrial"
+        },
+        {
+          "id": "F07-S002",
+          "label": "Engenharia mecânica"
+        },
+        {
+          "id": "F07-S003",
+          "label": "Engenharia elétrica"
+        },
+        {
+          "id": "F07-S004",
+          "label": "Engenharia eletrônica"
+        },
+        {
+          "id": "F07-S005",
+          "label": "Engenharia civil"
+        },
+        {
+          "id": "F07-S006",
+          "label": "Engenharia de energia"
+        },
+        {
+          "id": "F07-S007",
+          "label": "Engenharia química"
+        },
+        {
+          "id": "F07-S008",
+          "label": "Engenharia de processos"
+        },
+        {
+          "id": "F07-S009",
+          "label": "Automação e controle"
+        },
+        {
+          "id": "F07-S010",
+          "label": "Robótica"
+        },
+        {
+          "id": "F07-S011",
+          "label": "Mecatrônica"
+        },
+        {
+          "id": "F07-S012",
+          "label": "Manutenção industrial"
+        },
+        {
+          "id": "F07-S013",
+          "label": "Produção industrial"
+        },
+        {
+          "id": "F07-S014",
+          "label": "Engenharia de materiais"
+        },
+        {
+          "id": "F07-S015",
+          "label": "Engenharia biomédica"
+        },
+        {
+          "id": "F07-S016",
+          "label": "Qualidade industrial"
+        },
+        {
+          "id": "F07-S017",
+          "label": "Dados industriais"
+        },
+        {
+          "id": "F07-S018",
+          "label": "Indústria 4.0"
+        }
+      ]
+    },
+    {
+      "code": "F08",
+      "label": "Ciências naturais, matemática e estatística",
+      "specialties": [
+        {
+          "id": "F08-S001",
+          "label": "Matemática"
+        },
+        {
+          "id": "F08-S002",
+          "label": "Matemática aplicada"
+        },
+        {
+          "id": "F08-S003",
+          "label": "Estatística"
+        },
+        {
+          "id": "F08-S004",
+          "label": "Física"
+        },
+        {
+          "id": "F08-S005",
+          "label": "Química"
+        },
+        {
+          "id": "F08-S006",
+          "label": "Bioquímica"
+        },
+        {
+          "id": "F08-S007",
+          "label": "Biologia"
+        },
+        {
+          "id": "F08-S008",
+          "label": "Microbiologia"
+        },
+        {
+          "id": "F08-S009",
+          "label": "Biotecnologia"
+        },
+        {
+          "id": "F08-S010",
+          "label": "Ciências da vida"
+        },
+        {
+          "id": "F08-S011",
+          "label": "Ciências da Terra"
+        },
+        {
+          "id": "F08-S012",
+          "label": "Geologia"
+        },
+        {
+          "id": "F08-S013",
+          "label": "Ciência dos materiais"
+        },
+        {
+          "id": "F08-S014",
+          "label": "Pesquisa científica"
+        }
+      ]
+    },
+    {
+      "code": "F09",
+      "label": "Ciências humanas e sociais",
+      "specialties": [
+        {
+          "id": "F09-S001",
+          "label": "Sociologia"
+        },
+        {
+          "id": "F09-S002",
+          "label": "Psicologia"
+        },
+        {
+          "id": "F09-S003",
+          "label": "Antropologia"
+        },
+        {
+          "id": "F09-S004",
+          "label": "Filosofia"
+        },
+        {
+          "id": "F09-S005",
+          "label": "História"
+        },
+        {
+          "id": "F09-S006",
+          "label": "Geografia humana"
+        },
+        {
+          "id": "F09-S007",
+          "label": "Ciência política"
+        },
+        {
+          "id": "F09-S008",
+          "label": "Relações internacionais"
+        },
+        {
+          "id": "F09-S009",
+          "label": "Estudos sociais"
+        },
+        {
+          "id": "F09-S010",
+          "label": "Ciências do trabalho"
+        },
+        {
+          "id": "F09-S011",
+          "label": "Estudos culturais"
+        },
+        {
+          "id": "F09-S012",
+          "label": "Estudos demográficos"
+        },
+        {
+          "id": "F09-S013",
+          "label": "Mediação social"
+        },
+        {
+          "id": "F09-S014",
+          "label": "Pesquisa em ciências humanas"
+        },
+        {
+          "id": "F09-S015",
+          "label": "Desenvolvimento comunitário"
+        }
+      ]
+    },
+    {
+      "code": "F10",
+      "label": "Psicologia, comportamento e recursos humanos",
+      "specialties": [
+        {
+          "id": "F10-S001",
+          "label": "Psicologia clínica"
+        },
+        {
+          "id": "F10-S002",
+          "label": "Psicologia do trabalho"
+        },
+        {
+          "id": "F10-S003",
+          "label": "Psicologia social"
+        },
+        {
+          "id": "F10-S004",
+          "label": "Psicologia cognitiva"
+        },
+        {
+          "id": "F10-S005",
+          "label": "Psicologia da educação"
+        },
+        {
+          "id": "F10-S006",
+          "label": "Neuropsicologia"
+        },
+        {
+          "id": "F10-S007",
+          "label": "Psicologia organizacional"
+        },
+        {
+          "id": "F10-S008",
+          "label": "Psicologia comportamental"
+        },
+        {
+          "id": "F10-S009",
+          "label": "Gestão de recursos humanos"
+        },
+        {
+          "id": "F10-S010",
+          "label": "Gestão de talentos"
+        },
+        {
+          "id": "F10-S011",
+          "label": "Atração de talentos"
+        },
+        {
+          "id": "F10-S012",
+          "label": "Formação e desenvolvimento de RH"
+        },
+        {
+          "id": "F10-S013",
+          "label": "People analytics"
+        },
+        {
+          "id": "F10-S014",
+          "label": "Gestão de carreira"
+        },
+        {
+          "id": "F10-S015",
+          "label": "Relações trabalhistas"
+        },
+        {
+          "id": "F10-S016",
+          "label": "Desenvolvimento organizacional"
+        }
+      ]
+    },
+    {
+      "code": "F11",
+      "label": "Línguas, linguística e tradução",
+      "specialties": [
+        {
+          "id": "F11-S001",
+          "label": "Língua francesa"
+        },
+        {
+          "id": "F11-S002",
+          "label": "Língua inglesa"
+        },
+        {
+          "id": "F11-S003",
+          "label": "Língua árabe"
+        },
+        {
+          "id": "F11-S004",
+          "label": "Língua alemã"
+        },
+        {
+          "id": "F11-S005",
+          "label": "Língua espanhola"
+        },
+        {
+          "id": "F11-S006",
+          "label": "Língua italiana"
+        },
+        {
+          "id": "F11-S007",
+          "label": "Língua chinesa"
+        },
+        {
+          "id": "F11-S008",
+          "label": "Línguas estrangeiras aplicadas"
+        },
+        {
+          "id": "F11-S009",
+          "label": "Tradução"
+        },
+        {
+          "id": "F11-S010",
+          "label": "Tradução especializada"
+        },
+        {
+          "id": "F11-S011",
+          "label": "Interpretação"
+        },
+        {
+          "id": "F11-S012",
+          "label": "Linguística"
+        },
+        {
+          "id": "F11-S013",
+          "label": "Linguística computacional"
+        },
+        {
+          "id": "F11-S014",
+          "label": "Línguas e comércio internacional"
+        },
+        {
+          "id": "F11-S015",
+          "label": "Comunicação intercultural"
+        },
+        {
+          "id": "F11-S016",
+          "label": "Localização digital"
+        },
+        {
+          "id": "F11-S017",
+          "label": "Redação multilíngue"
+        }
+      ]
+    },
+    {
+      "code": "F12",
+      "label": "Letras, literatura, mídia e jornalismo",
+      "specialties": [
+        {
+          "id": "F12-S001",
+          "label": "Literatura francesa"
+        },
+        {
+          "id": "F12-S002",
+          "label": "Literatura árabe"
+        },
+        {
+          "id": "F12-S003",
+          "label": "Literatura comparada"
+        },
+        {
+          "id": "F12-S004",
+          "label": "Letras modernas"
+        },
+        {
+          "id": "F12-S005",
+          "label": "Jornalismo"
+        },
+        {
+          "id": "F12-S006",
+          "label": "Jornalismo digital"
+        },
+        {
+          "id": "F12-S007",
+          "label": "Comunicação midiática"
+        },
+        {
+          "id": "F12-S008",
+          "label": "Edição"
+        },
+        {
+          "id": "F12-S009",
+          "label": "Relações com a imprensa"
+        },
+        {
+          "id": "F12-S010",
+          "label": "Produção audiovisual"
+        },
+        {
+          "id": "F12-S011",
+          "label": "Documentação"
+        },
+        {
+          "id": "F12-S012",
+          "label": "Biblioteconomia"
+        },
+        {
+          "id": "F12-S013",
+          "label": "Criação editorial"
+        },
+        {
+          "id": "F12-S014",
+          "label": "Podcasting e mídias digitais"
+        }
+      ]
+    },
+    {
+      "code": "F13",
+      "label": "Direito, administração e ciências políticas",
+      "specialties": [
+        {
+          "id": "F13-S001",
+          "label": "Direito privado"
+        },
+        {
+          "id": "F13-S002",
+          "label": "Direito público"
+        },
+        {
+          "id": "F13-S003",
+          "label": "Direito empresarial"
+        },
+        {
+          "id": "F13-S004",
+          "label": "Direito comercial"
+        },
+        {
+          "id": "F13-S005",
+          "label": "Direito do trabalho e social"
+        },
+        {
+          "id": "F13-S006",
+          "label": "Direito internacional"
+        },
+        {
+          "id": "F13-S007",
+          "label": "Direito tributário"
+        },
+        {
+          "id": "F13-S008",
+          "label": "Direito digital"
+        },
+        {
+          "id": "F13-S009",
+          "label": "Propriedade intelectual"
+        },
+        {
+          "id": "F13-S010",
+          "label": "Direito contratual"
+        },
+        {
+          "id": "F13-S011",
+          "label": "Direito bancário"
+        },
+        {
+          "id": "F13-S012",
+          "label": "Direito ambiental"
+        },
+        {
+          "id": "F13-S013",
+          "label": "Administração pública"
+        },
+        {
+          "id": "F13-S014",
+          "label": "Governança"
+        },
+        {
+          "id": "F13-S015",
+          "label": "Relações institucionais"
+        }
+      ]
+    },
+    {
+      "code": "F14",
+      "label": "Artes, design e indústrias criativas",
+      "specialties": [
+        {
+          "id": "F14-S001",
+          "label": "Design gráfico"
+        },
+        {
+          "id": "F14-S002",
+          "label": "Design digital"
+        },
+        {
+          "id": "F14-S003",
+          "label": "Design de UX"
+        },
+        {
+          "id": "F14-S004",
+          "label": "Design de UI"
+        },
+        {
+          "id": "F14-S005",
+          "label": "Design industrial"
+        },
+        {
+          "id": "F14-S006",
+          "label": "Design de interiores"
+        },
+        {
+          "id": "F14-S007",
+          "label": "Animação 2D"
+        },
+        {
+          "id": "F14-S008",
+          "label": "Animação 3D"
+        },
+        {
+          "id": "F14-S009",
+          "label": "Motion design"
+        },
+        {
+          "id": "F14-S010",
+          "label": "Ilustração"
+        },
+        {
+          "id": "F14-S011",
+          "label": "Fotografia"
+        },
+        {
+          "id": "F14-S012",
+          "label": "Vídeo e cinema"
+        },
+        {
+          "id": "F14-S013",
+          "label": "Direção de arte"
+        },
+        {
+          "id": "F14-S014",
+          "label": "Game design"
+        },
+        {
+          "id": "F14-S015",
+          "label": "Design de som"
+        },
+        {
+          "id": "F14-S016",
+          "label": "Moda e estilismo"
+        },
+        {
+          "id": "F14-S017",
+          "label": "Artes plásticas"
+        }
+      ]
+    },
+    {
+      "code": "F15",
+      "label": "Arquitetura, urbanismo e construção",
+      "specialties": [
+        {
+          "id": "F15-S001",
+          "label": "Arquitetura"
+        },
+        {
+          "id": "F15-S002",
+          "label": "Arquitetura de interiores"
+        },
+        {
+          "id": "F15-S003",
+          "label": "Urbanismo"
+        },
+        {
+          "id": "F15-S004",
+          "label": "Ordenamento territorial"
+        },
+        {
+          "id": "F15-S005",
+          "label": "Engenharia arquitetônica"
+        },
+        {
+          "id": "F15-S006",
+          "label": "Topografia"
+        },
+        {
+          "id": "F15-S007",
+          "label": "Geomática"
+        },
+        {
+          "id": "F15-S008",
+          "label": "BIM"
+        },
+        {
+          "id": "F15-S009",
+          "label": "Construção"
+        },
+        {
+          "id": "F15-S010",
+          "label": "Gestão de projetos de construção"
+        },
+        {
+          "id": "F15-S011",
+          "label": "Paisagismo"
+        },
+        {
+          "id": "F15-S012",
+          "label": "Cidades inteligentes"
+        }
+      ]
+    },
+    {
+      "code": "F16",
+      "label": "Agricultura, agronomia e agroalimentar",
+      "specialties": [
+        {
+          "id": "F16-S001",
+          "label": "Agronomia"
+        },
+        {
+          "id": "F16-S002",
+          "label": "Produção vegetal"
+        },
+        {
+          "id": "F16-S003",
+          "label": "Produção animal"
+        },
+        {
+          "id": "F16-S004",
+          "label": "Ciências agrárias"
+        },
+        {
+          "id": "F16-S005",
+          "label": "Agroalimentar"
+        },
+        {
+          "id": "F16-S006",
+          "label": "Indústrias alimentícias"
+        },
+        {
+          "id": "F16-S007",
+          "label": "Biotecnologia agrícola"
+        },
+        {
+          "id": "F16-S008",
+          "label": "Agricultura inteligente"
+        },
+        {
+          "id": "F16-S009",
+          "label": "Agronegócio"
+        },
+        {
+          "id": "F16-S010",
+          "label": "Agricultura de precisão"
+        },
+        {
+          "id": "F16-S011",
+          "label": "Gestão de recursos naturais"
+        },
+        {
+          "id": "F16-S012",
+          "label": "Segurança alimentar"
+        },
+        {
+          "id": "F16-S013",
+          "label": "Aquicultura"
+        },
+        {
+          "id": "F16-S014",
+          "label": "Silvicultura"
+        }
+      ]
+    },
+    {
+      "code": "F17",
+      "label": "Saúde, medicina e ciências médicas",
+      "specialties": [
+        {
+          "id": "F17-S001",
+          "label": "Medicina"
+        },
+        {
+          "id": "F17-S002",
+          "label": "Farmácia"
+        },
+        {
+          "id": "F17-S003",
+          "label": "Odontologia"
+        },
+        {
+          "id": "F17-S004",
+          "label": "Medicina veterinária"
+        },
+        {
+          "id": "F17-S005",
+          "label": "Ciências da enfermagem"
+        },
+        {
+          "id": "F17-S006",
+          "label": "Cinesioterapia"
+        },
+        {
+          "id": "F17-S007",
+          "label": "Fisioterapia"
+        },
+        {
+          "id": "F17-S008",
+          "label": "Biologia médica"
+        },
+        {
+          "id": "F17-S009",
+          "label": "Diagnóstico por imagem"
+        },
+        {
+          "id": "F17-S010",
+          "label": "Saúde pública"
+        },
+        {
+          "id": "F17-S011",
+          "label": "Nutrição"
+        },
+        {
+          "id": "F17-S012",
+          "label": "Dietética"
+        },
+        {
+          "id": "F17-S013",
+          "label": "Ciências biomédicas"
+        },
+        {
+          "id": "F17-S014",
+          "label": "Saúde digital"
+        },
+        {
+          "id": "F17-S015",
+          "label": "Pesquisa clínica"
+        },
+        {
+          "id": "F17-S016",
+          "label": "Gestão de estabelecimentos de saúde"
+        }
+      ]
+    },
+    {
+      "code": "F18",
+      "label": "Educação, ensino e formação",
+      "specialties": [
+        {
+          "id": "F18-S001",
+          "label": "Ciências da educação"
+        },
+        {
+          "id": "F18-S002",
+          "label": "Ensino fundamental"
+        },
+        {
+          "id": "F18-S003",
+          "label": "Ensino médio"
+        },
+        {
+          "id": "F18-S004",
+          "label": "Ensino superior"
+        },
+        {
+          "id": "F18-S005",
+          "label": "Didática"
+        },
+        {
+          "id": "F18-S006",
+          "label": "Pedagogia"
+        },
+        {
+          "id": "F18-S007",
+          "label": "Formação profissional"
+        },
+        {
+          "id": "F18-S008",
+          "label": "Engenharia da formação"
+        },
+        {
+          "id": "F18-S009",
+          "label": "Aprendizagem digital"
+        },
+        {
+          "id": "F18-S010",
+          "label": "E-Learning"
+        },
+        {
+          "id": "F18-S011",
+          "label": "Design instrucional"
+        },
+        {
+          "id": "F18-S012",
+          "label": "EdTech"
+        },
+        {
+          "id": "F18-S013",
+          "label": "Educação especial"
+        },
+        {
+          "id": "F18-S014",
+          "label": "Consultoria pedagógica"
+        },
+        {
+          "id": "F18-S015",
+          "label": "Avaliação da aprendizagem"
+        }
+      ]
+    },
+    {
+      "code": "F19",
+      "label": "Turismo, hotelaria e serviços",
+      "specialties": [
+        {
+          "id": "F19-S001",
+          "label": "Turismo"
+        },
+        {
+          "id": "F19-S002",
+          "label": "Hotelaria"
+        },
+        {
+          "id": "F19-S003",
+          "label": "Restauração"
+        },
+        {
+          "id": "F19-S004",
+          "label": "Gestão hoteleira"
+        },
+        {
+          "id": "F19-S005",
+          "label": "Gestão de eventos"
+        },
+        {
+          "id": "F19-S006",
+          "label": "Turismo cultural"
+        },
+        {
+          "id": "F19-S007",
+          "label": "Turismo sustentável"
+        },
+        {
+          "id": "F19-S008",
+          "label": "Gestão de viagens"
+        },
+        {
+          "id": "F19-S009",
+          "label": "Agências de viagens"
+        },
+        {
+          "id": "F19-S010",
+          "label": "Gestão de lazer"
+        },
+        {
+          "id": "F19-S011",
+          "label": "Transporte e mobilidade"
+        },
+        {
+          "id": "F19-S012",
+          "label": "Aviação"
+        },
+        {
+          "id": "F19-S013",
+          "label": "Logística"
+        },
+        {
+          "id": "F19-S014",
+          "label": "Gestão da cadeia de suprimentos"
+        },
+        {
+          "id": "F19-S015",
+          "label": "Compras e suprimentos"
+        },
+        {
+          "id": "F19-S016",
+          "label": "Gestão de operações"
+        }
+      ]
+    },
+    {
+      "code": "F20",
+      "label": "Meio ambiente, energia e desenvolvimento sustentável",
+      "specialties": [
+        {
+          "id": "F20-S001",
+          "label": "Ciências ambientais"
+        },
+        {
+          "id": "F20-S002",
+          "label": "Desenvolvimento sustentável"
+        },
+        {
+          "id": "F20-S003",
+          "label": "Responsabilidade social corporativa"
+        },
+        {
+          "id": "F20-S004",
+          "label": "Energias renováveis"
+        },
+        {
+          "id": "F20-S005",
+          "label": "Gestão de energia"
+        },
+        {
+          "id": "F20-S006",
+          "label": "Economia circular"
+        },
+        {
+          "id": "F20-S007",
+          "label": "Gestão de resíduos"
+        },
+        {
+          "id": "F20-S008",
+          "label": "Ecologia"
+        },
+        {
+          "id": "F20-S009",
+          "label": "Gestão da água"
+        },
+        {
+          "id": "F20-S010",
+          "label": "Transição energética"
+        },
+        {
+          "id": "F20-S011",
+          "label": "Tecnologia verde"
+        },
+        {
+          "id": "F20-S012",
+          "label": "Gestão ESG"
+        },
+        {
+          "id": "F20-S013",
+          "label": "Estudos sobre mudanças climáticas"
+        },
+        {
+          "id": "F20-S014",
+          "label": "Engenharia ambiental"
+        }
+      ]
+    }
+  ]
+}

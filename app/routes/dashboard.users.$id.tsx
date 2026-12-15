@@ -6,8 +6,8 @@ import PersonalityTest from "../models/PersonalityTest.server";
 import type { Route } from "./+types/dashboard.users.$id";
 import { discProfilesFr } from "../data/discProfiles";
 import { personalitySignaturesFr } from "../data/personalitySignatures";
-import { getRecommendedJobs } from "../data/Profiles/getProfileJobs";
-import { getDomainChoiceLabels } from "../data/Domains/getDomains";
+import { resolveUserRecommendedJobs } from "../data/Profiles/getProfileJobs";
+import { resolveUserDomainChoice } from "../data/Domains/getDomains";
 
 // Profile details mapping for strengths, effort points, and recommendations
 const PROFILE_DETAILS_MAP: Record<string, {
@@ -125,8 +125,8 @@ export default function UserDetail() {
   const signature = personalitySignaturesFr[colorKey] || personalitySignaturesFr.V;
   const profileDetail = PROFILE_DETAILS_MAP[colorKey] || PROFILE_DETAILS_MAP.V;
 
-  const domainInfo = getDomainChoiceLabels("fr", user.domaine, user.speciality);
-  const recommendedJobs = getRecommendedJobs("fr", user.domaine, user.speciality, discLetter);
+  const { is2030: is2030Catalog, labels: domainInfo } = resolveUserDomainChoice("fr", user);
+  const recommendedJobs = resolveUserRecommendedJobs("fr", user, discLetter);
 
   const handleBlock = () => {
     alert("User blocked successfully!");
@@ -238,20 +238,31 @@ export default function UserDetail() {
 
           {/* User Onboarding Guide Preferences */}
           <div className="bg-white rounded-xl shadow-sm p-6 border border-gray-200">
-            <h3 className="text-lg font-semibold text-gray-900 mb-4 flex items-center gap-2">
-              <span>🎯</span> Target Domain & Specialty
-            </h3>
+            <div className="flex items-center justify-between mb-4">
+              <h3 className="text-lg font-semibold text-gray-900 flex items-center gap-2">
+                <span>🎯</span> Target Domain & Specialty
+              </h3>
+              {(user.domaine != null || user.domainCode) && (
+                <span className={`px-2 py-0.5 text-[10px] font-bold uppercase rounded-full ${
+                  is2030Catalog
+                    ? "bg-indigo-100 text-indigo-700"
+                    : "bg-gray-100 text-gray-600"
+                }`}>
+                  {is2030Catalog ? "2030" : "Legacy"}
+                </span>
+              )}
+            </div>
             <div className="space-y-3">
               <div>
                 <p className="text-xs text-gray-500 uppercase mb-1">Domain (Domaine)</p>
                 <p className="text-sm font-semibold text-gray-900">
-                  {domainInfo?.domainLabel || (user.domaine != null ? `Domain #${user.domaine}` : "Not selected yet")}
+                  {domainInfo?.domainLabel || (user.domainCode || (user.domaine != null ? `Domain #${user.domaine}` : "Not selected yet"))}
                 </p>
               </div>
               <div>
                 <p className="text-xs text-gray-500 uppercase mb-1">Specialty (Spécialité)</p>
                 <p className="text-sm font-semibold text-blue-600">
-                  {domainInfo?.specialtyLabel || (user.speciality != null ? `Specialty #${user.speciality}` : "Not selected yet")}
+                  {domainInfo?.specialtyLabel || (user.specialtyId || (user.speciality != null ? `Specialty #${user.speciality}` : "Not selected yet"))}
                 </p>
               </div>
             </div>
@@ -424,7 +435,7 @@ export default function UserDetail() {
                 </div>
               ) : (
                 <p className="text-xs text-gray-500 italic">
-                  No specific job recommendations found for this domain ({user.domaine ?? "none"}) & specialty ({user.speciality ?? "none"}).
+                  No specific job recommendations found for this domain ({user.domainCode ?? user.domaine ?? "none"}) & specialty ({user.specialtyId ?? user.speciality ?? "none"}).
                 </p>
               )}
             </div>

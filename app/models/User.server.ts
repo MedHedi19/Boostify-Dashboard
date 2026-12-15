@@ -24,8 +24,11 @@ export interface IUser extends Document {
   empoweringPaid?: boolean;
   empoweringPaidAt?: Date | null;
   empoweringPaidNote?: string | null;
-  domaine?: number;
-  speciality?: number;
+  domaine?: number | null;
+  speciality?: number | null;
+  domainCode?: string | null;
+  specialtyId?: string | null;
+  catalogVersion?: string | null;
   payment?: {
     subscriptionType?: 'free' | 'premium';
     subscriptionStatus?: 'active' | 'expired' | 'cancelled' | 'trial';
@@ -135,6 +138,18 @@ const userSchema = new Schema<IUser>({
   },
   speciality: {
     type: Number,
+    default: null,
+  },
+  domainCode: {
+    type: String,
+    default: null,
+  },
+  specialtyId: {
+    type: String,
+    default: null,
+  },
+  catalogVersion: {
+    type: String,
     default: null,
   },
   payment: {

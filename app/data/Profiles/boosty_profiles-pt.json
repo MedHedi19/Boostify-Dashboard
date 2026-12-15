@@ -1,0 +1,450 @@
+{
+  "Business & Management": {
+    "Management": {
+      "D": ["Diretor de Filial", "Gerente de Unidade de Negócios", "Gerente de Operações", "Consultor de Estratégia", "Gerente de Projetos"],
+      "I": ["Gerente de Contas", "Gerente de Parcerias", "Gerente de Vendas", "Gerente de Eventos", "Líder de Sucesso do Cliente"],
+      "S": ["Gerente de Escritório", "Coordenador Administrativo", "Gerente de Atendimento ao Cliente", "Gerente de Back-office", "Gerente Assistente"],
+      "C": ["Controller de Gestão", "Analista de Negócios", "Auditor Interno", "PMO", "Gerente de Processos"]
+    },
+    "Marketing": {
+      "D": ["Gerente de Growth", "Gerente de Marca", "Gerente de Aquisição", "Gerente de Tráfego", "Desenvolvedor de Negócios Digitais"],
+      "I": ["Community Manager", "Gerente de Influenciadores", "Estrategista de Mídias Sociais", "Gerente de Marketing de Eventos", "Criador de Conteúdo"],
+      "S": ["Gerente de CRM", "Marketing de Sucesso do Cliente", "Gerente de Fidelização", "Especialista em E-mail Marketing", "Responsável por Relacionamento com o Cliente"],
+      "C": ["Analista de Marketing", "Especialista em SEO", "Analista de Dados de Marketing", "Pesquisador de UX", "Otimizador de Taxa de Conversão"]
+    },
+    "Digital Marketing": {
+      "D": ["Growth Hacker", "Gerente de Marketing de Performance", "Gerente de Aquisição", "Gerente de E-commerce", "Head de Digital"],
+      "I": ["Gerente de Conteúdo", "Estrategista de Mídias Sociais", "Estrategista de TikTok", "Gerente de Influenciadores", "Estrategista de YouTube"],
+      "S": ["Especialista em CRM", "Gerente de Jornada do Cliente", "Construtor de Comunidades", "Especialista em Automação de E-mail", "Gerente de Suporte Online"],
+      "C": ["Especialista em SEO/SEA", "Especialista em Automação de Marketing", "Analista Web", "Analista de UX", "Analista de Dados de Marketing"]
+    },
+    "International Trade": {
+      "D": ["Gerente de Exportação", "Desenvolvedor de Negócios Internacionais", "Gerente de País", "Gerente de Importação e Exportação", "Trader"],
+      "I": ["Gerente de Contas-Chave", "Gerente de Parcerias", "Conector de Negócios", "Gerente de Feiras Internacionais", "Negociador Internacional"],
+      "S": ["Coordenador de Exportação", "Atendimento ao Cliente Internacional", "Coordenador de Logística", "Suporte de Contas", "Oficial de Ligação de Suprimentos"],
+      "C": ["Analista de Mercado Internacional", "Especialista em Alfândega", "Oficial de Compliance", "Analista de Preços", "Analista de Compras"]
+    },
+    "Finance": {
+      "D": ["Diretor Financeiro (CFO)", "Gerente de Investimentos", "Analista de Venture Capital", "Consultor Financeiro", "Gerente de Riscos"],
+      "I": ["Consultor de Patrimônio", "Assessor Financeiro", "Gerente de Relacionamento", "Vendas de Fintech", "Consultor de Seguros"],
+      "S": ["Assistente de Tesouraria", "Oficial de Crédito", "Consultor Bancário de Clientes", "Gerente de Portfólio", "Back-office Financeiro"],
+      "C": ["Analista Financeiro", "Controller Financeiro", "Analista de Compliance", "Auditor Financeiro", "Analista de Dados Financeiros"]
+    },
+    "Accounting": {
+      "D": ["Contador-Chefe", "Gerente Tributário", "Diretor Administrativo e Financeiro", "Gerente de Cobrança", "Consultor de ERP"],
+      "I": ["Consultor Tributário", "Consultor Contábil", "Instrutor de ERP", "Gerente de Contas (Software Contábil)", "Consultor de Negócios"],
+      "S": ["Contador", "Escriturário Contábil", "Gerente de Faturamento", "Responsável pela Folha de Pagamento", "Assistente Financeiro"],
+      "C": ["Contador Certificado", "Auditor", "Especialista Tributário", "Controlador Interno", "Analista de Compliance"]
+    },
+    "Audit": {
+      "D": ["Chefe de Auditoria", "Gerente de Auditoria Interna", "Gerente de Governança", "Investigador de Fraudes", "Consultor de Riscos"],
+      "I": ["Consultor de Auditoria", "Consultor Empresarial", "Instrutor de Compliance", "Consultoria ao Cliente", "Consultor Financeiro"],
+      "S": ["Assistente de Auditoria", "Responsável pelo Controle de Qualidade", "Responsável pela Documentação", "Suporte de Compliance", "Revisor de Processos"],
+      "C": ["Auditor Interno", "Auditor Externo", "Analista de Riscos", "Controlador de Qualidade", "Analista de Compliance"]
+    },
+    "Entrepreneurship": {
+      "D": ["Fundador de Startup", "CEO", "Estrategista de Negócios", "Product Owner", "Proprietário de Franquia"],
+      "I": ["Evangelista de Startups", "Fundador de Vendas", "Empreendedor de Marca", "Consultor de Pitch", "Especialista em Networking"],
+      "S": ["Cofundador de Operações", "Proprietário de Negócio de Serviços", "Fundador de Sucesso do Cliente", "Gerente de Startup Comunitária", "Fundador de RH"],
+      "C": ["Analista de SaaS", "Fundador Financeiro", "Fundador de Startup de Dados", "Gerente de Startup de Processos", "Analista de Startups de Tecnologia"]
+    },
+    "Human Resources Management": {
+      "D": ["Gerente de RH", "Líder de Aquisição de Talentos", "Parceiro de Negócios de RH", "Headhunter", "Gerente de Aprendizagem"],
+      "I": ["Recrutador", "Gerente de Employer Branding", "Coach de Carreira", "Instrutor de Soft Skills", "RH Comunitário"],
+      "S": ["Assistente de RH", "Gerente de Folha de Pagamento", "Oficial de Bem-Estar", "Coordenador de Treinamento", "Gerente de Sucesso do Colaborador"],
+      "C": ["Analista de RH", "Analista de Remuneração", "Especialista em HRIS", "RH de Compliance", "Analista de Dados de Talentos"]
+    },
+    "Logistics & Supply Chain": {
+      "D": ["Gerente de Cadeia de Suprimentos", "Gerente de Operações", "Gerente de Compras", "Gerente de Frota", "Gerente de Armazém"],
+      "I": ["Gerente de Relacionamento com Fornecedores", "Vendas de Logística", "Desenvolvimento de Negócios em Suprimentos", "Negociador", "Coordenador de Transporte"],
+      "S": ["Coordenador de Logística", "Gerente de Estoque", "Assistente de Planejamento", "Oficial de Despacho", "Operações de Clientes"],
+      "C": ["Planejador de Demanda", "Analista de Compras", "Analista de Suprimentos", "Analista de Dados de Suprimentos", "Oficial de Qualidade de Suprimentos"]
+    }
+  },
+  "IT & Digital": {
+    "Web Development": {
+      "D": ["Tech Lead", "Gerente de Produto Web", "CTO de Startup", "Scrum Master", "Gerente de Projetos Web"],
+      "I": ["Consultor Web", "Sucesso do Cliente em Tecnologia", "Engenheiro de Vendas", "Instrutor Web", "Evangelista de Tecnologia"],
+      "S": ["Integrador Web", "Testador de QA", "Suporte Web", "Webmaster", "Especialista em WordPress"],
+      "C": ["Desenvolvedor Front-end", "Desenvolvedor Back-end", "Desenvolvedor Full Stack", "Engenheiro DevOps", "Engenheiro de Software"]
+    },
+    "Mobile Development": {
+      "D": ["Gerente de Projetos Mobile", "Product Owner de Aplicativos", "CTO Mobile", "Fundador de Startup (Aplicativos)", "Tech Lead Mobile"],
+      "I": ["Consultor Mobile", "Engenheiro de Vendas de Aplicativos", "Instrutor Mobile", "Evangelista de Tecnologia", "Sucesso do Cliente Mobile"],
+      "S": ["Testador de QA Mobile", "Suporte Mobile", "Integrador de Aplicativos", "Especialista em Manutenção de Aplicativos", "Assistente de UX Mobile"],
+      "C": ["Desenvolvedor Android", "Desenvolvedor iOS", "Desenvolvedor Flutter", "Desenvolvedor React Native", "Engenheiro Mobile"]
+    },
+    "Artificial Intelligence": {
+      "D": ["Gerente de Produto de IA", "Estrategista de IA", "Diretor de Inovação", "Consultor de IA", "Head de IA"],
+      "I": ["Instrutor de IA", "Consultor de IA", "Engenheiro de Prompts", "Especialista em Vendas de IA", "Contador de Histórias de Dados"],
+      "S": ["Analista de Suporte de IA", "Coordenador de Dados", "Assistente de BI", "Assistente de Operações de IA", "Especialista em Relatórios"],
+      "C": ["Engenheiro de Machine Learning", "Engenheiro de PLN", "Engenheiro de Visão Computacional", "Engenheiro de IA", "Engenheiro de Deep Learning"]
+    },
+    "Data Science / Big Data": {
+      "D": ["Head de Dados", "Estrategista de Dados", "Diretor de Dados", "Gerente de BI", "Gerente de Produto de Dados"],
+      "I": ["Contador de Histórias de Dados", "Consultor de BI", "Consultor de Analytics", "Instrutor de Dados", "Pré-vendas de Dados"],
+      "S": ["Analista de Relatórios", "Coordenador de Dados", "Analista de CRM", "Assistente de BI", "Analista de Suporte de Dados"],
+      "C": ["Cientista de Dados", "Analista de Dados", "Engenheiro de Dados", "Engenheiro de Big Data", "Analista de Business Intelligence"]
+    },
+    "Cybersecurity": {
+      "D": ["Gerente de Segurança", "Gerente de SOC", "Consultor de Cibersegurança", "Líder de Hacking Ético", "Gerente de Riscos"],
+      "I": ["Instrutor de Conscientização em Segurança", "Pré-vendas de Cibersegurança", "Consultor Cibernético", "Comunicador de Tecnologia", "Consultor de Clientes"],
+      "S": ["Analista de SOC", "Operador de Segurança", "Respondedor de Incidentes", "Especialista em Monitoramento", "Suporte de Segurança"],
+      "C": ["Hacker Ético", "Testador de Intrusão", "Analista de Malware", "Analista Forense", "Analista de GRC"]
+    },
+    "Networks & Telecoms": {
+      "D": ["Gerente de Projetos de Telecom", "Gerente de Rede", "Gerente de Inovação", "Gerente de Operações", "Consultor de Telecom"],
+      "I": ["Vendas de Telecom", "Pré-vendas de Telecom", "Sucesso do Cliente em Telecom", "Instrutor de Telecom", "Consultor de Redes"],
+      "S": ["Analista de NOC", "Helpdesk de Telecom", "Suporte de Rede", "Engenheiro de Campo", "Especialista de Suporte"],
+      "C": ["Engenheiro de Redes", "Engenheiro de Redes em Nuvem", "Engenheiro de RF", "Engenheiro de VoIP", "Analista Cibernético de Telecom"]
+    },
+    "UX/UI Design": {
+      "D": ["Designer de Produto", "Diretor Criativo", "Gerente de UX", "Líder de Design", "Designer de Marca"],
+      "I": ["Influenciador de UI", "Motion Designer", "Designer de Conteúdo", "Designer de Mídias Sociais", "Designer de Eventos"],
+      "S": ["Designer Gráfico", "Assistente de UX", "Suporte de Design", "Ilustrador", "Designer de Impressos"],
+      "C": ["Pesquisador de UX", "Designer de UI", "Designer de UX/UI", "Analista de Design", "Designer de Interação"]
+    },
+    "Game Development": {
+      "D": ["Produtor de Jogos", "Product Owner de Jogos", "Gerente de Estúdio", "Empreendedor de Jogos", "Gerente de Projetos de Jogos"],
+      "I": ["Streamer de Jogos", "Community Manager de Jogos", "Especialista em Marketing de Jogos", "Criador de Conteúdo de Jogos", "Evangelista de Jogos"],
+      "S": ["Testador de Jogos de QA", "Suporte de Jogos", "Assistente de Níveis", "Suporte à Comunidade de Jogos", "Especialista em Experiência do Jogador"],
+      "C": ["Desenvolvedor de Jogos", "Desenvolvedor Unity", "Desenvolvedor Unreal Engine", "Programador de Gameplay", "Game Designer"]
+    },
+    "Cloud Computing": {
+      "D": ["Gerente de Arquitetura em Nuvem", "Líder de DevOps", "Gerente de Projetos em Nuvem", "CTO de Nuvem", "Gerente de Inovação"],
+      "I": ["Consultor de Nuvem", "Pré-vendas de Nuvem", "Instrutor de Nuvem", "Evangelista de Tecnologia em Nuvem", "Sucesso do Cliente em Nuvem"],
+      "S": ["Engenheiro de Suporte em Nuvem", "Administrador de Sistemas", "Suporte DevOps", "Especialista em Suporte de TI", "Operações em Nuvem"],
+      "C": ["Engenheiro de Nuvem", "Engenheiro DevOps", "Engenheiro AWS", "Engenheiro Azure", "Engenheiro de Confiabilidade de Sites"]
+    }
+  },
+  "Engineering & Technical": {
+    "Industrial Engineering": {
+      "D": ["Gerente de Fábrica", "Gerente de Produção", "Gerente Lean", "Gerente de Operações", "Consultor Industrial"],
+      "I": ["Engenheiro de Negócios", "Engenheiro de Vendas Técnicas", "Instrutor Lean", "Gerente de Contas Industriais", "Consultor"],
+      "S": ["Planejador de Produção", "Coordenador de Manutenção", "Assistente de SSMA", "Assistente de Processos", "Supervisor"],
+      "C": ["Engenheiro de Processos", "Engenheiro de Qualidade", "Analista Lean", "Analista de Dados Industriais", "Engenheiro de Manutenção"]
+    },
+    "Mechanical Engineering": {
+      "D": ["Gerente de Manutenção", "Gerente de Projetos Mecânicos", "Supervisor de Fábrica", "Líder de Operações", "Consultor Mecânico"],
+      "I": ["Engenheiro de Vendas", "Instrutor Técnico", "Consultor de Serviços", "Engenheiro de Clientes", "Consultor Mecânico"],
+      "S": ["Técnico de Manutenção", "Supervisor de Oficina", "Engenheiro de Suporte", "Técnico de Serviços", "Assistente de Produção"],
+      "C": ["Engenheiro de Projetos", "Engenheiro CAD", "Engenheiro de Simulação", "Engenheiro de P&D", "Engenheiro de Qualidade"]
+    },
+    "Electrical Engineering": {
+      "D": ["Gerente de Projetos Elétricos", "Gerente de Operações", "Gerente de Energia", "Gerente de Fábrica", "Consultor"],
+      "I": ["Engenheiro de Vendas", "Instrutor Técnico", "Engenheiro de Pré-vendas", "Engenheiro de Negócios", "Engenheiro de Suporte ao Cliente"],
+      "S": ["Engenheiro de Manutenção", "Engenheiro de Instalação", "Engenheiro de Suporte", "Técnico de QA", "Técnico de Campo"],
+      "C": ["Engenheiro de Automação", "Engenheiro de Sistemas Embarcados", "Engenheiro Eletrônico", "Engenheiro de IoT", "Engenheiro de P&D"]
+    },
+    "Civil Engineering": {
+      "D": ["Mestre de Obras", "Gerente de Construção", "Gerente de Projetos de Construção", "Diretor de Obra", "Empreendedor da Construção"],
+      "I": ["Consultor Imobiliário", "Desenvolvedor de Negócios da Construção", "Vendas da Construção", "Consultor Urbano", "Negociador"],
+      "S": ["Supervisor de Obra", "Coordenador de Obra", "Técnico de Segurança", "Assistente de Planejamento", "Assistente Técnico"],
+      "C": ["Engenheiro Estrutural", "Engenheiro BIM", "Orçamentista", "Engenheiro de Planejamento", "Engenheiro de Projetos"]
+    },
+    "Chemical Engineering": {
+      "D": ["Gerente de Produção Química", "Gerente de Fábrica", "Gerente de Operações", "Consultor Industrial", "Gerente de SSMA"],
+      "I": ["Engenheiro de Vendas Químicas", "Consultor Técnico", "Instrutor de Química", "Desenvolvedor de Negócios Químicos", "Consultor de Clientes"],
+      "S": ["Assistente de Processos", "Coordenador de Laboratório", "Assistente de Segurança", "Suporte de Qualidade", "Suporte de Produção"],
+      "C": ["Engenheiro de Processos Químicos", "Engenheiro de P&D", "Engenheiro de Qualidade", "Engenheiro de Formulação", "Analista de Laboratório"]
+    },
+    "Energy Engineering": {
+      "D": ["Gerente de Energia", "Gerente de Projetos de Energia Renovável", "Gerente de Operações", "Gerente de Sustentabilidade", "Consultor de Energia"],
+      "I": ["Engenheiro de Vendas de Energia", "Instrutor Técnico", "Consultor de Energia", "Desenvolvedor de Negócios de Energia", "Consultor de Clientes"],
+      "S": ["Engenheiro de Campo", "Manutenção de Energia", "Engenheiro de Suporte", "Coordenador de Instalação", "Assistente Técnico"],
+      "C": ["Engenheiro de Energia Renovável", "Analista de Energia", "Engenheiro Solar", "Engenheiro de HVAC", "Engenheiro de Eficiência"]
+    },
+    "Industrial Maintenance": {
+      "D": ["Gerente de Manutenção", "Gerente de Operações", "Supervisor de Fábrica", "Gerente de Confiabilidade", "Gerente Técnico"],
+      "I": ["Consultor Técnico", "Engenheiro de Vendas", "Instrutor de Manutenção", "Consultor de Serviços", "Desenvolvedor de Negócios"],
+      "S": ["Técnico de Manutenção", "Técnico de Campo", "Supervisor de Oficina", "Suporte de Serviços", "Técnico de Instalação"],
+      "C": ["Engenheiro de Confiabilidade", "Planejador de Manutenção", "Engenheiro de Diagnóstico", "Engenheiro de Manutenção de Automação", "Engenheiro de QA"]
+    },
+    "Automation & Robotics": {
+      "D": ["Gerente de Projetos de Robótica", "Gerente de Automação", "Gerente de Inovação", "CTO de Robótica", "Consultor Industrial"],
+      "I": ["Consultor de Robótica", "Pré-vendas de Robótica", "Instrutor de Robótica", "Evangelista de Tecnologia", "Engenheiro de Negócios"],
+      "S": ["Suporte de Automação", "Técnico de Robótica", "Manutenção de Robótica", "Suporte de Instalação", "QA de Robótica"],
+      "C": ["Engenheiro de Automação", "Engenheiro de Robótica", "Programador de CLP", "Engenheiro de Sistemas Embarcados", "Engenheiro de Robótica com IA"]
+    }
+  },
+  "Sciences & Health": {
+    "Biology": {
+      "D": ["Diretor de Laboratório", "Gerente de Qualidade", "Gerente de Projetos Científicos", "Consultor Científico", "Empreendedor de Biotecnologia"],
+      "I": ["Instrutor de Biologia", "Consultor Científico", "Representante Médico", "Comunicador Científico", "Vendas de Biotecnologia"],
+      "S": ["Técnico de Laboratório", "Assistente de Pesquisa", "Coordenador de Laboratório", "Suporte de Qualidade", "Assistente Clínico"],
+      "C": ["Biólogo", "Pesquisador de Biologia", "Analista Biomédico", "Microbiologista", "Geneticista"]
+    },
+    "Biochemistry": {
+      "D": ["Gerente de Laboratório", "Gerente de Produção Farmacêutica", "Gerente de Qualidade", "Consultor de Bioquímica", "Empreendedor Científico"],
+      "I": ["Consultor de Bioquímica", "Vendas Farmacêuticas", "Instrutor Científico", "Representante Médico", "Consultor Científico"],
+      "S": ["Assistente de Laboratório", "Controle de Qualidade", "Técnico de Bioquímica", "Assistente Clínico", "Suporte Científico"],
+      "C": ["Bioquímico", "Analista Bioquímico", "Pesquisador de P&D", "Controlador de Qualidade", "Cientista de Formulação"]
+    },
+    "Biotechnology": {
+      "D": ["Gerente de Projetos de Biotecnologia", "Gerente de Inovação", "Empreendedor de Biotecnologia", "Gerente de Produção", "Consultor de Biotecnologia"],
+      "I": ["Desenvolvedor de Negócios de Biotecnologia", "Vendas Científicas", "Instrutor de Biotecnologia", "Comunicador Científico", "Consultor Médico"],
+      "S": ["Assistente de Pesquisa", "Suporte Clínico", "Suporte de Qualidade", "Assistente de Produção", "Coordenador de Laboratório"],
+      "C": ["Engenheiro de Biotecnologia", "Cientista Pesquisador", "Analista de Dados Clínicos", "Engenheiro de P&D", "Analista de Qualidade"]
+    },
+    "Chemistry": {
+      "D": ["Gerente de Fábrica", "Gerente de Produção", "Gerente de SSMA", "Consultor de Química", "Gerente de Operações"],
+      "I": ["Engenheiro de Vendas de Química", "Consultor de Química", "Instrutor de Química", "Desenvolvedor de Negócios", "Consultor de Clientes"],
+      "S": ["Técnico de Laboratório", "Assistente de Produção", "Assistente de Segurança", "Suporte de Qualidade", "Assistente de Processos"],
+      "C": ["Químico", "Analista de Laboratório", "Controlador de Qualidade", "Engenheiro de Formulação", "Pesquisador de Química"]
+    },
+    "Physics": {
+      "D": ["Gerente de Projetos Científicos", "Consultor Técnico", "Gerente de Inovação", "Empreendedor de Tecnologia", "Gerente de Operações"],
+      "I": ["Instrutor Científico", "Consultor de Física", "Comunicador Científico", "Engenheiro de Vendas", "Consultor Técnico"],
+      "S": ["Assistente de Laboratório", "Suporte Técnico", "Técnico de Instrumentação", "Suporte de QA", "Assistente de Pesquisa"],
+      "C": ["Físico", "Analista de Dados Científicos", "Pesquisador", "Engenheiro de Instrumentação", "Engenheiro de Simulação"]
+    },
+    "Medicine": {
+      "D": ["Chefe de Departamento", "Diretor Clínico", "Empreendedor de Saúde", "Médico de Emergência", "Gestor Hospitalar"],
+      "I": ["Clínico Geral", "Coach de Saúde", "Consultor Médico", "Representante Médico", "Palestrante de Saúde"],
+      "S": ["Médico de Família", "Cuidados Paliativos", "Assistente Médico", "Gerente de Cuidados", "Enfermeiro Coordenador"],
+      "C": ["Radiologista", "Biólogo Médico", "Pesquisador Médico", "Farmacovigilância", "Analista de Saúde"]
+    },
+    "Pharmacy": {
+      "D": ["Gerente de Farmácia", "Gerente de Produto Farmacêutico", "Empreendedor Farmacêutico", "Líder Regulatório", "Líder de Operações"],
+      "I": ["Representante Médico", "Instrutor Farmacêutico", "Vendas Farmacêuticas", "Consultor de Beleza", "Marca Farmacêutica"],
+      "S": ["Farmacêutico (Varejo)", "Assistente de Farmácia", "Consultor de Cuidados", "Coach de Bem-Estar", "Consultor de Clientes"],
+      "C": ["Farmacêutico Industrial", "QA Farmacêutico", "Especialista em Assuntos Regulatórios", "P&D Farmacêutico", "Analista Clínico"]
+    },
+    "Nursing": {
+      "D": ["Enfermeiro-Chefe", "Coordenador de Cuidados", "Gerente Clínico", "Gerente de Unidade", "Empreendedor de Cuidados"],
+      "I": ["Coach de Saúde", "Consultor de Pacientes", "Instrutor de Cuidados", "Educador de Saúde Comunitária", "Consultor de Apoio Médico"],
+      "S": ["Enfermeiro Hospitalar", "Enfermeiro Domiciliar", "Assistente de Cuidados", "Cuidador", "Enfermeiro Coordenador"],
+      "C": ["Enfermeiro Anestesista", "Enfermeiro de Centro Cirúrgico", "Enfermeiro Especializado", "Analista Clínico", "Analista de Qualidade Assistencial"]
+    },
+    "Nutrition": {
+      "D": ["Gerente de Nutrição", "Empreendedor de Nutrição", "Gerente de Bem-Estar", "Consultor de Nutrição", "Gerente de Programas de Saúde"],
+      "I": ["Coach de Nutrição", "Influenciador de Saúde", "Consultor Nutricional", "Palestrante de Bem-Estar", "Embaixador de Marca de Saúde"],
+      "S": ["Nutricionista", "Consultor Dietético", "Assistente de Dietética", "Consultor de Apoio em Saúde", "Cuidados Nutricionais"],
+      "C": ["Nutricionista Clínico", "Analista de Nutrição", "Pesquisador de Nutrição", "Controlador de Qualidade de Alimentos", "Analista de Nutrição Clínica"]
+    },
+    "Public Health": {
+      "D": ["Gerente de Programas de Saúde", "Consultor de Políticas", "Gerente de ONG", "Diretor de Saúde Pública", "Consultor de Saúde"],
+      "I": ["Gerente de Saúde Comunitária", "Educador de Saúde", "Palestrante de Saúde", "Comunicação em Saúde", "Gerente de Advocacy"],
+      "S": ["Coordenador de ONG", "Agente Social de Saúde", "Assistente de Programa", "Apoio Comunitário", "Gestor de Casos"],
+      "C": ["Epidemiologista", "Analista de Dados de Saúde", "Pesquisador de Saúde Pública", "Analista de Políticas", "Oficial de Monitoramento e Avaliação"]
+    }
+  },
+  "Creative & Media": {
+    "Graphic Design": {
+      "D": ["Diretor Criativo", "Diretor de Arte", "Designer de Marca", "Designer de Produto", "Empreendedor Criativo"],
+      "I": ["Designer de Mídias Sociais", "Criador de Conteúdo", "Motion Designer", "Designer de Eventos", "Influenciador de UI"],
+      "S": ["Designer Gráfico", "Designer de Impressos", "Ilustrador", "Suporte de Design", "Designer Assistente"],
+      "C": ["Designer de UX/UI", "Analista de Design", "Designer de Embalagens", "Designer Visual", "Designer de UI"]
+    },
+    "Audiovisual": {
+      "D": ["Diretor de Produção", "Produtor Audiovisual", "Gerente de Projetos de Mídia", "Empreendedor Audiovisual", "Gerente de Estúdio"],
+      "I": ["Apresentador de TV", "Apresentador", "Repórter", "Criador de Conteúdo", "Apresentador de Mídia"],
+      "S": ["Assistente de Produção", "Coordenador de Estúdio", "Suporte Técnico", "Assistente de Direção", "Comunidade de Mídia"],
+      "C": ["Diretor", "Editor de Vídeo", "Técnico de Som", "Técnico de Iluminação", "Motion Designer"]
+    },
+    "Journalism": {
+      "D": ["Editor-Chefe", "Diretor de Mídia", "Jornalista Investigativo", "Estrategista de Mídia", "Empreendedor de Mídia"],
+      "I": ["Jornalista de TV", "Repórter", "Apresentador", "Podcaster", "Locutor de Rádio"],
+      "S": ["Assistente Editorial", "Community Manager de Mídia", "Coordenador de Conteúdo", "Suporte Editorial", "Assistente de Pesquisa"],
+      "C": ["Jornalista Web", "Redator Publicitário", "Redator de SEO", "Analista de Mídia", "Verificador de Fatos"]
+    },
+    "Communication": {
+      "D": ["Gerente de Comunicação", "Gerente de Relações Públicas", "Estrategista de Marca", "Gerente de Mídia", "Consultor de Comunicação"],
+      "I": ["Community Manager", "Gerente de Mídias Sociais", "Gerente de Eventos", "Gerente de Influenciadores", "Palestrante"],
+      "S": ["Assistente de Comunicação", "Relações Públicas", "Atendimento ao Cliente", "Apoio Comunitário", "Assistente de Comunicação Interna"],
+      "C": ["Redator Publicitário", "Estrategista de Conteúdo", "Redator de SEO", "Analista de Comunicação", "Responsável pela Documentação"]
+    },
+    "Photography": {
+      "D": ["Empreendedor de Fotografia", "Diretor de Arte de Fotografia", "Gerente de Estúdio", "Fotógrafo de Marca", "Fotógrafo de Eventos"],
+      "I": ["Fotógrafo de Eventos", "Influenciador de Fotografia", "Fotógrafo de Viagens", "Criador de Conteúdo Social", "Fotógrafo de Retratos"],
+      "S": ["Assistente de Fotografia", "Retocador de Fotos", "Suporte de Estúdio", "Comunidade de Fotografia", "Arquivista de Fotos"],
+      "C": ["Fotógrafo de Produtos", "Retocador Profissional", "Editor de Fotos", "Analista de Conteúdo Visual", "Fotógrafo de Catálogo"]
+    },
+    "Video Editing": {
+      "D": ["Diretor de Pós-produção", "Empreendedor de Vídeo", "Gerente de Projetos de Vídeo", "Gerente de Estúdio", "Líder Criativo"],
+      "I": ["Criador de Conteúdo em Vídeo", "Editor de YouTube", "Estrategista de Vídeo Social", "Criador de Vídeo para Influenciadores", "Apresentador de Mídia"],
+      "S": ["Assistente de Edição", "Suporte de Produção", "Comunidade de Vídeo", "Editor de Vídeo Júnior", "Assistente de Conteúdo"],
+      "C": ["Editor de Vídeo", "Motion Designer", "Editor de Vídeo (Técnico)", "Especialista em Pós-produção", "Editor de VFX"]
+    },
+    "2D/3D Animation": {
+      "D": ["Diretor Criativo", "Gerente de Estúdio de Animação", "Gerente de Projetos de Animação", "Empreendedor de Animação", "Líder de Arte"],
+      "I": ["Criador de Conteúdo de Animação", "Apresentador de Storyboard", "Influenciador de Animação", "Animador de Mídia", "Instrutor Criativo"],
+      "S": ["Assistente de Animação", "Designer Júnior", "Suporte de Animação", "Assistente de Produção", "Comunidade de Design"],
+      "C": ["Animador 2D", "Animador 3D", "Motion Designer", "Modelador 3D", "Artista de VFX"]
+    },
+    "Content Creation": {
+      "D": ["Gerente de Conteúdo de Marca", "Empreendedor Digital", "Estrategista de Mídia", "Diretor Criativo", "Produtor de Conteúdo"],
+      "I": ["Influenciador", "YouTuber", "TikToker", "Podcaster", "Criador de Mídias Sociais"],
+      "S": ["Construtor de Comunidades", "Assistente de Conteúdo", "Assistente de Mídias Sociais", "Suporte Criativo", "Coordenador de Conteúdo"],
+      "C": ["Estrategista de Conteúdo", "Redator de Conteúdo SEO", "Roteirista", "Analista de Conteúdo", "Redator Publicitário"]
+    }
+  },
+  "Law & Social Sciences": {
+    "Law": {
+      "D": ["Advogado Empresarial", "Diretor Jurídico", "Gerente de Compliance", "Empreendedor de LegalTech", "Negociador"],
+      "I": ["Advogado", "Consultor Jurídico", "Mediador", "Consultor Jurídico de RH", "Jurídico de Relações Públicas"],
+      "S": ["Assistente Jurídico", "Gerente de Contratos", "Consultor Administrativo", "Assistente de Cartório", "Suporte de RH"],
+      "C": ["Assessor Jurídico", "Oficial de Compliance", "Advogado Tributarista", "Encarregado de Proteção de Dados", "Analista Jurídico"]
+    },
+    "Political Science": {
+      "D": ["Consultor de Políticas", "Diretor de ONG", "Consultor Político", "Gerente de Campanha", "Diplomata"],
+      "I": ["Porta-voz", "Oficial de Comunicação Política", "Lobista", "Community Manager Político", "Palestrante"],
+      "S": ["Coordenador de ONG", "Assessor Parlamentar", "Oficial de Projetos", "Coordenador de Programas Sociais", "Gestor de Casos"],
+      "C": ["Analista Político", "Pesquisador", "Analista de Políticas Públicas", "Oficial de Monitoramento e Avaliação", "Analista de Dados Políticos"]
+    },
+    "Sociology": {
+      "D": ["Consultor Social", "Gerente de Projetos de ONG", "Empreendedor Social", "Consultor de Políticas", "Gerente de Associação"],
+      "I": ["Instrutor", "Facilitador", "Construtor de Comunidades", "Assessor Social", "Jornalista Social"],
+      "S": ["Assistente de Assistente Social", "Coordenador de Projetos", "Educador", "Assistente Social", "Apoio a ONG"],
+      "C": ["Pesquisador", "Analista Social", "Pesquisador de UX", "Analista de Dados Sociais", "Especialista em Documentação"]
+    },
+    "Psychology": {
+      "D": ["Coach Executivo", "Consultor de RH", "Empreendedor de Coaching", "Instrutor de Liderança", "Gerente de Bem-Estar"],
+      "I": ["Psicólogo Clínico", "Life Coach", "Instrutor de Soft Skills", "Orientador de Carreira", "Palestrante"],
+      "S": ["Psicólogo Escolar", "Consultor Familiar", "Assistente de Terapeuta", "Conselheiro de Cuidados", "Assessor Social"],
+      "C": ["Neuropsicólogo", "Analista Comportamental", "Pesquisador de UX", "Pesquisador", "Analista de Dados Comportamentais"]
+    },
+    "International Relations": {
+      "D": ["Diplomata", "Gerente de País", "Consultor Internacional", "Consultor de Políticas", "Diretor de ONG"],
+      "I": ["Negociador Internacional", "Relações Públicas Internacionais", "Gerente de Parcerias", "Lobista", "Conector de Negócios"],
+      "S": ["Coordenador de ONG", "Oficial de Programas", "Oficial de Apoio Internacional", "Community Manager", "Assistente de Projetos"],
+      "C": ["Analista Geopolítico", "Analista de Mercado Internacional", "Pesquisador", "Analista de Políticas", "Oficial de Monitoramento"]
+    },
+    "Social Work": {
+      "D": ["Gerente de ONG", "Gerente de Programas", "Empreendedor Social", "Gerente de Projetos Sociais", "Consultor de Políticas"],
+      "I": ["Assessor Social", "Facilitador Social", "Coach Comunitário", "Palestrante Social", "Community Manager"],
+      "S": ["Assistente de Assistente Social", "Assistente Social", "Gestor de Casos", "Oficial de Apoio à Família", "Apoio Comunitário"],
+      "C": ["Analista Social", "Pesquisador Social", "Oficial de Monitoramento e Avaliação", "Especialista em Documentação", "Analista de Dados Sociais"]
+    },
+    "Philosophy": {
+      "D": ["Consultor de Estratégia", "Empreendedor Intelectual", "Coach de Liderança", "Diretor Acadêmico", "Palestrante"],
+      "I": ["Instrutor", "Palestrante de Conferências", "Life Coach", "Facilitador de Debates", "Criador de Conteúdo Educacional"],
+      "S": ["Professor", "Consultor Acadêmico", "Mentor", "Assistente Acadêmico", "Construtor de Comunidades"],
+      "C": ["Pesquisador", "Escritor", "Analista de Conteúdo", "Redator Publicitário", "Responsável pela Documentação"]
+    },
+    "History": {
+      "D": ["Diretor Cultural", "Gerente de Projetos de Patrimônio", "Empreendedor Cultural", "Consultor de Patrimônio", "Gerente de Museu"],
+      "I": ["Guia Cultural", "Jornalista de História", "Palestrante de Conferências", "Criador de Conteúdo Histórico", "Facilitador Cultural"],
+      "S": ["Arquivista", "Assistente de Museu", "Assistente Educacional", "Comunidade Cultural", "Apoio ao Patrimônio"],
+      "C": ["Historiador", "Pesquisador", "Especialista em Documentação", "Analista de Conteúdo Histórico", "Escritor Especializado"]
+    }
+  },
+  "Architecture & Environment": {
+    "Architecture": {
+      "D": ["Arquiteto Chefe", "Diretor de Escritório de Arquitetura", "Designer Urbano", "Gerente de Projetos de Construção", "Empreendedor de Arquitetura"],
+      "I": ["Consultor de Arquitetura", "Consultor Imobiliário", "Vendas de Design", "Relações Públicas de Arquitetura", "Facilitador de Projetos Urbanos"],
+      "S": ["Assistente de Arquiteto", "Desenhista", "Coordenador de Obra", "Suporte Técnico", "Assistente de Design"],
+      "C": ["Arquiteto", "Gerente de BIM", "Arquiteto Técnico", "Projetista Estrutural", "Analista de Projetos Arquitetônicos"]
+    },
+    "Urban Planning": {
+      "D": ["Gestor de Planejamento Urbano", "Diretor de Projetos Urbanos", "Consultor Territorial", "Gerente de Planejamento Urbano", "Formulador de Políticas Urbanas"],
+      "I": ["Consultor de Desenvolvimento Urbano", "Facilitador Territorial", "Lobista Urbano", "Comunicação de Projetos Urbanos", "Facilitador de Projetos"],
+      "S": ["Assistente de Planejamento Urbano", "Coordenador de Projetos Municipais", "Suporte de Planejamento", "Assistente Administrativo Urbano", "Oficial de Desenvolvimento Local"],
+      "C": ["Urbanista", "Analista Territorial", "Cartógrafo Urbano", "Analista de Dados Espaciais", "Especialista em Planejamento Urbano"]
+    },
+    "Interior Design": {
+      "D": ["Diretor de Design de Interiores", "Gerente de Projetos de Design", "Empreendedor de Decoração", "Gerente de Design de Varejo", "Gerente de Estúdio"],
+      "I": ["Decorador de Eventos", "Consultor de Design", "Criador de Conteúdo de Decoração", "Influenciador de Design", "Vendas de Design de Interiores"],
+      "S": ["Assistente de Decorador", "Coordenador de Projetos de Interiores", "Suporte de Obra de Decoração", "Assistente de Arquiteto de Interiores", "Decorador Júnior"],
+      "C": ["Designer de Interiores", "Planejador de Espaços", "Designer Técnico", "Designer CAD de Interiores", "Visual Merchandiser"]
+    },
+    "Environment & Sustainable Development": {
+      "D": ["Gerente de Sustentabilidade", "Consultor Ambiental", "Empreendedor Verde", "Gerente de Projetos de RSC", "Estrategista Climático"],
+      "I": ["Instrutor Ambiental", "Ativista Ambiental", "Comunicação de RSC", "Consultor de ONG", "Palestrante Ambiental"],
+      "S": ["Assistente de RSC", "Coordenador de Projetos Ambientais", "Apoio a ONG", "Oficial de Campo Ambiental", "Oficial Ambiental Comunitário"],
+      "C": ["Engenheiro Ambiental", "Analista de Carbono", "Especialista em RSC", "Analista de Dados Ambientais", "Auditor Ambiental"]
+    },
+    "Geomatics": {
+      "D": ["Gerente de Projetos de GIS", "Consultor Geoespacial", "Gerente de Inovação em Geodados", "Empreendedor de Geotecnologia", "Líder de Projetos de Cartografia"],
+      "I": ["Consultor de GIS", "Instrutor de Geomática", "Vendas de Geodados", "Desenvolvedor de Negócios Geoespaciais", "Comunicação Cartográfica"],
+      "S": ["Técnico de GIS", "Assistente de Cartógrafo", "Suporte de Geomática", "Operador de Dados Geográficos", "Assistente de Campo"],
+      "C": ["Engenheiro de Geomática", "Analista de GIS", "Cartógrafo", "Analista de Dados Espaciais", "Especialista em Sensoriamento Remoto"]
+    }
+  },
+  "Agriculture & Agri-food": {
+    "Agronomy": {
+      "D": ["Gerente de Agronegócio", "Diretor de Operações Agrícolas", "Empreendedor Agrícola", "Consultor de Agronomia", "Gerente de Projetos Agrícolas"],
+      "I": ["Consultor Agrícola", "Vendas Agrícolas", "Instrutor Agrícola", "Desenvolvedor de Negócios Agrícolas", "Consultor Agrícola"],
+      "S": ["Técnico Agrícola", "Assistente de Agrônomo", "Agente de Campo", "Coordenador de Operações", "Suporte de Produção"],
+      "C": ["Engenheiro Agrônomo", "Analista de Solo e Culturas", "Especialista em Fertilização", "Pesquisador de Agronomia", "Analista de Dados Agrícolas"]
+    },
+    "Animal Production": {
+      "D": ["Diretor de Pecuária", "Empreendedor Rural", "Gerente de Produção Animal", "Consultor de Pecuária", "Gerente de Operações"],
+      "I": ["Consultor Agrícola", "Vendas de Ração Animal", "Instrutor de Pecuária", "Desenvolvedor de Negócios Agrícolas", "Consultor de Bem-Estar Animal"],
+      "S": ["Técnico de Pecuária", "Assistente Veterinário", "Agente de Operações Rurais", "Cuidador de Animais", "Coordenador de Fazenda"],
+      "C": ["Zootecnista", "Veterinário", "Analista de Nutrição Animal", "Controlador de Qualidade Pecuária", "Pesquisador de Produção Animal"]
+    },
+    "Agri-food": {
+      "D": ["Gerente de Produção Agroalimentar", "Diretor de Fábrica", "Empreendedor da Indústria Alimentar", "Diretor de Qualidade", "Gerente de Operações"],
+      "I": ["Vendas Agroalimentares", "Marketing de Alimentos", "Consultor de Produtos Alimentares", "Instrutor da Indústria Alimentar", "Desenvolvedor de Negócios"],
+      "S": ["Técnico de Produção", "Controlador de Qualidade", "Assistente de Laboratório Agroalimentar", "Agente de Logística Alimentar", "Suporte de Produção"],
+      "C": ["Engenheiro Agroalimentar", "Gerente de Qualidade", "Analista de Segurança Alimentar", "Cientista de Alimentos de P&D", "Auditor de Qualidade"]
+    },
+    "Agricultural Technologies": {
+      "D": ["Fundador de AgriTech", "Gerente de Produto de Agricultura Digital", "Diretor de Inovação Agrícola", "Consultor de Agricultura Inteligente", "Gerente de Projetos de AgriTech"],
+      "I": ["Consultor de Agricultura Digital", "Instrutor de AgriTech", "Vendas de Soluções Agrícolas", "Desenvolvedor de Negócios de AgriTech", "Comunidade de AgriTech"],
+      "S": ["Técnico de Sistemas Agrícolas", "Suporte de IoT Agrícola", "Assistente de Operações Digitais", "Técnico de Campo", "Coordenador de Campo"],
+      "C": ["Engenheiro de AgriTech", "Analista de Dados Agrícolas", "Especialista em Irrigação Inteligente", "Engenheiro de IoT Agrícola", "Analista de Produção Agrícola"]
+    }
+  },
+  "Services & Hospitality": {
+    "Tourism": {
+      "D": ["Diretor de Agência de Viagens", "Gerente de Viagens", "Empreendedor de Turismo", "Gerente de Produto Turístico", "Gerente de Operações Turísticas"],
+      "I": ["Guia Turístico", "Facilitador de Turismo", "Influenciador de Viagens", "Consultor de Viagens", "Vendas de Turismo"],
+      "S": ["Agente de Viagens", "Consultor de Clientes de Turismo", "Recepcionista de Agência", "Assistente de Reservas", "Suporte ao Cliente de Turismo"],
+      "C": ["Analista de Turismo", "Analista de Receita Hoteleira", "Planejador de Roteiros", "Controlador de Qualidade de Turismo", "Analista de Dados de Turismo"]
+    },
+    "Hospitality": {
+      "D": ["Diretor de Hotel", "Gerente de Resort", "Gerente de Recepção", "Empreendedor Hoteleiro", "Gerente de Operações Hoteleiras"],
+      "I": ["Gerente de Relacionamento com Hóspedes", "Concierge", "Anfitrião de Hotel", "Gerente de Comunicação Hoteleira", "Vendas Hoteleiras"],
+      "S": ["Recepcionista", "Assistente de Hotel", "Gerente de Governança", "Atendente de Atendimento ao Cliente", "Suporte de Governança"],
+      "C": ["Gerente de Receitas", "Gerente de Qualidade Hoteleira", "Analista de Desempenho Hoteleiro", "Controller de Operações", "Gerente de Reservas"]
+    },
+    "Food Service": {
+      "D": ["Gerente de Restaurante", "Empreendedor de Restaurantes", "Chef de Cozinha", "Gerente de Operações de A&B", "Diretor de Franquias de Restaurantes"],
+      "I": ["Chef de Eventos", "Garçom Premium", "Influenciador de Gastronomia", "Gerente de Marketing de Restaurantes", "Consultor de Negócios de Alimentação"],
+      "S": ["Garçom", "Auxiliar de Cozinha", "Ajudante de Cozinha", "Atendente de Atendimento ao Cliente", "Subgerente de Restaurante"],
+      "C": ["Chef de Produção Culinária", "Controlador de Qualidade de Alimentos", "Higienista", "Oficial de Segurança Alimentar", "Analista de Custos de Restaurantes"]
+    },
+    "Events": {
+      "D": ["Gerente de Eventos", "Diretor de Agência de Eventos", "Gerente de Projetos de Eventos", "Empreendedor de Eventos", "Wedding Planner Sênior"],
+      "I": ["Anfitrião de Eventos", "Apresentador", "Community Manager de Eventos", "Influenciador de Eventos", "Consultor de Comunicação de Eventos"],
+      "S": ["Coordenador de Eventos", "Assistente de Organização", "Suporte de Logística de Eventos", "Agente de Recepção", "Assistente de Produção"],
+      "C": ["Planejador de Eventos", "Analista de Logística de Eventos", "Controlador de Orçamento de Eventos", "Gerente de Qualidade de Eventos", "Analista de Operações"]
+    }
+  },
+  "Education & Training": {
+    "Teaching": {
+      "D": ["Diretor de Escola", "Inspetor Pedagógico", "Gerente Acadêmico", "Chefe de Departamento", "Empreendedor de Educação"],
+      "I": ["Professor", "Professor Universitário", "Instrutor", "Facilitador Pedagógico", "Palestrante de Conferências de Educação"],
+      "S": ["Assistente de Ensino", "Supervisor de Educação", "Coordenador Escolar", "Oficial de Apoio ao Estudante", "Tutor"],
+      "C": ["Pesquisador de Educação", "Designer de Currículo", "Analista de Currículo", "Redator de Programas", "Avaliador Acadêmico"]
+    },
+    "Vocational Training": {
+      "D": ["Diretor de Centro de Treinamento", "Consultor de Treinamento", "Empreendedor de Treinamento", "Gerente de T&D", "Gerente de Treinamento"],
+      "I": ["Instrutor", "Coach Profissional", "Facilitador de Treinamento", "Consultor de Treinamento de RH", "Desenvolvedor de Negócios de Treinamento"],
+      "S": ["Assistente de Treinamento", "Coordenador de Treinamento", "Suporte Administrativo de Treinamento", "Gerente de Estagiários", "Facilitador de Treinamento"],
+      "C": ["Designer Instrucional", "Designer de E-learning", "Analista de Competências", "Oficial de Qualidade da Aprendizagem", "Analista de Dados de Treinamento"]
+    },
+    "Coaching & Personal Development": {
+      "D": ["Coach Executivo", "Coach de Negócios", "Consultor de Desempenho", "Empreendedor de Coaching", "Mentor de Liderança"],
+      "I": ["Coach Motivacional", "Life Coach", "Palestrante", "Instrutor de Soft Skills", "Influenciador de Desenvolvimento Pessoal"],
+      "S": ["Coach de Apoio", "Orientador de Carreira", "Coach Escolar", "Assistente de Coaching", "Apoio ao Bem-Estar"],
+      "C": ["Coach Analítico", "Consultor Comportamental", "Coach de Carreira", "Analista de Comportamento", "Coach de Desempenho Estruturado"]
+    }
+  },
+  "Modern Languages & Literature": {
+    "Modern Languages": {
+      "D": ["Desenvolvedor de Negócios Internacionais", "Gerente de Exportação Linguística", "Gerente de Projetos Internacionais", "Consultor de Comunicação Global", "Empreendedor de Serviços Linguísticos"],
+      "I": ["Intérprete", "Tradutor", "Guia Turístico Internacional", "Facilitador Cultural", "Community Manager Multilíngue"],
+      "S": ["Assistente Bilíngue", "Suporte ao Cliente Internacional", "Secretário Multilíngue", "Agente de Comunicação", "Assistente Administrativo Internacional"],
+      "C": ["Tradutor Especializado", "Linguista", "Analista Linguístico", "Revisor Profissional", "Terminólogo"]
+    },
+    "Literature": {
+      "D": ["Diretor Editorial", "Editor", "Empreendedor de Mídia", "Gerente de Conteúdo", "Consultor de Comunicação Cultural"],
+      "I": ["Escritor", "Jornalista", "Blogueiro", "Roteirista", "Criador de Conteúdo Literário"],
+      "S": ["Assistente Editorial", "Bibliotecário", "Assistente de Redação", "Apoio Cultural", "Facilitador de Leitura"],
+      "C": ["Crítico Literário", "Pesquisador de Literatura", "Escritor Profissional", "Revisor", "Analista de Conteúdo"]
+    }
+  }
+}

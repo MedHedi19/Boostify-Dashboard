@@ -1,0 +1,126 @@
+{
+  "domains": [
+    {
+      "label": "A. İş ve Yönetim",
+      "specialties": [
+        "Yönetim",
+        "Pazarlama",
+        "Dijital Pazarlama",
+        "Uluslararası Ticaret",
+        "Finans",
+        "Muhasebe",
+        "Denetim",
+        "Girişimcilik",
+        "İnsan Kaynakları Yönetimi",
+        "Lojistik ve Tedarik Zinciri"
+      ]
+    },
+    {
+      "label": "B. BT ve Dijital",
+      "specialties": [
+        "Web Geliştirme",
+        "Mobil Geliştirme",
+        "Yapay Zekâ",
+        "Veri Bilimi / Büyük Veri",
+        "Siber Güvenlik",
+        "Ağlar ve Telekomünikasyon",
+        "UX/UI Tasarımı",
+        "Oyun Geliştirme",
+        "Bulut Bilişim"
+      ]
+    },
+    {
+      "label": "C. Mühendislik ve Teknik",
+      "specialties": [
+        "Endüstri Mühendisliği",
+        "Makine Mühendisliği",
+        "Elektrik Mühendisliği",
+        "İnşaat Mühendisliği",
+        "Kimya Mühendisliği",
+        "Enerji Mühendisliği",
+        "Endüstriyel Bakım",
+        "Otomasyon ve Robotik"
+      ]
+    },
+    {
+      "label": "D. Bilim ve Sağlık",
+      "specialties": [
+        "Biyoloji",
+        "Biyokimya",
+        "Biyoteknoloji",
+        "Kimya",
+        "Fizik",
+        "Tıp",
+        "Eczacılık",
+        "Hemşirelik",
+        "Beslenme",
+        "Halk Sağlığı"
+      ]
+    },
+    {
+      "label": "E. Yaratıcı ve Medya",
+      "specialties": [
+        "Grafik Tasarım",
+        "Görsel-İşitsel",
+        "Gazetecilik",
+        "İletişim",
+        "Fotoğrafçılık",
+        "Video Kurgu",
+        "2D/3D Animasyon",
+        "İçerik Üretimi"
+      ]
+    },
+    {
+      "label": "F. Hukuk ve Sosyal Bilimler",
+      "specialties": [
+        "Hukuk",
+        "Siyaset Bilimi",
+        "Sosyoloji",
+        "Psikoloji",
+        "Uluslararası İlişkiler",
+        "Sosyal Hizmet",
+        "Felsefe",
+        "Tarih"
+      ]
+    },
+    {
+      "label": "G. Mimarlık ve Çevre",
+      "specialties": [
+        "Mimarlık",
+        "Şehir Planlama",
+        "İç Mimarlık",
+        "Çevre ve Sürdürülebilir Kalkınma",
+        "Jeomatik"
+      ]
+    },
+    {
+      "label": "H. Tarım ve Gıda Sanayii",
+      "specialties": [
+        "Ziraat",
+        "Hayvansal Üretim",
+        "Gıda Sanayii",
+        "Tarım Teknolojisi"
+      ]
+    },
+    {
+      "label": "I. Hizmet ve Konaklama",
+      "specialties": ["Turizm", "Konaklama", "Restoran", "Etkinlikler"]
+    },
+    {
+      "label": "J. Eğitim ve Öğretim",
+      "specialties": [
+        "Öğretmenlik",
+        "Mesleki Eğitim",
+        "Koçluk ve Kişisel Gelişim"
+      ]
+    },
+    {
+      "label": "K. Diller ve Edebiyat",
+      "specialties": [
+        "Çeviri ve Tercümanlık",
+        "Dil Öğretimi",
+        "Edebiyat"
+      ]
+    }
+  ]
+}

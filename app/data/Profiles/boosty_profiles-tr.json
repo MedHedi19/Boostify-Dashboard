@@ -1,0 +1,450 @@
+{
+  "Business & Management": {
+    "Management": {
+      "D": ["Şube Müdürü", "İş Birimi Yöneticisi", "Operasyon Yöneticisi", "Strateji Danışmanı", "Proje Yöneticisi"],
+      "I": ["Hesap Yöneticisi", "Ortaklık Yöneticisi", "Satış Yöneticisi", "Etkinlik Yöneticisi", "Müşteri Başarısı Lideri"],
+      "S": ["Ofis Yöneticisi", "İdari Koordinatör", "Müşteri Hizmetleri Yöneticisi", "Arka Ofis Yöneticisi", "Yönetici Yardımcısı"],
+      "C": ["Yönetim Kontrolörü", "İş Analisti", "İç Denetçi", "PMO", "Süreç Yöneticisi"]
+    },
+    "Marketing": {
+      "D": ["Büyüme Yöneticisi", "Marka Yöneticisi", "Müşteri Kazanım Yöneticisi", "Trafik Yöneticisi", "Dijital İş Geliştirme Uzmanı"],
+      "I": ["Topluluk Yöneticisi", "Etkileyici Pazarlama Yöneticisi", "Sosyal Medya Stratejisti", "Etkinlik Pazarlama Yöneticisi", "İçerik Üreticisi"],
+      "S": ["CRM Yöneticisi", "Müşteri Başarısı Pazarlaması", "Sadakat Yöneticisi", "E-posta Pazarlama Uzmanı", "Müşteri İlişkileri Sorumlusu"],
+      "C": ["Pazarlama Analisti", "SEO Uzmanı", "Veri Pazarlama Analisti", "UX Araştırmacısı", "Dönüşüm Oranı Optimizasyon Uzmanı"]
+    },
+    "Digital Marketing": {
+      "D": ["Büyüme Hacker'ı", "Performans Pazarlama Yöneticisi", "Müşteri Kazanım Yöneticisi", "E-ticaret Yöneticisi", "Dijital Sorumlusu"],
+      "I": ["İçerik Yöneticisi", "Sosyal Medya Stratejisti", "TikTok Stratejisti", "Etkileyici Pazarlama Yöneticisi", "YouTube Stratejisti"],
+      "S": ["CRM Uzmanı", "Müşteri Yolculuğu Yöneticisi", "Topluluk Oluşturucu", "E-posta Otomasyon Uzmanı", "Çevrim İçi Destek Yöneticisi"],
+      "C": ["SEO/SEA Uzmanı", "Pazarlama Otomasyon Uzmanı", "Web Analisti", "UX Analisti", "Veri Pazarlama Analisti"]
+    },
+    "International Trade": {
+      "D": ["İhracat Yöneticisi", "Uluslararası İş Geliştirme Uzmanı", "Ülke Yöneticisi", "İthalat-İhracat Yöneticisi", "Trader"],
+      "I": ["Kilit Müşteri Yöneticisi", "Ortaklık Yöneticisi", "İş Bağlantı Uzmanı", "Uluslararası Fuar Yöneticisi", "Uluslararası Müzakereci"],
+      "S": ["İhracat Koordinatörü", "Uluslararası Müşteri Hizmetleri", "Lojistik Koordinatörü", "Hesap Destek Uzmanı", "Tedarik İrtibat Görevlisi"],
+      "C": ["Uluslararası Pazar Analisti", "Gümrük Uzmanı", "Uyum Görevlisi", "Fiyatlandırma Analisti", "Satın Alma Analisti"]
+    },
+    "Finance": {
+      "D": ["Finans Direktörü (CFO)", "Yatırım Yöneticisi", "Risk Sermayesi Analisti", "Finans Danışmanı", "Risk Yöneticisi"],
+      "I": ["Varlık Danışmanı", "Mali Müşavir", "İlişki Yöneticisi", "Fintech Satış Uzmanı", "Sigorta Danışmanı"],
+      "S": ["Hazine Asistanı", "Kredi Görevlisi", "Bireysel Bankacılık Danışmanı", "Portföy Yöneticisi", "Finans Arka Ofisi"],
+      "C": ["Finansal Analist", "Mali Kontrolör", "Uyum Analisti", "Finansal Denetçi", "Finans Veri Analisti"]
+    },
+    "Accounting": {
+      "D": ["Baş Muhasebeci", "Vergi Yöneticisi", "İdari ve Mali İşler Direktörü", "Tahsilat Yöneticisi", "ERP Danışmanı"],
+      "I": ["Vergi Danışmanı", "Muhasebe Danışmanı", "ERP Eğitmeni", "Hesap Yöneticisi (Muhasebe Yazılımı)", "İş Danışmanı"],
+      "S": ["Muhasebeci", "Defter Tutucu", "Faturalama Yöneticisi", "Bordro Görevlisi", "Mali Asistan"],
+      "C": ["Yeminli Mali Müşavir", "Denetçi", "Vergi Uzmanı", "İç Kontrolör", "Uyum Analisti"]
+    },
+    "Audit": {
+      "D": ["Denetim Başkanı", "İç Denetim Yöneticisi", "Kurumsal Yönetim Yöneticisi", "Hile Araştırmacısı", "Risk Danışmanı"],
+      "I": ["Denetim Danışmanı", "İş Danışmanı", "Uyum Eğitmeni", "Müşteri Danışmanlığı", "Finans Danışmanı"],
+      "S": ["Denetim Asistanı", "Kalite Kontrol Görevlisi", "Dokümantasyon Görevlisi", "Uyum Destek Uzmanı", "Süreç İnceleme Uzmanı"],
+      "C": ["İç Denetçi", "Bağımsız Denetçi", "Risk Analisti", "Kalite Kontrolörü", "Uyum Analisti"]
+    },
+    "Entrepreneurship": {
+      "D": ["Girişim Kurucusu", "CEO", "İş Stratejisti", "Ürün Sahibi", "Franchise Sahibi"],
+      "I": ["Girişim Evangelisti", "Satış Kurucusu", "Marka Girişimcisi", "Sunum Danışmanı", "Networking Uzmanı"],
+      "S": ["Operasyon Ortak Kurucusu", "Hizmet İşletmesi Sahibi", "Müşteri Başarısı Kurucusu", "Topluluk Girişimi Yöneticisi", "İK Kurucusu"],
+      "C": ["SaaS Analisti", "Finans Kurucusu", "Veri Girişimi Kurucusu", "Süreç Girişimi Yöneticisi", "Teknoloji Girişimi Analisti"]
+    },
+    "Human Resources Management": {
+      "D": ["İK Yöneticisi", "Yetenek Kazanımı Lideri", "İK İş Ortağı", "Yetenek Avcısı (Headhunter)", "Öğrenme Yöneticisi"],
+      "I": ["İşe Alım Uzmanı", "İşveren Markası Yöneticisi", "Kariyer Koçu", "Sosyal Beceri Eğitmeni", "Topluluk İK"],
+      "S": ["İK Asistanı", "Bordro Yöneticisi", "Refah Görevlisi", "Eğitim Koordinatörü", "Çalışan Başarısı Yöneticisi"],
+      "C": ["İK Analisti", "Ücret Analisti", "İKBS Uzmanı", "Uyum İK", "Yetenek Veri Analisti"]
+    },
+    "Logistics & Supply Chain": {
+      "D": ["Tedarik Zinciri Yöneticisi", "Operasyon Yöneticisi", "Satın Alma Yöneticisi", "Filo Yöneticisi", "Depo Yöneticisi"],
+      "I": ["Tedarikçi İlişkileri Yöneticisi", "Lojistik Satış Uzmanı", "Tedarik İş Geliştirme", "Müzakereci", "Taşımacılık Koordinatörü"],
+      "S": ["Lojistik Koordinatörü", "Stok Yöneticisi", "Planlama Asistanı", "Sevkiyat Görevlisi", "Müşteri Operasyonları"],
+      "C": ["Talep Planlamacısı", "Satın Alma Analisti", "Tedarik Analisti", "Tedarik Veri Analisti", "Tedarik Kalite Görevlisi"]
+    }
+  },
+  "IT & Digital": {
+    "Web Development": {
+      "D": ["Teknik Lider", "Web Ürün Yöneticisi", "Girişim CTO'su", "Scrum Master", "Web Proje Yöneticisi"],
+      "I": ["Web Danışmanı", "Teknoloji Müşteri Başarısı", "Satış Mühendisi", "Web Eğitmeni", "Teknoloji Evangelisti"],
+      "S": ["Web Entegratörü", "QA Test Uzmanı", "Web Destek", "Web Yöneticisi", "WordPress Uzmanı"],
+      "C": ["Ön Yüz Geliştirici", "Arka Yüz Geliştirici", "Full Stack Geliştirici", "DevOps Mühendisi", "Yazılım Mühendisi"]
+    },
+    "Mobile Development": {
+      "D": ["Mobil Proje Yöneticisi", "Uygulama Ürün Sahibi", "Mobil CTO", "Girişim Kurucusu (Uygulama)", "Mobil Teknik Lider"],
+      "I": ["Mobil Danışman", "Uygulama Satış Mühendisi", "Mobil Eğitmen", "Teknoloji Evangelisti", "Mobil Müşteri Başarısı"],
+      "S": ["Mobil QA Test Uzmanı", "Mobil Destek", "Uygulama Entegratörü", "Uygulama Bakım Uzmanı", "Mobil UX Asistanı"],
+      "C": ["Android Geliştirici", "iOS Geliştirici", "Flutter Geliştirici", "React Native Geliştirici", "Mobil Mühendis"]
+    },
+    "Artificial Intelligence": {
+      "D": ["Yapay Zekâ Ürün Yöneticisi", "Yapay Zekâ Stratejisti", "Baş Yenilik Sorumlusu", "Yapay Zekâ Danışmanı", "Yapay Zekâ Başkanı"],
+      "I": ["Yapay Zekâ Eğitmeni", "Yapay Zekâ Danışmanı", "Prompt Mühendisi", "Yapay Zekâ Satış Uzmanı", "Veri Hikâye Anlatıcısı"],
+      "S": ["Yapay Zekâ Destek Analisti", "Veri Koordinatörü", "BI Asistanı", "Yapay Zekâ Operasyon Asistanı", "Raporlama Uzmanı"],
+      "C": ["Makine Öğrenimi Mühendisi", "NLP Mühendisi", "Bilgisayarlı Görü Mühendisi", "Yapay Zekâ Mühendisi", "Derin Öğrenme Mühendisi"]
+    },
+    "Data Science / Big Data": {
+      "D": ["Veri Başkanı", "Veri Stratejisti", "Baş Veri Sorumlusu", "BI Yöneticisi", "Veri Ürün Yöneticisi"],
+      "I": ["Veri Hikâye Anlatıcısı", "BI Danışmanı", "Analitik Danışmanı", "Veri Eğitmeni", "Veri Ön Satış"],
+      "S": ["Raporlama Analisti", "Veri Koordinatörü", "CRM Analisti", "BI Asistanı", "Veri Destek Analisti"],
+      "C": ["Veri Bilimci", "Veri Analisti", "Veri Mühendisi", "Büyük Veri Mühendisi", "İş Zekâsı Analisti"]
+    },
+    "Cybersecurity": {
+      "D": ["Güvenlik Yöneticisi", "SOC Yöneticisi", "Siber Güvenlik Danışmanı", "Etik Hackleme Lideri", "Risk Yöneticisi"],
+      "I": ["Güvenlik Farkındalık Eğitmeni", "Siber Güvenlik Ön Satış", "Siber Danışman", "Teknoloji İletişimcisi", "Müşteri Danışmanı"],
+      "S": ["SOC Analisti", "Güvenlik Operatörü", "Olay Müdahale Uzmanı", "İzleme Uzmanı", "Güvenlik Destek"],
+      "C": ["Etik Hacker", "Sızma Testi Uzmanı", "Kötü Amaçlı Yazılım Analisti", "Adli Bilişim Analisti", "GRC Analisti"]
+    },
+    "Networks & Telecoms": {
+      "D": ["Telekom Proje Yöneticisi", "Ağ Yöneticisi", "Yenilik Yöneticisi", "Operasyon Yöneticisi", "Telekom Danışmanı"],
+      "I": ["Telekom Satış", "Telekom Ön Satış", "Telekom Müşteri Başarısı", "Telekom Eğitmeni", "Ağ Danışmanı"],
+      "S": ["NOC Analisti", "Telekom Yardım Masası", "Ağ Destek", "Saha Mühendisi", "Destek Uzmanı"],
+      "C": ["Ağ Mühendisi", "Bulut Ağ Mühendisi", "RF Mühendisi", "VoIP Mühendisi", "Siber Telekom Analisti"]
+    },
+    "UX/UI Design": {
+      "D": ["Ürün Tasarımcısı", "Kreatif Direktör", "UX Yöneticisi", "Tasarım Lideri", "Marka Tasarımcısı"],
+      "I": ["UI Etkileyicisi", "Hareketli Grafik Tasarımcısı", "İçerik Tasarımcısı", "Sosyal Medya Tasarımcısı", "Etkinlik Tasarımcısı"],
+      "S": ["Grafik Tasarımcı", "UX Asistanı", "Tasarım Destek", "İllüstratör", "Baskı Tasarımcısı"],
+      "C": ["UX Araştırmacısı", "UI Tasarımcısı", "UX/UI Tasarımcısı", "Tasarım Analisti", "Etkileşim Tasarımcısı"]
+    },
+    "Game Development": {
+      "D": ["Oyun Yapımcısı", "Oyun Ürün Sahibi", "Stüdyo Yöneticisi", "Oyun Girişimcisi", "Oyun Proje Yöneticisi"],
+      "I": ["Oyun Yayıncısı", "Oyun Topluluk Yöneticisi", "Oyun Pazarlama Uzmanı", "Oyun İçerik Üreticisi", "Oyun Evangelisti"],
+      "S": ["QA Oyun Test Uzmanı", "Oyun Destek", "Seviye Asistanı", "Oyun Topluluk Destek", "Oyuncu Deneyimi Uzmanı"],
+      "C": ["Oyun Geliştirici", "Unity Geliştirici", "Unreal Engine Geliştirici", "Oynanış Programcısı", "Oyun Tasarımcısı"]
+    },
+    "Cloud Computing": {
+      "D": ["Bulut Mimarisi Yöneticisi", "DevOps Lideri", "Bulut Proje Yöneticisi", "Bulut CTO", "Yenilik Yöneticisi"],
+      "I": ["Bulut Danışmanı", "Bulut Ön Satış", "Bulut Eğitmeni", "Bulut Teknoloji Evangelisti", "Bulut Müşteri Başarısı"],
+      "S": ["Bulut Destek Mühendisi", "Sistem Yöneticisi", "DevOps Destek", "BT Destek Uzmanı", "Bulut Operasyonları"],
+      "C": ["Bulut Mühendisi", "DevOps Mühendisi", "AWS Mühendisi", "Azure Mühendisi", "Site Güvenilirlik Mühendisi"]
+    }
+  },
+  "Engineering & Technical": {
+    "Industrial Engineering": {
+      "D": ["Fabrika Müdürü", "Üretim Yöneticisi", "Yalın Yöneticisi", "Operasyon Yöneticisi", "Endüstriyel Danışman"],
+      "I": ["İş Mühendisi", "Teknik Satış Mühendisi", "Yalın Eğitmeni", "Endüstriyel Hesap Yöneticisi", "Danışman"],
+      "S": ["Üretim Planlamacısı", "Bakım Koordinatörü", "İSG Asistanı", "Süreç Asistanı", "Süpervizör"],
+      "C": ["Süreç Mühendisi", "Kalite Mühendisi", "Yalın Analisti", "Endüstriyel Veri Analisti", "Bakım Mühendisi"]
+    },
+    "Mechanical Engineering": {
+      "D": ["Bakım Yöneticisi", "Makine Proje Yöneticisi", "Fabrika Süpervizörü", "Operasyon Lideri", "Makine Danışmanı"],
+      "I": ["Satış Mühendisi", "Teknik Eğitmen", "Servis Danışmanı", "Müşteri Mühendisi", "Makine Danışmanı"],
+      "S": ["Bakım Teknisyeni", "Atölye Süpervizörü", "Destek Mühendisi", "Servis Teknisyeni", "Üretim Asistanı"],
+      "C": ["Tasarım Mühendisi", "CAD Mühendisi", "Simülasyon Mühendisi", "Ar-Ge Mühendisi", "Kalite Mühendisi"]
+    },
+    "Electrical Engineering": {
+      "D": ["Elektrik Proje Yöneticisi", "Operasyon Yöneticisi", "Enerji Yöneticisi", "Fabrika Müdürü", "Danışman"],
+      "I": ["Satış Mühendisi", "Teknik Eğitmen", "Ön Satış Mühendisi", "İş Mühendisi", "Müşteri Destek Mühendisi"],
+      "S": ["Bakım Mühendisi", "Kurulum Mühendisi", "Destek Mühendisi", "QA Teknisyeni", "Saha Teknisyeni"],
+      "C": ["Otomasyon Mühendisi", "Gömülü Sistemler Mühendisi", "Elektronik Mühendisi", "IoT Mühendisi", "Ar-Ge Mühendisi"]
+    },
+    "Civil Engineering": {
+      "D": ["Şantiye Ustabaşı", "İnşaat Yöneticisi", "İnşaat Proje Yöneticisi", "Şantiye Müdürü", "İnşaat Girişimcisi"],
+      "I": ["Gayrimenkul Danışmanı", "İnşaat İş Geliştirme Uzmanı", "İnşaat Satış", "Kentsel Danışman", "Müzakereci"],
+      "S": ["Şantiye Süpervizörü", "Şantiye Koordinatörü", "Güvenlik Görevlisi", "Planlama Asistanı", "Teknik Asistan"],
+      "C": ["Yapı Mühendisi", "BIM Mühendisi", "Metraj Uzmanı", "Planlama Mühendisi", "Tasarım Mühendisi"]
+    },
+    "Chemical Engineering": {
+      "D": ["Kimya Üretim Yöneticisi", "Fabrika Müdürü", "Operasyon Yöneticisi", "Endüstriyel Danışman", "İSG Yöneticisi"],
+      "I": ["Kimya Satış Mühendisi", "Teknik Danışman", "Kimya Eğitmeni", "Kimya İş Geliştirme Uzmanı", "Müşteri Danışmanı"],
+      "S": ["Süreç Asistanı", "Laboratuvar Koordinatörü", "Güvenlik Asistanı", "Kalite Destek", "Üretim Destek"],
+      "C": ["Kimya Süreç Mühendisi", "Ar-Ge Mühendisi", "Kalite Mühendisi", "Formülasyon Mühendisi", "Laboratuvar Analisti"]
+    },
+    "Energy Engineering": {
+      "D": ["Enerji Yöneticisi", "Yenilenebilir Enerji Proje Yöneticisi", "Operasyon Yöneticisi", "Sürdürülebilirlik Yöneticisi", "Enerji Danışmanı"],
+      "I": ["Enerji Satış Mühendisi", "Teknik Eğitmen", "Enerji Danışmanı", "Enerji İş Geliştirme Uzmanı", "Müşteri Danışmanı"],
+      "S": ["Saha Mühendisi", "Enerji Bakım", "Destek Mühendisi", "Kurulum Koordinatörü", "Teknik Asistan"],
+      "C": ["Yenilenebilir Enerji Mühendisi", "Enerji Analisti", "Güneş Enerjisi Mühendisi", "HVAC Mühendisi", "Verimlilik Mühendisi"]
+    },
+    "Industrial Maintenance": {
+      "D": ["Bakım Yöneticisi", "Operasyon Yöneticisi", "Fabrika Süpervizörü", "Güvenilirlik Yöneticisi", "Teknik Yönetici"],
+      "I": ["Teknik Danışman", "Satış Mühendisi", "Bakım Eğitmeni", "Servis Danışmanı", "İş Geliştirme Uzmanı"],
+      "S": ["Bakım Teknisyeni", "Saha Teknisyeni", "Atölye Süpervizörü", "Servis Destek", "Kurulum Teknisyeni"],
+      "C": ["Güvenilirlik Mühendisi", "Bakım Planlamacısı", "Teşhis Mühendisi", "Otomasyon Bakım Mühendisi", "QA Mühendisi"]
+    },
+    "Automation & Robotics": {
+      "D": ["Robotik Proje Yöneticisi", "Otomasyon Yöneticisi", "Yenilik Yöneticisi", "Robotik CTO", "Endüstriyel Danışman"],
+      "I": ["Robotik Danışmanı", "Robotik Ön Satış", "Robotik Eğitmeni", "Teknoloji Evangelisti", "İş Mühendisi"],
+      "S": ["Otomasyon Destek", "Robotik Teknisyeni", "Robotik Bakım", "Kurulum Destek", "QA Robotik"],
+      "C": ["Otomasyon Mühendisi", "Robotik Mühendisi", "PLC Programcısı", "Gömülü Mühendis", "Yapay Zekâ Robotik Mühendisi"]
+    }
+  },
+  "Sciences & Health": {
+    "Biology": {
+      "D": ["Laboratuvar Müdürü", "Kalite Yöneticisi", "Bilimsel Proje Yöneticisi", "Bilimsel Danışman", "Biyoteknoloji Girişimcisi"],
+      "I": ["Biyoloji Eğitmeni", "Bilimsel Danışman", "Tıbbi Mümessil", "Bilim İletişimcisi", "Biyoteknoloji Satış"],
+      "S": ["Laboratuvar Teknisyeni", "Araştırma Asistanı", "Laboratuvar Koordinatörü", "Kalite Destek", "Klinik Asistan"],
+      "C": ["Biyolog", "Biyoloji Araştırmacısı", "Biyomedikal Analist", "Mikrobiyolog", "Genetikçi"]
+    },
+    "Biochemistry": {
+      "D": ["Laboratuvar Yöneticisi", "İlaç Üretim Yöneticisi", "Kalite Yöneticisi", "Biyokimya Danışmanı", "Bilim Girişimcisi"],
+      "I": ["Biyokimya Danışmanı", "İlaç Satış", "Bilimsel Eğitmen", "Tıbbi Mümessil", "Bilimsel Danışman"],
+      "S": ["Laboratuvar Asistanı", "Kalite Kontrol", "Biyokimya Teknisyeni", "Klinik Asistan", "Bilimsel Destek"],
+      "C": ["Biyokimyacı", "Biyokimyasal Analist", "Ar-Ge Araştırmacısı", "Kalite Kontrolörü", "Formülasyon Bilimcisi"]
+    },
+    "Biotechnology": {
+      "D": ["Biyoteknoloji Proje Yöneticisi", "Yenilik Yöneticisi", "Biyoteknoloji Girişimcisi", "Üretim Yöneticisi", "Biyoteknoloji Danışmanı"],
+      "I": ["Biyoteknoloji İş Geliştirme Uzmanı", "Bilimsel Satış", "Biyoteknoloji Eğitmeni", "Bilim İletişimcisi", "Tıbbi Danışman"],
+      "S": ["Araştırma Asistanı", "Klinik Destek", "Kalite Destek", "Üretim Asistanı", "Laboratuvar Koordinatörü"],
+      "C": ["Biyoteknoloji Mühendisi", "Araştırma Bilimcisi", "Klinik Veri Analisti", "Ar-Ge Mühendisi", "Kalite Analisti"]
+    },
+    "Chemistry": {
+      "D": ["Fabrika Müdürü", "Üretim Yöneticisi", "İSG Yöneticisi", "Kimya Danışmanı", "Operasyon Yöneticisi"],
+      "I": ["Kimya Satış Mühendisi", "Kimya Danışmanı", "Kimya Eğitmeni", "İş Geliştirme Uzmanı", "Müşteri Danışmanı"],
+      "S": ["Laboratuvar Teknisyeni", "Üretim Asistanı", "Güvenlik Asistanı", "Kalite Destek", "Süreç Asistanı"],
+      "C": ["Kimyager", "Laboratuvar Analisti", "Kalite Kontrolörü", "Formülasyon Mühendisi", "Kimya Araştırmacısı"]
+    },
+    "Physics": {
+      "D": ["Bilimsel Proje Yöneticisi", "Teknik Danışman", "Yenilik Yöneticisi", "Teknoloji Girişimcisi", "Operasyon Yöneticisi"],
+      "I": ["Bilimsel Eğitmen", "Fizik Danışmanı", "Bilim İletişimcisi", "Satış Mühendisi", "Teknik Danışman"],
+      "S": ["Laboratuvar Asistanı", "Teknik Destek", "Enstrümantasyon Teknisyeni", "QA Destek", "Araştırma Asistanı"],
+      "C": ["Fizikçi", "Bilimsel Veri Analisti", "Araştırmacı", "Enstrümantasyon Mühendisi", "Simülasyon Mühendisi"]
+    },
+    "Medicine": {
+      "D": ["Bölüm Başkanı", "Klinik Direktör", "Sağlık Girişimcisi", "Acil Servis Hekimi", "Hastane Yöneticisi"],
+      "I": ["Pratisyen Hekim", "Sağlık Koçu", "Tıbbi Danışman", "Tıbbi Mümessil", "Sağlık Konuşmacısı"],
+      "S": ["Aile Hekimi", "Palyatif Bakım", "Tıbbi Asistan", "Bakım Yöneticisi", "Koordinatör Hemşire"],
+      "C": ["Radyolog", "Tıbbi Biyolog", "Tıbbi Araştırmacı", "Farmakovijilans", "Sağlık Analisti"]
+    },
+    "Pharmacy": {
+      "D": ["Eczane Yöneticisi", "İlaç Ürün Yöneticisi", "İlaç Girişimcisi", "Mevzuat Lideri", "Operasyon Lideri"],
+      "I": ["Tıbbi Mümessil", "İlaç Eğitmeni", "İlaç Satış", "Güzellik Danışmanı", "İlaç Markası"],
+      "S": ["Eczacı (Perakende)", "Eczane Asistanı", "Bakım Danışmanı", "Sağlıklı Yaşam Koçu", "Müşteri Danışmanı"],
+      "C": ["Endüstriyel Eczacı", "QA İlaç", "Düzenleyici İşler Uzmanı", "Ar-Ge İlaç", "Klinik Analist"]
+    },
+    "Nursing": {
+      "D": ["Başhemşire", "Bakım Koordinatörü", "Klinik Yönetici", "Birim Yöneticisi", "Bakım Girişimcisi"],
+      "I": ["Sağlık Koçu", "Hasta Danışmanı", "Bakım Eğitmeni", "Toplum Sağlığı Eğitmeni", "Tıbbi Destek Danışmanı"],
+      "S": ["Hastane Hemşiresi", "Evde Bakım Hemşiresi", "Bakım Asistanı", "Bakıcı", "Hemşire Koordinatör"],
+      "C": ["Anestezi Hemşiresi", "Ameliyathane Hemşiresi", "Uzman Hemşire", "Klinik Analist", "Bakım Kalite Analisti"]
+    },
+    "Nutrition": {
+      "D": ["Beslenme Yöneticisi", "Beslenme Girişimcisi", "Sağlıklı Yaşam Yöneticisi", "Beslenme Danışmanı", "Sağlık Programı Yöneticisi"],
+      "I": ["Beslenme Koçu", "Sağlık Etkileyicisi", "Beslenme Danışmanı", "Sağlıklı Yaşam Konuşmacısı", "Sağlık Markası Elçisi"],
+      "S": ["Beslenme Uzmanı", "Diyet Danışmanı", "Diyetetik Asistanı", "Sağlık Destek Danışmanı", "Beslenme Bakımı"],
+      "C": ["Diyetisyen", "Beslenme Analisti", "Beslenme Araştırmacısı", "Gıda Kalite Kontrolörü", "Klinik Beslenme Analisti"]
+    },
+    "Public Health": {
+      "D": ["Sağlık Programı Yöneticisi", "Politika Danışmanı", "STK Yöneticisi", "Halk Sağlığı Direktörü", "Sağlık Danışmanı"],
+      "I": ["Toplum Sağlığı Yöneticisi", "Sağlık Eğitimcisi", "Sağlık Konuşmacısı", "Sağlık İletişimi", "Savunuculuk Yöneticisi"],
+      "S": ["STK Koordinatörü", "Sosyal Sağlık Çalışanı", "Program Asistanı", "Toplum Destek", "Vaka Yöneticisi"],
+      "C": ["Epidemiyolog", "Sağlık Veri Analisti", "Halk Sağlığı Araştırmacısı", "Politika Analisti", "İzleme ve Değerlendirme Görevlisi"]
+    }
+  },
+  "Creative & Media": {
+    "Graphic Design": {
+      "D": ["Kreatif Direktör", "Sanat Yönetmeni", "Marka Tasarımcısı", "Ürün Tasarımcısı", "Yaratıcı Girişimci"],
+      "I": ["Sosyal Medya Tasarımcısı", "İçerik Üreticisi", "Hareketli Grafik Tasarımcısı", "Etkinlik Tasarımcısı", "UI Etkileyicisi"],
+      "S": ["Grafik Tasarımcı", "Baskı Tasarımcısı", "İllüstratör", "Tasarım Destek", "Yardımcı Tasarımcı"],
+      "C": ["UX/UI Tasarımcısı", "Tasarım Analisti", "Ambalaj Tasarımcısı", "Görsel Tasarımcı", "UI Tasarımcısı"]
+    },
+    "Audiovisual": {
+      "D": ["Yapım Direktörü", "Görsel-İşitsel Yapımcı", "Medya Proje Yöneticisi", "Görsel-İşitsel Girişimci", "Stüdyo Yöneticisi"],
+      "I": ["TV Sunucusu", "Sunucu", "Muhabir", "İçerik Üreticisi", "Medya Sunucusu"],
+      "S": ["Üretim Asistanı", "Stüdyo Koordinatörü", "Teknik Destek", "Yönetmen Yardımcısı", "Medya Topluluğu"],
+      "C": ["Yönetmen", "Video Editörü", "Ses Teknisyeni", "Işık Teknisyeni", "Hareketli Grafik Tasarımcısı"]
+    },
+    "Journalism": {
+      "D": ["Genel Yayın Yönetmeni", "Medya Direktörü", "Araştırmacı Gazeteci", "Medya Stratejisti", "Medya Girişimcisi"],
+      "I": ["TV Gazetecisi", "Muhabir", "Programcı Sunucu", "Podcast Yapımcısı", "Radyo Sunucusu"],
+      "S": ["Editoryal Asistan", "Medya Topluluk Yöneticisi", "İçerik Koordinatörü", "Editoryal Destek", "Araştırma Asistanı"],
+      "C": ["Web Gazetecisi", "Metin Yazarı", "SEO Yazarı", "Medya Analisti", "Doğrulama Uzmanı"]
+    },
+    "Communication": {
+      "D": ["İletişim Yöneticisi", "Halkla İlişkiler Yöneticisi", "Marka Stratejisti", "Medya Yöneticisi", "İletişim Danışmanı"],
+      "I": ["Topluluk Yöneticisi", "Sosyal Medya Yöneticisi", "Etkinlik Yöneticisi", "Etkileyici Pazarlama Yöneticisi", "Topluluk Önünde Konuşmacı"],
+      "S": ["İletişim Asistanı", "Halkla İlişkiler", "Müşteri İlgisi", "Toplum Destek", "Kurum İçi İletişim Asistanı"],
+      "C": ["Metin Yazarı", "İçerik Stratejisti", "SEO Yazarı", "İletişim Analisti", "Dokümantasyon Görevlisi"]
+    },
+    "Photography": {
+      "D": ["Fotoğraf Girişimcisi", "Fotoğraf Sanat Yönetmeni", "Stüdyo Yöneticisi", "Marka Fotoğrafçısı", "Etkinlik Fotoğrafçısı"],
+      "I": ["Etkinlik Fotoğrafçısı", "Fotoğraf Etkileyicisi", "Seyahat Fotoğrafçısı", "Sosyal İçerik Üreticisi", "Portre Fotoğrafçısı"],
+      "S": ["Fotoğraf Asistanı", "Fotoğraf Rötuşçusu", "Stüdyo Destek", "Fotoğraf Topluluğu", "Fotoğraf Arşivcisi"],
+      "C": ["Ürün Fotoğrafçısı", "Profesyonel Rötuşçu", "Fotoğraf Editörü", "Görsel İçerik Analisti", "Katalog Fotoğrafçısı"]
+    },
+    "Video Editing": {
+      "D": ["Post-prodüksiyon Direktörü", "Video Girişimcisi", "Video Proje Yöneticisi", "Stüdyo Yöneticisi", "Kreatif Lider"],
+      "I": ["Video İçerik Üreticisi", "YouTube Editörü", "Sosyal Video Stratejisti", "Etkileyici Video Üreticisi", "Medya Sunucusu"],
+      "S": ["Kurgu Asistanı", "Üretim Destek", "Video Topluluğu", "Genç Video Editörü", "İçerik Asistanı"],
+      "C": ["Video Editörü", "Hareketli Grafik Tasarımcısı", "Video Editörü (Teknik)", "Post-prodüksiyon Uzmanı", "VFX Editörü"]
+    },
+    "2D/3D Animation": {
+      "D": ["Kreatif Direktör", "Animasyon Stüdyosu Yöneticisi", "Animasyon Proje Yöneticisi", "Animasyon Girişimcisi", "Sanat Lideri"],
+      "I": ["Animasyon İçerik Üreticisi", "Storyboard Sunucusu", "Animasyon Etkileyicisi", "Medya Animatörü", "Kreatif Eğitmen"],
+      "S": ["Animasyon Asistanı", "Genç Tasarımcı", "Animasyon Destek", "Üretim Asistanı", "Tasarım Topluluğu"],
+      "C": ["2D Animatör", "3D Animatör", "Hareketli Grafik Tasarımcısı", "3D Modelleyici", "VFX Sanatçısı"]
+    },
+    "Content Creation": {
+      "D": ["Marka İçerik Yöneticisi", "Dijital Girişimci", "Medya Stratejisti", "Kreatif Direktör", "İçerik Yapımcısı"],
+      "I": ["Etkileyici (Influencer)", "YouTuber", "TikToker", "Podcast Yapımcısı", "Sosyal Medya İçerik Üreticisi"],
+      "S": ["Topluluk Oluşturucu", "İçerik Asistanı", "Sosyal Medya Asistanı", "Kreatif Destek", "İçerik Koordinatörü"],
+      "C": ["İçerik Stratejisti", "SEO İçerik Yazarı", "Senaryo Yazarı", "İçerik Analisti", "Metin Yazarı"]
+    }
+  },
+  "Law & Social Sciences": {
+    "Law": {
+      "D": ["Ticaret Hukuku Avukatı", "Hukuk Direktörü", "Uyum Yöneticisi", "LegalTech Girişimcisi", "Müzakereci"],
+      "I": ["Avukat", "Hukuk Danışmanı", "Arabulucu", "Hukuki İK Danışmanı", "Halkla İlişkiler Hukuku"],
+      "S": ["Hukuk Asistanı", "Sözleşme Yöneticisi", "İdari Danışman", "Noter Asistanı", "İK Destek"],
+      "C": ["Hukuk Müşaviri", "Uyum Görevlisi", "Vergi Avukatı", "Veri Koruma Görevlisi", "Hukuk Analisti"]
+    },
+    "Political Science": {
+      "D": ["Politika Danışmanı", "STK Direktörü", "Siyasi Danışman", "Kampanya Yöneticisi", "Diplomat"],
+      "I": ["Sözcü", "Siyasi İletişim Görevlisi", "Lobici", "Siyasi Topluluk Yöneticisi", "Topluluk Önünde Konuşmacı"],
+      "S": ["STK Koordinatörü", "Parlamento Asistanı", "Proje Görevlisi", "Sosyal Program Koordinatörü", "Vaka Yöneticisi"],
+      "C": ["Siyasi Analist", "Araştırmacı", "Kamu Politikası Analisti", "İzleme ve Değerlendirme Görevlisi", "Siyasi Veri Analisti"]
+    },
+    "Sociology": {
+      "D": ["Sosyal Danışman", "STK Proje Yöneticisi", "Sosyal Girişimci", "Politika Danışmanı", "Dernek Yöneticisi"],
+      "I": ["Eğitmen", "Kolaylaştırıcı", "Topluluk Oluşturucu", "Sosyal Danışman (Yönlendirme)", "Sosyal Gazeteci"],
+      "S": ["Sosyal Hizmet Uzmanı Asistanı", "Proje Koordinatörü", "Eğitimci", "Sosyal Hizmet Uzmanı", "STK Destek"],
+      "C": ["Araştırmacı", "Sosyal Analist", "UX Araştırmacısı", "Sosyal Veri Analisti", "Dokümantasyon Uzmanı"]
+    },
+    "Psychology": {
+      "D": ["Yönetici Koçu", "İK Danışmanı", "Koçluk Girişimcisi", "Liderlik Eğitmeni", "Esenlik Yöneticisi"],
+      "I": ["Klinik Psikolog", "Yaşam Koçu", "Sosyal Beceri Eğitmeni", "Kariyer Danışmanı", "Konuşmacı"],
+      "S": ["Okul Psikoloğu", "Aile Danışmanı", "Terapist Asistanı", "Bakım Danışmanı", "Sosyal Danışman (Yönlendirme)"],
+      "C": ["Nöropsikolog", "Davranış Analisti", "UX Araştırmacısı", "Araştırmacı", "Veri Davranış Analisti"]
+    },
+    "International Relations": {
+      "D": ["Diplomat", "Ülke Yöneticisi", "Uluslararası Danışman", "Politika Danışmanı", "STK Direktörü"],
+      "I": ["Uluslararası Müzakereci", "Uluslararası Halkla İlişkiler", "Ortaklık Yöneticisi", "Lobici", "İş Bağlantı Uzmanı"],
+      "S": ["STK Koordinatörü", "Program Görevlisi", "Uluslararası Destek Görevlisi", "Topluluk Yöneticisi", "Proje Asistanı"],
+      "C": ["Jeopolitik Analist", "Uluslararası Pazar Analisti", "Araştırmacı", "Politika Analisti", "İzleme Görevlisi"]
+    },
+    "Social Work": {
+      "D": ["STK Yöneticisi", "Program Yöneticisi", "Sosyal Girişimci", "Sosyal Proje Yöneticisi", "Politika Danışmanı"],
+      "I": ["Sosyal Danışman (Yönlendirme)", "Sosyal Kolaylaştırıcı", "Toplum Koçu", "Sosyal Konuşmacı", "Topluluk Yöneticisi"],
+      "S": ["Sosyal Hizmet Uzmanı Asistanı", "Sosyal Hizmet Uzmanı", "Vaka Yöneticisi", "Aile Destek Görevlisi", "Toplum Destek"],
+      "C": ["Sosyal Analist", "Sosyal Araştırmacı", "İzleme ve Değerlendirme Görevlisi", "Dokümantasyon Uzmanı", "Sosyal Veri Analisti"]
+    },
+    "Philosophy": {
+      "D": ["Strateji Danışmanı", "Entelektüel Girişimci", "Liderlik Koçu", "Akademik Direktör", "Topluluk Önünde Konuşmacı"],
+      "I": ["Eğitmen", "Konferans Konuşmacısı", "Yaşam Koçu", "Münazara Kolaylaştırıcısı", "Eğitim İçeriği Üreticisi"],
+      "S": ["Öğretmen", "Akademik Danışman", "Mentor", "Akademik Asistan", "Topluluk Oluşturucu"],
+      "C": ["Araştırmacı", "Yazar", "İçerik Analisti", "Metin Yazarı", "Dokümantasyon Görevlisi"]
+    },
+    "History": {
+      "D": ["Kültür Direktörü", "Miras Proje Yöneticisi", "Kültür Girişimcisi", "Miras Danışmanı", "Müze Yöneticisi"],
+      "I": ["Kültür Rehberi", "Tarih Gazetecisi", "Konferans Konuşmacısı", "Tarihî İçerik Üreticisi", "Kültür Kolaylaştırıcısı"],
+      "S": ["Arşivci", "Müze Asistanı", "Eğitim Asistanı", "Kültür Topluluğu", "Miras Destek"],
+      "C": ["Tarihçi", "Araştırmacı", "Dokümantasyon Uzmanı", "Tarihî İçerik Analisti", "Uzman Yazar"]
+    }
+  },
+  "Architecture & Environment": {
+    "Architecture": {
+      "D": ["Baş Mimar", "Mimarlık Ofisi Direktörü", "Kentsel Tasarımcı", "İnşaat Proje Yöneticisi", "Mimarlık Girişimcisi"],
+      "I": ["Mimarlık Danışmanı", "Gayrimenkul Danışmanı", "Tasarım Satış", "Mimarlık Halkla İlişkileri", "Kentsel Proje Kolaylaştırıcısı"],
+      "S": ["Mimar Asistanı", "Teknik Ressam", "Şantiye Koordinatörü", "Teknik Destek", "Tasarım Asistanı"],
+      "C": ["Mimar", "BIM Yöneticisi", "Teknik Mimar", "Yapı Tasarımcısı", "Mimari Proje Analisti"]
+    },
+    "Urban Planning": {
+      "D": ["Şehir Plancısı (Yönetici)", "Kentsel Proje Direktörü", "Bölgesel Danışman", "Şehir Planlama Yöneticisi", "Kentsel Politika Yapıcı"],
+      "I": ["Kentsel Gelişim Danışmanı", "Bölgesel Kolaylaştırıcı", "Kentsel Lobici", "Kentsel Proje İletişimi", "Proje Kolaylaştırıcısı"],
+      "S": ["Şehir Planlama Asistanı", "Şehir Proje Koordinatörü", "Planlama Destek", "Kentsel İdari Asistan", "Yerel Kalkınma Görevlisi"],
+      "C": ["Şehir Plancısı", "Bölgesel Analist", "Kentsel Haritacı", "Mekânsal Veri Analisti", "Şehir Planlama Uzmanı"]
+    },
+    "Interior Design": {
+      "D": ["İç Mimarlık Direktörü", "Tasarım Proje Yöneticisi", "Dekorasyon Girişimcisi", "Perakende Tasarım Yöneticisi", "Stüdyo Yöneticisi"],
+      "I": ["Etkinlik Dekoratörü", "Tasarım Danışmanı", "Dekor İçerik Üreticisi", "Tasarım Etkileyicisi", "İç Mimarlık Satış"],
+      "S": ["Dekoratör Asistanı", "İç Mekân Proje Koordinatörü", "Dekor Şantiye Destek", "İç Mimar Asistanı", "Genç Dekoratör"],
+      "C": ["İç Mimar", "Mekân Planlamacısı", "Teknik Tasarımcı", "İç Mekân CAD Tasarımcısı", "Görsel Mağazacılık Uzmanı"]
+    },
+    "Environment & Sustainable Development": {
+      "D": ["Sürdürülebilirlik Yöneticisi", "Çevre Danışmanı", "Yeşil Girişimci", "KSS Proje Yöneticisi", "İklim Stratejisti"],
+      "I": ["Çevre Eğitmeni", "Çevre Aktivisti", "KSS İletişimi", "STK Danışmanı", "Yeşil Konuşmacı"],
+      "S": ["KSS Asistanı", "Çevre Proje Koordinatörü", "STK Destek", "Çevre Saha Görevlisi", "Toplum Yeşil Görevlisi"],
+      "C": ["Çevre Mühendisi", "Karbon Analisti", "KSS Uzmanı", "Çevre Veri Analisti", "Çevre Denetçisi"]
+    },
+    "Geomatics": {
+      "D": ["CBS Proje Yöneticisi", "Jeo-uzamsal Danışman", "Jeo-veri Yenilik Yöneticisi", "Jeo-Teknoloji Girişimcisi", "Haritacılık Proje Lideri"],
+      "I": ["CBS Danışmanı", "Jeomatik Eğitmeni", "Jeo-veri Satış", "Jeo-uzamsal İş Geliştirme Uzmanı", "Haritacılık İletişimi"],
+      "S": ["CBS Teknisyeni", "Haritacı Asistanı", "Jeomatik Destek", "Coğrafi Veri Operatörü", "Saha Asistanı"],
+      "C": ["Jeomatik Mühendisi", "CBS Analisti", "Haritacı", "Mekânsal Veri Analisti", "Uzaktan Algılama Uzmanı"]
+    }
+  },
+  "Agriculture & Agri-food": {
+    "Agronomy": {
+      "D": ["Tarım İşletmeciliği Yöneticisi", "Tarımsal Operasyon Direktörü", "Tarım Girişimcisi", "Ziraat Danışmanı", "Tarım Proje Yöneticisi"],
+      "I": ["Tarım Danışmanı", "Tarım Satış", "Tarım Eğitmeni", "Tarım İş Geliştirme Uzmanı", "Tarım Danışmanı (Yönlendirme)"],
+      "S": ["Tarım Teknisyeni", "Ziraat Mühendisi Asistanı", "Saha Elemanı", "Operasyon Koordinatörü", "Üretim Destek"],
+      "C": ["Ziraat Mühendisi", "Toprak ve Ürün Analisti", "Gübreleme Uzmanı", "Ziraat Araştırmacısı", "Tarım Veri Analisti"]
+    },
+    "Animal Production": {
+      "D": ["Hayvancılık Direktörü", "Çiftlik Girişimcisi", "Hayvansal Üretim Yöneticisi", "Hayvancılık Danışmanı", "Operasyon Yöneticisi"],
+      "I": ["Tarım Danışmanı (Yönlendirme)", "Hayvan Yemi Satış", "Hayvancılık Eğitmeni", "Tarım İş Geliştirme Uzmanı", "Hayvan Refahı Danışmanı"],
+      "S": ["Hayvancılık Teknisyeni", "Veteriner Asistanı", "Çiftlik Operasyon Elemanı", "Hayvan Bakıcısı", "Çiftlik Koordinatörü"],
+      "C": ["Zooteknist", "Veteriner Hekim", "Hayvan Beslenme Analisti", "Hayvancılık Kalite Kontrolörü", "Hayvansal Üretim Araştırmacısı"]
+    },
+    "Agri-food": {
+      "D": ["Tarım-Gıda Üretim Yöneticisi", "Fabrika Direktörü", "Gıda Sanayi Girişimcisi", "Kalite Direktörü", "Operasyon Yöneticisi"],
+      "I": ["Tarım-Gıda Satış", "Gıda Pazarlama", "Gıda Ürün Danışmanı", "Gıda Sanayi Eğitmeni", "İş Geliştirme Uzmanı"],
+      "S": ["Üretim Teknisyeni", "Kalite Kontrolörü", "Tarım Laboratuvar Asistanı", "Gıda Lojistik Elemanı", "Üretim Destek"],
+      "C": ["Tarım-Gıda Mühendisi", "Kalite Yöneticisi", "Gıda Güvenliği Analisti", "Ar-Ge Gıda Bilimcisi", "Kalite Denetçisi"]
+    },
+    "Agricultural Technologies": {
+      "D": ["AgriTech Kurucusu", "Dijital Tarım Ürün Yöneticisi", "Tarımsal Yenilik Direktörü", "Akıllı Tarım Danışmanı", "AgriTech Proje Yöneticisi"],
+      "I": ["Dijital Tarım Danışmanı", "AgriTech Eğitmeni", "Tarımsal Çözümler Satış", "AgriTech İş Geliştirme Uzmanı", "AgriTech Topluluğu"],
+      "S": ["Tarımsal Sistemler Teknisyeni", "Tarımsal IoT Destek", "Dijital Operasyon Asistanı", "Saha Teknisyeni", "Saha Koordinatörü"],
+      "C": ["AgriTech Mühendisi", "Tarım Veri Analisti", "Akıllı Sulama Uzmanı", "Tarımsal IoT Mühendisi", "Tarımsal Üretim Analisti"]
+    }
+  },
+  "Services & Hospitality": {
+    "Tourism": {
+      "D": ["Seyahat Acentesi Direktörü", "Seyahat Yöneticisi", "Turizm Girişimcisi", "Turizm Ürün Yöneticisi", "Turizm Operasyon Yöneticisi"],
+      "I": ["Tur Rehberi", "Turizm Kolaylaştırıcısı", "Seyahat Etkileyicisi", "Seyahat Danışmanı", "Turizm Satış"],
+      "S": ["Seyahat Acentesi Elemanı", "Turizm Müşteri Danışmanı", "Acente Resepsiyonisti", "Rezervasyon Asistanı", "Turizm Müşteri Desteği"],
+      "C": ["Turizm Analisti", "Otel Gelir Analisti", "Güzergâh Planlamacısı", "Turizm Kalite Kontrolörü", "Turizm Veri Analisti"]
+    },
+    "Hospitality": {
+      "D": ["Otel Müdürü", "Tatil Köyü Yöneticisi", "Ön Büro Müdürü", "Otel Girişimcisi", "Otel Operasyon Müdürü"],
+      "I": ["Misafir İlişkileri Müdürü", "Concierge", "Otel Ev Sahibi (Host)", "Otel İletişim Müdürü", "Otel Satış"],
+      "S": ["Resepsiyonist", "Otel Asistanı", "Kat Hizmetleri Müdürü", "Müşteri Hizmetleri Temsilcisi", "Kat Hizmetleri Destek"],
+      "C": ["Gelir Yöneticisi", "Otel Kalite Müdürü", "Otel Performans Analisti", "Operasyon Kontrolörü", "Rezervasyon Müdürü"]
+    },
+    "Food Service": {
+      "D": ["Restoran Müdürü", "Restoran Girişimcisi", "Baş Aşçı", "Yiyecek-İçecek Operasyon Müdürü", "Restoran Franchise Direktörü"],
+      "I": ["Etkinlik Şefi", "Premium Garson", "Yemek Etkileyicisi", "Restoran Pazarlama Müdürü", "Yiyecek İşletmesi Danışmanı"],
+      "S": ["Garson", "Mutfak Asistanı", "Mutfak Yardımcısı", "Müşteri Hizmetleri Temsilcisi", "Restoran Müdür Yardımcısı"],
+      "C": ["Mutfak Üretim Şefi", "Gıda Kalite Kontrolörü", "Hijyen Uzmanı", "Gıda Güvenliği Görevlisi", "Restoran Maliyet Analisti"]
+    },
+    "Events": {
+      "D": ["Etkinlik Yöneticisi", "Etkinlik Ajansı Direktörü", "Etkinlik Proje Yöneticisi", "Etkinlik Girişimcisi", "Kıdemli Düğün Planlayıcısı"],
+      "I": ["Etkinlik Sunucusu", "Sunucu", "Etkinlik Topluluk Yöneticisi", "Etkinlik Etkileyicisi", "Etkinlik İletişim Danışmanı"],
+      "S": ["Etkinlik Koordinatörü", "Organizasyon Asistanı", "Etkinlik Lojistik Destek", "Karşılama Görevlisi", "Üretim Asistanı"],
+      "C": ["Etkinlik Planlayıcısı", "Etkinlik Lojistik Analisti", "Etkinlik Bütçe Kontrolörü", "Etkinlik Kalite Müdürü", "Operasyon Analisti"]
+    }
+  },
+  "Education & Training": {
+    "Teaching": {
+      "D": ["Okul Müdürü", "Eğitim Müfettişi", "Akademik Yönetici", "Bölüm Başkanı", "Eğitim Girişimcisi"],
+      "I": ["Öğretmen", "Profesör", "Eğitmen", "Pedagojik Kolaylaştırıcı", "Eğitim Konferansı Konuşmacısı"],
+      "S": ["Öğretim Asistanı", "Eğitim Gözetmeni", "Okul Koordinatörü", "Öğrenci Destek Görevlisi", "Özel Ders Öğretmeni"],
+      "C": ["Eğitim Araştırmacısı", "Müfredat Tasarımcısı", "Müfredat Analisti", "Program Yazarı", "Akademik Değerlendirici"]
+    },
+    "Vocational Training": {
+      "D": ["Eğitim Merkezi Direktörü", "Eğitim Danışmanı", "Eğitim Girişimcisi", "Öğrenme ve Gelişim Yöneticisi", "Eğitim Yöneticisi"],
+      "I": ["Eğitmen", "Profesyonel Koç", "Eğitim Kolaylaştırıcısı", "İK Eğitim Danışmanı", "Eğitim İş Geliştirme Uzmanı"],
+      "S": ["Eğitim Asistanı", "Eğitim Koordinatörü", "Eğitim İdari Destek", "Stajyer Yöneticisi", "Eğitim Kolaylaştırıcısı"],
+      "C": ["Öğretim Tasarımcısı", "E-öğrenme Tasarımcısı", "Beceri Analisti", "Öğrenme Kalite Görevlisi", "Eğitim Veri Analisti"]
+    },
+    "Coaching & Personal Development": {
+      "D": ["Yönetici Koçu", "İş Koçu", "Performans Danışmanı", "Koçluk Girişimcisi", "Liderlik Mentoru"],
+      "I": ["Motivasyon Koçu", "Yaşam Koçu", "Konuşmacı", "Sosyal Beceri Eğitmeni", "Kişisel Gelişim Etkileyicisi"],
+      "S": ["Destek Koçu", "Kariyer Danışmanı", "Okul Koçu", "Koçluk Asistanı", "Esenlik Destek"],
+      "C": ["Analitik Koç", "Davranış Danışmanı", "Kariyer Koçu", "Davranış Analisti", "Yapılandırılmış Performans Koçu"]
+    }
+  },
+  "Modern Languages & Literature": {
+    "Modern Languages": {
+      "D": ["Uluslararası İş Geliştirme Uzmanı", "Dil İhracat Yöneticisi", "Uluslararası Proje Yöneticisi", "Küresel İletişim Danışmanı", "Dil Hizmetleri Girişimcisi"],
+      "I": ["Sözlü Tercüman", "Çevirmen", "Uluslararası Tur Rehberi", "Kültür Kolaylaştırıcısı", "Çok Dilli Topluluk Yöneticisi"],
+      "S": ["İki Dilli Asistan", "Uluslararası Müşteri Desteği", "Çok Dilli Sekreter", "İletişim Elemanı", "Uluslararası İdari Asistan"],
+      "C": ["Uzman Çevirmen", "Dilbilimci", "Dil Analisti", "Profesyonel Düzeltmen", "Terminolog"]
+    },
+    "Literature": {
+      "D": ["Yayın Yönetmeni", "Yayıncı", "Medya Girişimcisi", "İçerik Yöneticisi", "Kültürel İletişim Danışmanı"],
+      "I": ["Yazar", "Gazeteci", "Blog Yazarı", "Senarist", "Edebî İçerik Üreticisi"],
+      "S": ["Editoryal Asistan", "Kütüphaneci", "Yazım Asistanı", "Kültürel Destek", "Okuma Kolaylaştırıcısı"],
+      "C": ["Edebiyat Eleştirmeni", "Edebiyat Araştırmacısı", "Profesyonel Yazar", "Düzeltmen", "İçerik Analisti"]
+    }
+  }
+}

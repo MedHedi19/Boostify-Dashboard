@@ -1,0 +1,1416 @@
+{
+  "domains": [
+    {
+      "code": "F01",
+      "label": "Ekonomi, işletme ve ticaret",
+      "specialties": [
+        {
+          "id": "F01-S001",
+          "label": "Ekonomi bilimleri"
+        },
+        {
+          "id": "F01-S002",
+          "label": "Uygulamalı ekonomi"
+        },
+        {
+          "id": "F01-S003",
+          "label": "Uluslararası ekonomi"
+        },
+        {
+          "id": "F01-S004",
+          "label": "Nicel ekonomi"
+        },
+        {
+          "id": "F01-S005",
+          "label": "Parasal ekonomi"
+        },
+        {
+          "id": "F01-S006",
+          "label": "Kalkınma ekonomisi"
+        },
+        {
+          "id": "F01-S007",
+          "label": "Dijital ekonomi"
+        },
+        {
+          "id": "F01-S008",
+          "label": "Ekonometri"
+        },
+        {
+          "id": "F01-S009",
+          "label": "Finans"
+        },
+        {
+          "id": "F01-S010",
+          "label": "Uluslararası finans"
+        },
+        {
+          "id": "F01-S011",
+          "label": "Kurumsal finans"
+        },
+        {
+          "id": "F01-S012",
+          "label": "Bankacılık"
+        },
+        {
+          "id": "F01-S013",
+          "label": "Sigortacılık"
+        },
+        {
+          "id": "F01-S014",
+          "label": "Muhasebe"
+        },
+        {
+          "id": "F01-S015",
+          "label": "Denetim"
+        },
+        {
+          "id": "F01-S016",
+          "label": "Yönetim kontrolü"
+        },
+        {
+          "id": "F01-S017",
+          "label": "Vergi"
+        },
+        {
+          "id": "F01-S018",
+          "label": "İşletme yönetimi"
+        },
+        {
+          "id": "F01-S019",
+          "label": "Yönetim"
+        },
+        {
+          "id": "F01-S020",
+          "label": "Girişimcilik"
+        },
+        {
+          "id": "F01-S021",
+          "label": "İşletme"
+        },
+        {
+          "id": "F01-S022",
+          "label": "Uluslararası ticaret"
+        },
+        {
+          "id": "F01-S023",
+          "label": "İş geliştirme"
+        },
+        {
+          "id": "F01-S024",
+          "label": "Stratejik yönetim"
+        }
+      ]
+    },
+    {
+      "code": "F02",
+      "label": "Pazarlama, iletişim ve dijital ticaret",
+      "specialties": [
+        {
+          "id": "F02-S001",
+          "label": "Pazarlama"
+        },
+        {
+          "id": "F02-S002",
+          "label": "Stratejik pazarlama"
+        },
+        {
+          "id": "F02-S003",
+          "label": "Operasyonel pazarlama"
+        },
+        {
+          "id": "F02-S004",
+          "label": "E-Marketing"
+        },
+        {
+          "id": "F02-S005",
+          "label": "Dijital pazarlama"
+        },
+        {
+          "id": "F02-S006",
+          "label": "E-Marketing et Digital Strategy"
+        },
+        {
+          "id": "F02-S007",
+          "label": "Dijital iletişim"
+        },
+        {
+          "id": "F02-S008",
+          "label": "Kurumsal iletişim"
+        },
+        {
+          "id": "F02-S009",
+          "label": "Reklamcılık"
+        },
+        {
+          "id": "F02-S010",
+          "label": "Marka yönetimi"
+        },
+        {
+          "id": "F02-S011",
+          "label": "Pazarlama analitiği"
+        },
+        {
+          "id": "F02-S012",
+          "label": "Nöropazarlama"
+        },
+        {
+          "id": "F02-S013",
+          "label": "Büyüme pazarlaması"
+        },
+        {
+          "id": "F02-S014",
+          "label": "Sosyal medya pazarlaması"
+        },
+        {
+          "id": "F02-S015",
+          "label": "İçerik pazarlaması"
+        },
+        {
+          "id": "F02-S016",
+          "label": "SEO / SEA"
+        },
+        {
+          "id": "F02-S017",
+          "label": "Pazarlama otomasyonu"
+        },
+        {
+          "id": "F02-S018",
+          "label": "CRM pazarlaması"
+        },
+        {
+          "id": "F02-S019",
+          "label": "Halkla ilişkiler"
+        },
+        {
+          "id": "F02-S020",
+          "label": "Etkinlik iletişimi"
+        }
+      ]
+    },
+    {
+      "code": "F03",
+      "label": "E-İş ve elektronik ticaret",
+      "specialties": [
+        {
+          "id": "F03-S001",
+          "label": "E-Business"
+        },
+        {
+          "id": "F03-S002",
+          "label": "E-Commerce"
+        },
+        {
+          "id": "F03-S003",
+          "label": "Digital Business"
+        },
+        {
+          "id": "F03-S004",
+          "label": "E-ticaret yönetimi"
+        },
+        {
+          "id": "F03-S005",
+          "label": "Pazaryeri yönetimi"
+        },
+        {
+          "id": "F03-S006",
+          "label": "Sosyal ticaret"
+        },
+        {
+          "id": "F03-S007",
+          "label": "Mobil ticaret"
+        },
+        {
+          "id": "F03-S008",
+          "label": "Uluslararası e-ticaret"
+        },
+        {
+          "id": "F03-S009",
+          "label": "Dijital girişimcilik"
+        },
+        {
+          "id": "F03-S010",
+          "label": "Çevrimiçi satış yönetimi"
+        },
+        {
+          "id": "F03-S011",
+          "label": "Çok kanallı ticaret"
+        },
+        {
+          "id": "F03-S012",
+          "label": "Dijital müşteri deneyimi"
+        },
+        {
+          "id": "F03-S013",
+          "label": "Perakende yönetimi"
+        },
+        {
+          "id": "F03-S014",
+          "label": "Ortaklık pazarlaması"
+        }
+      ]
+    },
+    {
+      "code": "F04",
+      "label": "Yönetim bilişimi ve bilgi sistemleri",
+      "specialties": [
+        {
+          "id": "F04-S001",
+          "label": "İşletme bilişimi"
+        },
+        {
+          "id": "F04-S002",
+          "label": "Yönetim bilişimi"
+        },
+        {
+          "id": "F04-S003",
+          "label": "Yönetim bilgi sistemleri"
+        },
+        {
+          "id": "F04-S004",
+          "label": "Bilgi sistemleri"
+        },
+        {
+          "id": "F04-S005",
+          "label": "ERP"
+        },
+        {
+          "id": "F04-S006",
+          "label": "İş süreçleri yönetimi"
+        },
+        {
+          "id": "F04-S007",
+          "label": "BT yönetimi"
+        },
+        {
+          "id": "F04-S008",
+          "label": "BT iş analizi"
+        },
+        {
+          "id": "F04-S009",
+          "label": "Dijital dönüşüm"
+        },
+        {
+          "id": "F04-S010",
+          "label": "BT proje yönetimi"
+        },
+        {
+          "id": "F04-S011",
+          "label": "Veri tabanı yönetimi"
+        },
+        {
+          "id": "F04-S012",
+          "label": "İş uygulamaları"
+        },
+        {
+          "id": "F04-S013",
+          "label": "Karar destek sistemleri"
+        },
+        {
+          "id": "F04-S014",
+          "label": "Kurumsal mimari"
+        }
+      ]
+    },
+    {
+      "code": "F05",
+      "label": "Yapay zekâ, veri ve Web Intelligence",
+      "specialties": [
+        {
+          "id": "F05-S001",
+          "label": "Web Intelligence"
+        },
+        {
+          "id": "F05-S002",
+          "label": "Business Intelligence"
+        },
+        {
+          "id": "F05-S003",
+          "label": "Yapay zekâ"
+        },
+        {
+          "id": "F05-S004",
+          "label": "Veri bilimi"
+        },
+        {
+          "id": "F05-S005",
+          "label": "Veri analitiği"
+        },
+        {
+          "id": "F05-S006",
+          "label": "Büyük veri"
+        },
+        {
+          "id": "F05-S007",
+          "label": "Makine öğrenmesi"
+        },
+        {
+          "id": "F05-S008",
+          "label": "Derin öğrenme"
+        },
+        {
+          "id": "F05-S009",
+          "label": "Veri mühendisliği"
+        },
+        {
+          "id": "F05-S010",
+          "label": "Veri madenciliği"
+        },
+        {
+          "id": "F05-S011",
+          "label": "Web analitiği"
+        },
+        {
+          "id": "F05-S012",
+          "label": "Öngörücü analitik"
+        },
+        {
+          "id": "F05-S013",
+          "label": "Veri görselleştirme"
+        },
+        {
+          "id": "F05-S014",
+          "label": "Ekonomik istihbarat"
+        },
+        {
+          "id": "F05-S015",
+          "label": "Rekabetçi istihbarat"
+        },
+        {
+          "id": "F05-S016",
+          "label": "Karar istihbaratı"
+        },
+        {
+          "id": "F05-S017",
+          "label": "Doğal dil işleme"
+        },
+        {
+          "id": "F05-S018",
+          "label": "Üretken yapay zekâ"
+        },
+        {
+          "id": "F05-S019",
+          "label": "Yapay zekâ iş uygulamaları"
+        },
+        {
+          "id": "F05-S020",
+          "label": "Veri yönetişimi"
+        }
+      ]
+    },
+    {
+      "code": "F06",
+      "label": "Bilişim, yazılım geliştirme ve teknolojiler",
+      "specialties": [
+        {
+          "id": "F06-S001",
+          "label": "Genel bilişim"
+        },
+        {
+          "id": "F06-S002",
+          "label": "Web geliştirme"
+        },
+        {
+          "id": "F06-S003",
+          "label": "Mobil geliştirme"
+        },
+        {
+          "id": "F06-S004",
+          "label": "Yazılım mühendisliği"
+        },
+        {
+          "id": "F06-S005",
+          "label": "Full stack geliştirme"
+        },
+        {
+          "id": "F06-S006",
+          "label": "Ön yüz geliştirme"
+        },
+        {
+          "id": "F06-S007",
+          "label": "Arka yüz geliştirme"
+        },
+        {
+          "id": "F06-S008",
+          "label": "Siber güvenlik"
+        },
+        {
+          "id": "F06-S009",
+          "label": "Bilgisayar ağları"
+        },
+        {
+          "id": "F06-S010",
+          "label": "Telekomünikasyon"
+        },
+        {
+          "id": "F06-S011",
+          "label": "Bulut bilişim"
+        },
+        {
+          "id": "F06-S012",
+          "label": "DevOps"
+        },
+        {
+          "id": "F06-S013",
+          "label": "Blockchain"
+        },
+        {
+          "id": "F06-S014",
+          "label": "Nesnelerin interneti"
+        },
+        {
+          "id": "F06-S015",
+          "label": "No-Code / Low-Code"
+        },
+        {
+          "id": "F06-S016",
+          "label": "Sistem yönetimi"
+        },
+        {
+          "id": "F06-S017",
+          "label": "Yazılım mimarisi"
+        },
+        {
+          "id": "F06-S018",
+          "label": "Karar destek bilişimi"
+        }
+      ]
+    },
+    {
+      "code": "F07",
+      "label": "Mühendislik ve endüstriyel teknolojiler",
+      "specialties": [
+        {
+          "id": "F07-S001",
+          "label": "Endüstri mühendisliği"
+        },
+        {
+          "id": "F07-S002",
+          "label": "Makine mühendisliği"
+        },
+        {
+          "id": "F07-S003",
+          "label": "Elektrik mühendisliği"
+        },
+        {
+          "id": "F07-S004",
+          "label": "Elektronik mühendisliği"
+        },
+        {
+          "id": "F07-S005",
+          "label": "İnşaat mühendisliği"
+        },
+        {
+          "id": "F07-S006",
+          "label": "Enerji mühendisliği"
+        },
+        {
+          "id": "F07-S007",
+          "label": "Kimya mühendisliği"
+        },
+        {
+          "id": "F07-S008",
+          "label": "Süreç mühendisliği"
+        },
+        {
+          "id": "F07-S009",
+          "label": "Otomatik kontrol"
+        },
+        {
+          "id": "F07-S010",
+          "label": "Robotik"
+        },
+        {
+          "id": "F07-S011",
+          "label": "Mekatronik"
+        },
+        {
+          "id": "F07-S012",
+          "label": "Endüstriyel bakım"
+        },
+        {
+          "id": "F07-S013",
+          "label": "Endüstriyel üretim"
+        },
+        {
+          "id": "F07-S014",
+          "label": "Malzeme mühendisliği"
+        },
+        {
+          "id": "F07-S015",
+          "label": "Biyomedikal mühendislik"
+        },
+        {
+          "id": "F07-S016",
+          "label": "Endüstriyel kalite"
+        },
+        {
+          "id": "F07-S017",
+          "label": "Endüstriyel veri"
+        },
+        {
+          "id": "F07-S018",
+          "label": "Endüstri 4.0"
+        }
+      ]
+    },
+    {
+      "code": "F08",
+      "label": "Doğa bilimleri, matematik ve istatistik",
+      "specialties": [
+        {
+          "id": "F08-S001",
+          "label": "Matematik"
+        },
+        {
+          "id": "F08-S002",
+          "label": "Uygulamalı matematik"
+        },
+        {
+          "id": "F08-S003",
+          "label": "İstatistik"
+        },
+        {
+          "id": "F08-S004",
+          "label": "Fizik"
+        },
+        {
+          "id": "F08-S005",
+          "label": "Kimya"
+        },
+        {
+          "id": "F08-S006",
+          "label": "Biyokimya"
+        },
+        {
+          "id": "F08-S007",
+          "label": "Biyoloji"
+        },
+        {
+          "id": "F08-S008",
+          "label": "Mikrobiyoloji"
+        },
+        {
+          "id": "F08-S009",
+          "label": "Biyoteknoloji"
+        },
+        {
+          "id": "F08-S010",
+          "label": "Yaşam bilimleri"
+        },
+        {
+          "id": "F08-S011",
+          "label": "Yer bilimleri"
+        },
+        {
+          "id": "F08-S012",
+          "label": "Jeoloji"
+        },
+        {
+          "id": "F08-S013",
+          "label": "Malzeme bilimi"
+        },
+        {
+          "id": "F08-S014",
+          "label": "Bilimsel araştırma"
+        }
+      ]
+    },
+    {
+      "code": "F09",
+      "label": "Beşeri ve sosyal bilimler",
+      "specialties": [
+        {
+          "id": "F09-S001",
+          "label": "Sosyoloji"
+        },
+        {
+          "id": "F09-S002",
+          "label": "Psikoloji"
+        },
+        {
+          "id": "F09-S003",
+          "label": "Antropoloji"
+        },
+        {
+          "id": "F09-S004",
+          "label": "Felsefe"
+        },
+        {
+          "id": "F09-S005",
+          "label": "Tarih"
+        },
+        {
+          "id": "F09-S006",
+          "label": "Beşerî coğrafya"
+        },
+        {
+          "id": "F09-S007",
+          "label": "Siyaset bilimi"
+        },
+        {
+          "id": "F09-S008",
+          "label": "Uluslararası ilişkiler"
+        },
+        {
+          "id": "F09-S009",
+          "label": "Sosyal çalışmalar"
+        },
+        {
+          "id": "F09-S010",
+          "label": "Çalışma bilimleri"
+        },
+        {
+          "id": "F09-S011",
+          "label": "Kültürel çalışmalar"
+        },
+        {
+          "id": "F09-S012",
+          "label": "Demografi çalışmaları"
+        },
+        {
+          "id": "F09-S013",
+          "label": "Sosyal arabuluculuk"
+        },
+        {
+          "id": "F09-S014",
+          "label": "Beşeri bilimlerde araştırma"
+        },
+        {
+          "id": "F09-S015",
+          "label": "Toplum kalkınması"
+        }
+      ]
+    },
+    {
+      "code": "F10",
+      "label": "Psikoloji, davranış ve insan kaynakları",
+      "specialties": [
+        {
+          "id": "F10-S001",
+          "label": "Klinik psikoloji"
+        },
+        {
+          "id": "F10-S002",
+          "label": "İş psikolojisi"
+        },
+        {
+          "id": "F10-S003",
+          "label": "Sosyal psikoloji"
+        },
+        {
+          "id": "F10-S004",
+          "label": "Bilişsel psikoloji"
+        },
+        {
+          "id": "F10-S005",
+          "label": "Eğitim psikolojisi"
+        },
+        {
+          "id": "F10-S006",
+          "label": "Nöropsikoloji"
+        },
+        {
+          "id": "F10-S007",
+          "label": "Örgüt psikolojisi"
+        },
+        {
+          "id": "F10-S008",
+          "label": "Davranış psikolojisi"
+        },
+        {
+          "id": "F10-S009",
+          "label": "İnsan kaynakları yönetimi"
+        },
+        {
+          "id": "F10-S010",
+          "label": "Yetenek yönetimi"
+        },
+        {
+          "id": "F10-S011",
+          "label": "Yetenek kazanımı"
+        },
+        {
+          "id": "F10-S012",
+          "label": "İK eğitim ve gelişimi"
+        },
+        {
+          "id": "F10-S013",
+          "label": "İnsan analitiği"
+        },
+        {
+          "id": "F10-S014",
+          "label": "Kariyer yönetimi"
+        },
+        {
+          "id": "F10-S015",
+          "label": "Endüstri ilişkileri"
+        },
+        {
+          "id": "F10-S016",
+          "label": "Örgütsel gelişim"
+        }
+      ]
+    },
+    {
+      "code": "F11",
+      "label": "Diller, dilbilim ve çeviri",
+      "specialties": [
+        {
+          "id": "F11-S001",
+          "label": "Fransızca"
+        },
+        {
+          "id": "F11-S002",
+          "label": "İngilizce"
+        },
+        {
+          "id": "F11-S003",
+          "label": "Arapça"
+        },
+        {
+          "id": "F11-S004",
+          "label": "Almanca"
+        },
+        {
+          "id": "F11-S005",
+          "label": "İspanyolca"
+        },
+        {
+          "id": "F11-S006",
+          "label": "İtalyanca"
+        },
+        {
+          "id": "F11-S007",
+          "label": "Çince"
+        },
+        {
+          "id": "F11-S008",
+          "label": "Uygulamalı yabancı diller"
+        },
+        {
+          "id": "F11-S009",
+          "label": "Çeviri"
+        },
+        {
+          "id": "F11-S010",
+          "label": "Uzmanlık çevirisi"
+        },
+        {
+          "id": "F11-S011",
+          "label": "Sözlü çeviri"
+        },
+        {
+          "id": "F11-S012",
+          "label": "Dilbilim"
+        },
+        {
+          "id": "F11-S013",
+          "label": "Bilgisayarlı dilbilim"
+        },
+        {
+          "id": "F11-S014",
+          "label": "Diller ve uluslararası ticaret"
+        },
+        {
+          "id": "F11-S015",
+          "label": "Kültürlerarası iletişim"
+        },
+        {
+          "id": "F11-S016",
+          "label": "Dijital yerelleştirme"
+        },
+        {
+          "id": "F11-S017",
+          "label": "Çok dilli yazarlık"
+        }
+      ]
+    },
+    {
+      "code": "F12",
+      "label": "Edebiyat, medya ve gazetecilik",
+      "specialties": [
+        {
+          "id": "F12-S001",
+          "label": "Fransız edebiyatı"
+        },
+        {
+          "id": "F12-S002",
+          "label": "Arap edebiyatı"
+        },
+        {
+          "id": "F12-S003",
+          "label": "Karşılaştırmalı edebiyat"
+        },
+        {
+          "id": "F12-S004",
+          "label": "Modern edebiyat"
+        },
+        {
+          "id": "F12-S005",
+          "label": "Gazetecilik"
+        },
+        {
+          "id": "F12-S006",
+          "label": "Dijital gazetecilik"
+        },
+        {
+          "id": "F12-S007",
+          "label": "Medya iletişimi"
+        },
+        {
+          "id": "F12-S008",
+          "label": "Yayıncılık"
+        },
+        {
+          "id": "F12-S009",
+          "label": "Basın ilişkileri"
+        },
+        {
+          "id": "F12-S010",
+          "label": "Görsel-işitsel yapım"
+        },
+        {
+          "id": "F12-S011",
+          "label": "Dokümantasyon"
+        },
+        {
+          "id": "F12-S012",
+          "label": "Kütüphanecilik"
+        },
+        {
+          "id": "F12-S013",
+          "label": "Editoryal içerik üretimi"
+        },
+        {
+          "id": "F12-S014",
+          "label": "Podcast ve dijital medya"
+        }
+      ]
+    },
+    {
+      "code": "F13",
+      "label": "Hukuk, idare ve siyaset bilimi",
+      "specialties": [
+        {
+          "id": "F13-S001",
+          "label": "Özel hukuk"
+        },
+        {
+          "id": "F13-S002",
+          "label": "Kamu hukuku"
+        },
+        {
+          "id": "F13-S003",
+          "label": "Ticaret ve iş hukuku"
+        },
+        {
+          "id": "F13-S004",
+          "label": "Ticaret hukuku"
+        },
+        {
+          "id": "F13-S005",
+          "label": "İş ve sosyal hukuk"
+        },
+        {
+          "id": "F13-S006",
+          "label": "Uluslararası hukuk"
+        },
+        {
+          "id": "F13-S007",
+          "label": "Vergi hukuku"
+        },
+        {
+          "id": "F13-S008",
+          "label": "Dijital hukuk"
+        },
+        {
+          "id": "F13-S009",
+          "label": "Fikri mülkiyet"
+        },
+        {
+          "id": "F13-S010",
+          "label": "Sözleşmeler hukuku"
+        },
+        {
+          "id": "F13-S011",
+          "label": "Bankacılık hukuku"
+        },
+        {
+          "id": "F13-S012",
+          "label": "Çevre hukuku"
+        },
+        {
+          "id": "F13-S013",
+          "label": "Kamu yönetimi"
+        },
+        {
+          "id": "F13-S014",
+          "label": "Yönetişim"
+        },
+        {
+          "id": "F13-S015",
+          "label": "Kurumsal ilişkiler"
+        }
+      ]
+    },
+    {
+      "code": "F14",
+      "label": "Sanat, tasarım ve yaratıcı endüstriler",
+      "specialties": [
+        {
+          "id": "F14-S001",
+          "label": "Grafik tasarım"
+        },
+        {
+          "id": "F14-S002",
+          "label": "Dijital tasarım"
+        },
+        {
+          "id": "F14-S003",
+          "label": "UX tasarımı"
+        },
+        {
+          "id": "F14-S004",
+          "label": "UI tasarımı"
+        },
+        {
+          "id": "F14-S005",
+          "label": "Endüstriyel tasarım"
+        },
+        {
+          "id": "F14-S006",
+          "label": "İç mekân tasarımı"
+        },
+        {
+          "id": "F14-S007",
+          "label": "2D animasyon"
+        },
+        {
+          "id": "F14-S008",
+          "label": "3D animasyon"
+        },
+        {
+          "id": "F14-S009",
+          "label": "Hareketli grafik tasarımı"
+        },
+        {
+          "id": "F14-S010",
+          "label": "İllüstrasyon"
+        },
+        {
+          "id": "F14-S011",
+          "label": "Fotoğrafçılık"
+        },
+        {
+          "id": "F14-S012",
+          "label": "Video ve sinema"
+        },
+        {
+          "id": "F14-S013",
+          "label": "Sanat yönetmenliği"
+        },
+        {
+          "id": "F14-S014",
+          "label": "Oyun tasarımı"
+        },
+        {
+          "id": "F14-S015",
+          "label": "Ses tasarımı"
+        },
+        {
+          "id": "F14-S016",
+          "label": "Moda ve stil"
+        },
+        {
+          "id": "F14-S017",
+          "label": "Plastik sanatlar"
+        }
+      ]
+    },
+    {
+      "code": "F15",
+      "label": "Mimarlık, şehir planlama ve inşaat",
+      "specialties": [
+        {
+          "id": "F15-S001",
+          "label": "Mimarlık"
+        },
+        {
+          "id": "F15-S002",
+          "label": "İç mimarlık"
+        },
+        {
+          "id": "F15-S003",
+          "label": "Şehircilik"
+        },
+        {
+          "id": "F15-S004",
+          "label": "Bölge planlama"
+        },
+        {
+          "id": "F15-S005",
+          "label": "Mimari mühendislik"
+        },
+        {
+          "id": "F15-S006",
+          "label": "Topografya"
+        },
+        {
+          "id": "F15-S007",
+          "label": "Jeomatik"
+        },
+        {
+          "id": "F15-S008",
+          "label": "BIM"
+        },
+        {
+          "id": "F15-S009",
+          "label": "İnşaat"
+        },
+        {
+          "id": "F15-S010",
+          "label": "İnşaat proje yönetimi"
+        },
+        {
+          "id": "F15-S011",
+          "label": "Peyzaj mimarlığı"
+        },
+        {
+          "id": "F15-S012",
+          "label": "Akıllı şehirler"
+        }
+      ]
+    },
+    {
+      "code": "F16",
+      "label": "Tarım, agronomi ve tarım-gıda",
+      "specialties": [
+        {
+          "id": "F16-S001",
+          "label": "Agronomi"
+        },
+        {
+          "id": "F16-S002",
+          "label": "Bitkisel üretim"
+        },
+        {
+          "id": "F16-S003",
+          "label": "Hayvansal üretim"
+        },
+        {
+          "id": "F16-S004",
+          "label": "Tarım bilimleri"
+        },
+        {
+          "id": "F16-S005",
+          "label": "Tarım-gıda"
+        },
+        {
+          "id": "F16-S006",
+          "label": "Gıda sanayii"
+        },
+        {
+          "id": "F16-S007",
+          "label": "Tarımsal biyoteknoloji"
+        },
+        {
+          "id": "F16-S008",
+          "label": "Akıllı tarım"
+        },
+        {
+          "id": "F16-S009",
+          "label": "Tarım işletmeciliği"
+        },
+        {
+          "id": "F16-S010",
+          "label": "Hassas tarım"
+        },
+        {
+          "id": "F16-S011",
+          "label": "Doğal kaynak yönetimi"
+        },
+        {
+          "id": "F16-S012",
+          "label": "Gıda güvenliği"
+        },
+        {
+          "id": "F16-S013",
+          "label": "Su ürünleri yetiştiriciliği"
+        },
+        {
+          "id": "F16-S014",
+          "label": "Ormancılık"
+        }
+      ]
+    },
+    {
+      "code": "F17",
+      "label": "Sağlık, tıp ve tıp bilimleri",
+      "specialties": [
+        {
+          "id": "F17-S001",
+          "label": "Tıp"
+        },
+        {
+          "id": "F17-S002",
+          "label": "Eczacılık"
+        },
+        {
+          "id": "F17-S003",
+          "label": "Diş hekimliği"
+        },
+        {
+          "id": "F17-S004",
+          "label": "Veterinerlik"
+        },
+        {
+          "id": "F17-S005",
+          "label": "Hemşirelik bilimleri"
+        },
+        {
+          "id": "F17-S006",
+          "label": "Kinezi terapi"
+        },
+        {
+          "id": "F17-S007",
+          "label": "Fizyoterapi"
+        },
+        {
+          "id": "F17-S008",
+          "label": "Tıbbi biyoloji"
+        },
+        {
+          "id": "F17-S009",
+          "label": "Tıbbi görüntüleme"
+        },
+        {
+          "id": "F17-S010",
+          "label": "Halk sağlığı"
+        },
+        {
+          "id": "F17-S011",
+          "label": "Beslenme"
+        },
+        {
+          "id": "F17-S012",
+          "label": "Diyetetik"
+        },
+        {
+          "id": "F17-S013",
+          "label": "Biyomedikal bilimler"
+        },
+        {
+          "id": "F17-S014",
+          "label": "Dijital sağlık"
+        },
+        {
+          "id": "F17-S015",
+          "label": "Klinik araştırma"
+        },
+        {
+          "id": "F17-S016",
+          "label": "Sağlık kurumları yönetimi"
+        }
+      ]
+    },
+    {
+      "code": "F18",
+      "label": "Eğitim, öğretim ve mesleki gelişim",
+      "specialties": [
+        {
+          "id": "F18-S001",
+          "label": "Eğitim bilimleri"
+        },
+        {
+          "id": "F18-S002",
+          "label": "İlköğretim"
+        },
+        {
+          "id": "F18-S003",
+          "label": "Ortaöğretim"
+        },
+        {
+          "id": "F18-S004",
+          "label": "Yükseköğretim"
+        },
+        {
+          "id": "F18-S005",
+          "label": "Öğretim yöntemleri"
+        },
+        {
+          "id": "F18-S006",
+          "label": "Pedagoji"
+        },
+        {
+          "id": "F18-S007",
+          "label": "Mesleki eğitim"
+        },
+        {
+          "id": "F18-S008",
+          "label": "Eğitim mühendisliği"
+        },
+        {
+          "id": "F18-S009",
+          "label": "Dijital öğrenme"
+        },
+        {
+          "id": "F18-S010",
+          "label": "E-Learning"
+        },
+        {
+          "id": "F18-S011",
+          "label": "Öğretim tasarımı"
+        },
+        {
+          "id": "F18-S012",
+          "label": "EdTech"
+        },
+        {
+          "id": "F18-S013",
+          "label": "Özel eğitim"
+        },
+        {
+          "id": "F18-S014",
+          "label": "Pedagojik danışmanlık"
+        },
+        {
+          "id": "F18-S015",
+          "label": "Öğrenme değerlendirmesi"
+        }
+      ]
+    },
+    {
+      "code": "F19",
+      "label": "Turizm, konaklama ve hizmetler",
+      "specialties": [
+        {
+          "id": "F19-S001",
+          "label": "Turizm"
+        },
+        {
+          "id": "F19-S002",
+          "label": "Otelcilik"
+        },
+        {
+          "id": "F19-S003",
+          "label": "Yiyecek-içecek hizmetleri"
+        },
+        {
+          "id": "F19-S004",
+          "label": "Konaklama yönetimi"
+        },
+        {
+          "id": "F19-S005",
+          "label": "Etkinlik yönetimi"
+        },
+        {
+          "id": "F19-S006",
+          "label": "Kültür turizmi"
+        },
+        {
+          "id": "F19-S007",
+          "label": "Sürdürülebilir turizm"
+        },
+        {
+          "id": "F19-S008",
+          "label": "Seyahat yönetimi"
+        },
+        {
+          "id": "F19-S009",
+          "label": "Seyahat acenteleri"
+        },
+        {
+          "id": "F19-S010",
+          "label": "Boş zaman yönetimi"
+        },
+        {
+          "id": "F19-S011",
+          "label": "Ulaşım ve hareketlilik"
+        },
+        {
+          "id": "F19-S012",
+          "label": "Havacılık"
+        },
+        {
+          "id": "F19-S013",
+          "label": "Lojistik"
+        },
+        {
+          "id": "F19-S014",
+          "label": "Tedarik zinciri yönetimi"
+        },
+        {
+          "id": "F19-S015",
+          "label": "Satın alma ve tedarik"
+        },
+        {
+          "id": "F19-S016",
+          "label": "Operasyon yönetimi"
+        }
+      ]
+    },
+    {
+      "code": "F20",
+      "label": "Çevre, enerji ve sürdürülebilir kalkınma",
+      "specialties": [
+        {
+          "id": "F20-S001",
+          "label": "Çevre bilimleri"
+        },
+        {
+          "id": "F20-S002",
+          "label": "Sürdürülebilir kalkınma"
+        },
+        {
+          "id": "F20-S003",
+          "label": "Kurumsal sosyal sorumluluk"
+        },
+        {
+          "id": "F20-S004",
+          "label": "Yenilenebilir enerji"
+        },
+        {
+          "id": "F20-S005",
+          "label": "Enerji yönetimi"
+        },
+        {
+          "id": "F20-S006",
+          "label": "Döngüsel ekonomi"
+        },
+        {
+          "id": "F20-S007",
+          "label": "Atık yönetimi"
+        },
+        {
+          "id": "F20-S008",
+          "label": "Ekoloji"
+        },
+        {
+          "id": "F20-S009",
+          "label": "Su yönetimi"
+        },
+        {
+          "id": "F20-S010",
+          "label": "Enerji dönüşümü"
+        },
+        {
+          "id": "F20-S011",
+          "label": "Yeşil teknoloji"
+        },
+        {
+          "id": "F20-S012",
+          "label": "ESG yönetimi"
+        },
+        {
+          "id": "F20-S013",
+          "label": "İklim değişikliği çalışmaları"
+        },
+        {
+          "id": "F20-S014",
+          "label": "Çevre mühendisliği"
+        }
+      ]
+    }
+  ]
+}

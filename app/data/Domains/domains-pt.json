@@ -1,0 +1,126 @@
+{
+  "domains": [
+    {
+      "label": "A. Negócios e Gestão",
+      "specialties": [
+        "Gestão",
+        "Marketing",
+        "Marketing Digital",
+        "Comércio Internacional",
+        "Finanças",
+        "Contabilidade",
+        "Auditoria",
+        "Empreendedorismo",
+        "Gestão de Recursos Humanos",
+        "Logística e Cadeia de Suprimentos"
+      ]
+    },
+    {
+      "label": "B. TI e Digital",
+      "specialties": [
+        "Desenvolvimento Web",
+        "Desenvolvimento Mobile",
+        "Inteligência Artificial",
+        "Ciência de Dados / Big Data",
+        "Cibersegurança",
+        "Redes e Telecomunicações",
+        "Design UX/UI",
+        "Desenvolvimento de Jogos",
+        "Computação em Nuvem"
+      ]
+    },
+    {
+      "label": "C. Engenharia e Técnica",
+      "specialties": [
+        "Engenharia Industrial",
+        "Engenharia Mecânica",
+        "Engenharia Elétrica",
+        "Engenharia Civil",
+        "Engenharia Química",
+        "Engenharia de Energia",
+        "Manutenção Industrial",
+        "Automação e Robótica"
+      ]
+    },
+    {
+      "label": "D. Ciências e Saúde",
+      "specialties": [
+        "Biologia",
+        "Bioquímica",
+        "Biotecnologia",
+        "Química",
+        "Física",
+        "Medicina",
+        "Farmácia",
+        "Enfermagem",
+        "Nutrição",
+        "Saúde Pública"
+      ]
+    },
+    {
+      "label": "E. Criativo e Mídia",
+      "specialties": [
+        "Design Gráfico",
+        "Audiovisual",
+        "Jornalismo",
+        "Comunicação",
+        "Fotografia",
+        "Edição de Vídeo",
+        "Animação 2D/3D",
+        "Criação de Conteúdo"
+      ]
+    },
+    {
+      "label": "F. Direito e Ciências Sociais",
+      "specialties": [
+        "Direito",
+        "Ciência Política",
+        "Sociologia",
+        "Psicologia",
+        "Relações Internacionais",
+        "Serviço Social",
+        "Filosofia",
+        "História"
+      ]
+    },
+    {
+      "label": "G. Arquitetura e Meio Ambiente",
+      "specialties": [
+        "Arquitetura",
+        "Urbanismo",
+        "Design de Interiores",
+        "Meio Ambiente e Desenvolvimento Sustentável",
+        "Geomática"
+      ]
+    },
+    {
+      "label": "H. Agricultura e Indústria Alimentar",
+      "specialties": [
+        "Agronomia",
+        "Produção Animal",
+        "Indústria Alimentar",
+        "Tecnologia Agrícola"
+      ]
+    },
+    {
+      "label": "I. Serviços e Hotelaria",
+      "specialties": ["Turismo", "Hotelaria", "Restaurante", "Eventos"]
+    },
+    {
+      "label": "J. Educação e Formação",
+      "specialties": [
+        "Ensino",
+        "Formação Profissional",
+        "Coaching e Desenvolvimento Pessoal"
+      ]
+    },
+    {
+      "label": "K. Línguas e Literatura",
+      "specialties": [
+        "Tradução e Interpretação",
+        "Ensino de Línguas",
+        "Letras e Literatura"
+      ]
+    }
+  ]
+}
