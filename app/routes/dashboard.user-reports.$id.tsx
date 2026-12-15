@@ -9,6 +9,10 @@ import UserProgress from '~/models/UserProgress.server';
 import UpskillingProgress from '~/models/UpskillingProgress.server';
 import VarkTest from '~/models/VarkTest.server';
 import QuizResult from '~/models/QuizResult.server';
+
+const CERTIFICATE_PRICE = '49 DT';
+const EMPOWERING_PRICE = '69 DT';
+
 export async function loader({ params }: Route.LoaderArgs) {
   await connectDB();
   const user = await User.findById(params.id).select('_id firstName lastName email profilePhoto createdAt certificatePaid certificatePaidAt certificatePaidNote empoweringPaid empoweringPaidAt empoweringPaidNote').lean();
@@ -225,7 +229,7 @@ function UserReport({ report }: { report: ReturnType<typeof useLoaderData<typeof
     <section className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
       <div className="mb-5 border-b border-gray-100 pb-4 flex items-center justify-between flex-wrap gap-3">
         <div>
-          <h2 className="text-xl font-bold text-gray-900">🎓 Certificate</h2>
+          <h2 className="text-xl font-bold text-gray-900">🎓 Certificate ({CERTIFICATE_PRICE})</h2>
           <p className="mt-1 text-sm text-gray-500">Hand-to-hand payment management &amp; certificate access</p>
         </div>
         {/* Payment Status Badge */}
@@ -278,7 +282,7 @@ function UserReport({ report }: { report: ReturnType<typeof useLoaderData<typeof
     <section className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
       <div className="mb-5 border-b border-gray-100 pb-4 flex items-center justify-between flex-wrap gap-3">
         <div>
-          <h2 className="text-xl font-bold text-gray-900">Empowering Challenge Payment (29 DT)</h2>
+          <h2 className="text-xl font-bold text-gray-900">Empowering Challenge Payment ({EMPOWERING_PRICE})</h2>
           <p className="mt-1 text-sm text-gray-500">Hand-to-hand payment management &amp; 21-day challenge access</p>
         </div>
         <span className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-sm font-semibold ${empPaid ? 'bg-green-100 text-green-800 border border-green-200' : 'bg-red-50 text-red-700 border border-red-200'}`}>
@@ -292,7 +296,7 @@ function UserReport({ report }: { report: ReturnType<typeof useLoaderData<typeof
             <p className="text-sm text-gray-500">Payment confirmed on <strong>{new Date(empPaidAt).toLocaleDateString('fr-FR', { year: 'numeric', month: 'long', day: 'numeric' })}</strong></p>
           )}
           {!empPaid && (
-            <p className="text-sm text-gray-500">No Empowering Challenge payment recorded yet. Use the button below after receiving cash payment (29 DT).</p>
+            <p className="text-sm text-gray-500">No Empowering Challenge payment recorded yet. Use the button below after receiving cash payment.</p>
           )}
         </div>
 
@@ -328,12 +332,12 @@ function UserReport({ report }: { report: ReturnType<typeof useLoaderData<typeof
         <div className="w-full max-w-md rounded-2xl bg-white p-8 shadow-2xl">
           <div className="mb-1 text-3xl text-center">💵</div>
           <h3 className="mb-2 text-center text-xl font-bold text-gray-900">
-            {empPaid ? 'Revoke Empowering Payment' : 'Confirm Empowering Payment (29 DT)'}
+            {empPaid ? 'Revoke Empowering Payment' : 'Confirm Empowering Payment'}
           </h3>
           <p className="mb-6 text-center text-sm text-gray-600">
             {empPaid
               ? `Revoke the payment recorded for ${user.firstName} ${user.lastName}?`
-              : `Confirm that ${user.firstName} ${user.lastName} has paid 29 DT in person.`}
+              : `Confirm that ${user.firstName} ${user.lastName} has paid ${EMPOWERING_PRICE} in person.`}
           </p>
           <div className="flex gap-3">
             <button
@@ -368,7 +372,7 @@ function UserReport({ report }: { report: ReturnType<typeof useLoaderData<typeof
           <div className="mb-1 text-3xl text-center">💵</div>
           <h3 className="mb-2 text-center text-xl font-bold text-gray-900">Confirm Cash Payment</h3>
           <p className="mb-6 text-center text-sm text-gray-600">
-            Please confirm that <strong>{user.firstName} {user.lastName}</strong> has already paid in person (hand-to-hand). This will unlock their certificate.
+            Please confirm that <strong>{user.firstName} {user.lastName}</strong> has paid {CERTIFICATE_PRICE} in person. This will unlock their certificate.
           </p>
           <div className="flex gap-3">
             <button
