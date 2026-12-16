@@ -422,6 +422,28 @@ export default function UserDetail() {
               <h4 className="text-xs uppercase font-semibold text-indigo-700 mb-2 flex items-center gap-1">
                 <span>💼</span> Recommended Jobs (Métiers Recommandés)
               </h4>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-2 text-xs">
+                <div className="rounded-lg border border-gray-200 bg-gray-50/80 px-3 py-2">
+                  <span className="text-gray-500 uppercase font-semibold block mb-0.5">
+                    Domaine
+                  </span>
+                  <span className="font-semibold text-gray-900">
+                    {domainInfo?.domainLabel ||
+                      user.domainCode ||
+                      (user.domaine != null ? `Domaine #${user.domaine}` : "Non sélectionné")}
+                  </span>
+                </div>
+                <div className="rounded-lg border border-gray-200 bg-gray-50/80 px-3 py-2">
+                  <span className="text-gray-500 uppercase font-semibold block mb-0.5">
+                    Spécialité
+                  </span>
+                  <span className="font-semibold text-gray-900">
+                    {domainInfo?.specialtyLabel ||
+                      user.specialtyId ||
+                      (user.speciality != null ? `Spécialité #${user.speciality}` : "Non sélectionnée")}
+                  </span>
+                </div>
+              </div>
               {recommendedJobs.length > 0 ? (
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   {recommendedJobs.map((job: string, idx: number) => (
