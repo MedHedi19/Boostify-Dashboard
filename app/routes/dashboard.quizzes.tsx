@@ -1,10 +1,11 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useLoaderData, Link } from "react-router";
 import connectDB from '../lib/db.server';
 import QuizResultModel from '../models/QuizResult.server';
 import User from '../models/User.server';
 import UserProgress from '../models/UserProgress.server';
 import PersonalityTest from '../models/PersonalityTest.server';
+import Pagination from '~/components/Pagination';
 
 const DISC_CARD_CLASS: Record<string, string> = {
   R: 'border-red-200 bg-red-50',
@@ -53,10 +54,36 @@ export default function QuizzesManagement() {
   const [selectedBox, setSelectedBox] = useState<'none' | 'all' | 'validated' | 'nonValidated'>('none');
   const totalUsers = loaderData?.totalUsers ?? results.length;
   const [userSearch, setUserSearch] = useState('');
+  const [page, setPage] = useState(1);
+  const pageSize = 12;
 
   const getInitials = (name = '') => {
     return name.split(' ').map(s => s[0]).join('').slice(0, 2).toUpperCase();
   };
+
+  const matchesUserSearch = (u: any) => {
+    if (!userSearch) return true;
+    const q = userSearch.toLowerCase();
+    const name = `${u.firstName || ''} ${u.lastName || ''}`.toLowerCase();
+    return name.includes(q) || (u.email || '').toLowerCase().includes(q);
+  };
+
+  const filteredAllUsers = usersList.filter(matchesUserSearch);
+  const filteredValidatedUsers = validatedUsers.filter(matchesUserSearch);
+  const filteredNonValidatedUsers = nonValidatedUsers.filter(matchesUserSearch);
+
+  const activeFilteredUsers =
+    selectedBox === 'validated'
+      ? filteredValidatedUsers
+      : selectedBox === 'nonValidated'
+        ? filteredNonValidatedUsers
+        : filteredAllUsers;
+
+  const pageUsers = activeFilteredUsers.slice((page - 1) * pageSize, page * pageSize);
+
+  useEffect(() => {
+    setPage(1);
+  }, [userSearch, selectedBox]);
 
   const toggleValidate = async (id: string) => {
     // optimistic UI
@@ -102,7 +129,10 @@ export default function QuizzesManagement() {
       <div className="mb-6">
         <div className="flex items-stretch space-x-4">
           {/* Total users box */}
-          <div className={`flex-1 bg-gradient-to-b from-green-50 to-white rounded-xl shadow-sm border border-green-100 p-4 h-40 flex flex-col justify-between`}>
+          <div
+            onClick={() => setSelectedBox(selectedBox === 'all' ? 'none' : 'all')}
+            className={`flex-1 bg-gradient-to-b from-green-50 to-white rounded-xl shadow-sm border border-green-100 p-4 h-40 flex flex-col justify-between cursor-pointer transition-all ${selectedBox === 'all' || selectedBox === 'none' ? 'ring-2 ring-green-500' : 'hover:scale-[1.01]'}`}
+          >
             <div className="flex items-center justify-between">
               <div>
                 <h3 className="text-lg font-semibold text-green-900">Tous les utilisateurs</h3>
@@ -200,7 +230,7 @@ export default function QuizzesManagement() {
 
       {/* Center area: show the 'all' users view, validated users view, or a placeholder for non-validated */}
       <div className="mb-6">
-        {(selectedBox === 'all' || (!loading && results.length === 0 && selectedBox === 'none')) && (
+        {(selectedBox === 'all' || selectedBox === 'none') && (
           <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
             <div className="flex items-center justify-between mb-4">
               <div>
@@ -218,18 +248,12 @@ export default function QuizzesManagement() {
               </div>
             </div>
 
-            {usersList.length === 0 ? (
+            {filteredAllUsers.length === 0 ? (
               <div className="text-sm text-gray-600">Aucun utilisateur trouvé.</div>
             ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                {usersList
-                  .filter(u => {
-                    if (!userSearch) return true;
-                    const q = userSearch.toLowerCase();
-                    const name = `${u.firstName || ''} ${u.lastName || ''}`.toLowerCase();
-                    return name.includes(q) || (u.email || '').toLowerCase().includes(q);
-                  })
-                  .map((u: any) => (
+              <>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                  {pageUsers.map((u: any) => (
                     <Link
                       to={`/dashboard/quizzes/${u._id.toString()}`}
                       key={u._id.toString()}
@@ -256,7 +280,14 @@ export default function QuizzesManagement() {
                       </div>
                     </Link>
                   ))}
-              </div>
+                </div>
+                <Pagination
+                  page={page}
+                  pageSize={pageSize}
+                  total={filteredAllUsers.length}
+                  onPageChange={setPage}
+                />
+              </>
             )}
           </div>
         )}
@@ -279,45 +310,43 @@ export default function QuizzesManagement() {
               </div>
             </div>
 
-            {validatedUsers.length === 0 ? (
+            {filteredValidatedUsers.length === 0 ? (
               <div className="text-sm text-gray-600">Aucun utilisateur validé.</div>
             ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                {validatedUsers
-                  .filter(r => {
-                    if (!userSearch) return true;
-                    const q = userSearch.toLowerCase();
-                    const name = r.user ? `${r.user.firstName || ''} ${r.user.lastName || ''}`.toLowerCase() : (r.userName || '').toLowerCase();
-                    const email = r.user?.email || '';
-                    return name.includes(q) || email.toLowerCase().includes(q);
-                  })
-                  .map((r) => (
-                    <div key={r._id.toString()} className={`${getDiscCardClass(r.user?.discColor)} rounded-lg border p-4 shadow-sm transition-shadow hover:shadow-md`}>
-                      <Link to={`/dashboard/quizzes/${r.userId.toString()}`} className="flex items-center hover:opacity-80 transition-opacity">
-                        {r.user?.profilePhoto ? (
+              <>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                  {pageUsers.map((u: any) => (
+                    <Link
+                      to={`/dashboard/quizzes/${u._id.toString()}`}
+                      key={u._id.toString()}
+                      className={`${getDiscCardClass(u.discColor)} rounded-lg border p-4 shadow-sm transition-shadow hover:shadow-md block`}
+                    >
+                      <div className="flex items-center">
+                        {u.profilePhoto ? (
                           // eslint-disable-next-line @next/next/no-img-element
-                          <img src={r.user.profilePhoto} alt={r.userName} className="h-12 w-12 rounded-full object-cover mr-4" referrerPolicy="no-referrer" />
+                          <img src={u.profilePhoto} alt={`${u.firstName} ${u.lastName}`} className="h-12 w-12 rounded-full object-cover mr-4" referrerPolicy="no-referrer" />
                         ) : (
-                          <div className="h-12 w-12 rounded-full bg-indigo-100 flex items-center justify-center mr-4 text-indigo-700 font-semibold">{getInitials(r.userName)}</div>
+                          <div className="h-12 w-12 rounded-full bg-indigo-100 flex items-center justify-center mr-4 text-indigo-700 font-semibold">{(u.firstName?.[0] || '') + (u.lastName?.[0] || '')}</div>
                         )}
-                        <div className="flex-1 text-left">
-                          <div className="font-medium text-gray-900">{r.user ? `${r.user.firstName} ${r.user.lastName}` : r.userName}</div>
-                          <div className="text-sm text-gray-500">{r.user?.email || '—'}</div>
+                        <div className="flex-1">
+                          <div className="font-medium text-gray-900">{u.firstName} {u.lastName}</div>
+                          <div className="text-sm text-gray-500">{u.email || '—'}</div>
                         </div>
                         <div className="text-sm text-gray-600 text-right">
-                          <div className="font-semibold text-gray-800">{r.score}%</div>
-                          <div className="text-xs text-gray-500">score</div>
-                        </div>
-                      </Link>
-                      <div className="mt-3 flex items-center justify-between text-sm text-gray-500">
-                        <div>Passé le: {new Date(r.takenAt).toLocaleDateString()}</div>
-                        <div>
-                          <button onClick={() => toggleValidate(r._id)} className="px-3 py-1 rounded bg-red-50 text-red-600">Annuler</button>
+                          <div className="font-semibold text-gray-800">{u.completedQuizzes ?? 0}/{u.totalQuizzes ?? 0}</div>
+                          <div className="text-xs text-gray-500">{u.globalScore ?? 0}%</div>
                         </div>
                       </div>
-                    </div>
+                    </Link>
                   ))}
-              </div>
+                </div>
+                <Pagination
+                  page={page}
+                  pageSize={pageSize}
+                  total={filteredValidatedUsers.length}
+                  onPageChange={setPage}
+                />
+              </>
             )}
           </div>
         )}
@@ -340,45 +369,43 @@ export default function QuizzesManagement() {
               </div>
             </div>
 
-            {nonValidatedUsers.length === 0 ? (
+            {filteredNonValidatedUsers.length === 0 ? (
               <div className="text-sm text-gray-600">Aucun utilisateur en progression.</div>
             ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                {nonValidatedUsers
-                  .filter(r => {
-                    if (!userSearch) return true;
-                    const q = userSearch.toLowerCase();
-                    const name = r.user ? `${r.user.firstName || ''} ${r.user.lastName || ''}`.toLowerCase() : (r.userName || '').toLowerCase();
-                    const email = r.user?.email || '';
-                    return name.includes(q) || email.toLowerCase().includes(q);
-                  })
-                  .map((r) => (
-                    <div key={r._id.toString()} className={`${getDiscCardClass(r.user?.discColor)} rounded-lg border p-4 shadow-sm transition-shadow hover:shadow-md`}>
-                      <Link to={`/dashboard/quizzes/${r.userId.toString()}`} className="flex items-center hover:opacity-80 transition-opacity">
-                        {r.user?.profilePhoto ? (
+              <>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                  {pageUsers.map((u: any) => (
+                    <Link
+                      to={`/dashboard/quizzes/${u._id.toString()}`}
+                      key={u._id.toString()}
+                      className={`${getDiscCardClass(u.discColor)} rounded-lg border p-4 shadow-sm transition-shadow hover:shadow-md block`}
+                    >
+                      <div className="flex items-center">
+                        {u.profilePhoto ? (
                           // eslint-disable-next-line @next/next/no-img-element
-                          <img src={r.user.profilePhoto} alt={r.userName} className="h-12 w-12 rounded-full object-cover mr-4" referrerPolicy="no-referrer" />
+                          <img src={u.profilePhoto} alt={`${u.firstName} ${u.lastName}`} className="h-12 w-12 rounded-full object-cover mr-4" referrerPolicy="no-referrer" />
                         ) : (
-                          <div className="h-12 w-12 rounded-full bg-yellow-100 flex items-center justify-center mr-4 text-yellow-700 font-semibold">{getInitials(r.userName)}</div>
+                          <div className="h-12 w-12 rounded-full bg-yellow-100 flex items-center justify-center mr-4 text-yellow-700 font-semibold">{(u.firstName?.[0] || '') + (u.lastName?.[0] || '')}</div>
                         )}
-                        <div className="flex-1 text-left">
-                          <div className="font-medium text-gray-900">{r.user ? `${r.user.firstName} ${r.user.lastName}` : r.userName}</div>
-                          <div className="text-sm text-gray-500">{r.user?.email || '—'}</div>
+                        <div className="flex-1">
+                          <div className="font-medium text-gray-900">{u.firstName} {u.lastName}</div>
+                          <div className="text-sm text-gray-500">{u.email || '—'}</div>
                         </div>
                         <div className="text-sm text-gray-600 text-right">
-                          <div className="font-semibold text-gray-800">{r.score}%</div>
-                          <div className="text-xs text-gray-500">score</div>
-                        </div>
-                      </Link>
-                      <div className="mt-3 flex items-center justify-between text-sm text-gray-500">
-                        <div>Passé le: {new Date(r.takenAt).toLocaleDateString()}</div>
-                        <div>
-                          <button onClick={() => toggleValidate(r._id)} className="px-3 py-1 rounded bg-green-600 text-white">Valider</button>
+                          <div className="font-semibold text-gray-800">{u.completedQuizzes ?? 0}/{u.totalQuizzes ?? 0}</div>
+                          <div className="text-xs text-gray-500">{u.globalScore ?? 0}%</div>
                         </div>
                       </div>
-                    </div>
+                    </Link>
                   ))}
-              </div>
+                </div>
+                <Pagination
+                  page={page}
+                  pageSize={pageSize}
+                  total={filteredNonValidatedUsers.length}
+                  onPageChange={setPage}
+                />
+              </>
             )}
           </div>
         )}
@@ -457,6 +484,7 @@ export async function loader({ request }: any) {
     const [results, totalUsers, users, userProgresses, personalityTests] = await Promise.all([
       QuizResultModel.find({ quizKey: 'empowring' })
         .sort({ takenAt: -1 })
+        .select('_id quizKey score validated takenAt userId')
         .populate({ path: 'userId', select: '_id firstName lastName email profilePhoto certificateSentCount payment' })
         .lean(),
       User.countDocuments(),
@@ -464,12 +492,17 @@ export async function loader({ request }: any) {
         .select('_id firstName lastName email profilePhoto certificateSentCount payment createdAt')
         .sort({ createdAt: -1 })
         .lean(),
-      UserProgress.find().lean(),
+      UserProgress.find()
+        .select('userId quizProgress.completed quizProgress.percentage quizProgress.score quizProgress.totalQuestions')
+        .lean(),
       PersonalityTest.find({ completed: true }).select('userId dominantColor').lean(),
     ]);
 
     const discColorsByUserId = new Map(
       personalityTests.map((test) => [String(test.userId), test.dominantColor || null]),
+    );
+    const progressByUserId = new Map(
+      userProgresses.map((p: any) => [String(p.userId), p]),
     );
 
     // Map results to extract internal user object gracefully
@@ -501,16 +534,17 @@ export async function loader({ request }: any) {
     // Map users to include completedQuizzes and globalScore from userProgresses
     const mappedUsers = users.map((u: any) => {
       const uId = String(u._id);
-      const userProg = userProgresses.find((p: any) => String(p.userId) === uId);
+      const userProg = progressByUserId.get(uId);
       const quizProgressEntries = Array.isArray(userProg?.quizProgress) ? userProg.quizProgress : [];
       const completedQuizzes = quizProgressEntries.filter((q: any) => q.completed).length;
-      const totalQuizzes = quizProgressEntries.length;
-      const globalScore = totalQuizzes > 0
+      // 7P coaching always has 7 modules; empty progress used to show 0/0
+      const totalQuizzes = Math.max(quizProgressEntries.length, 7);
+      const globalScore = quizProgressEntries.length > 0
         ? Math.round(
           quizProgressEntries.reduce((acc: number, curr: any) => {
             const p = curr.percentage ?? (curr.totalQuestions > 0 ? (curr.score / curr.totalQuestions) * 100 : 0);
             return acc + p;
-          }, 0) / totalQuizzes
+          }, 0) / quizProgressEntries.length
         )
         : 0;
 

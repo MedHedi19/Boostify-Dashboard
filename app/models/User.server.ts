@@ -29,6 +29,7 @@ export interface IUser extends Document {
   domainCode?: string | null;
   specialtyId?: string | null;
   catalogVersion?: string | null;
+  hasGuideShown?: boolean;
   payment?: {
     subscriptionType?: 'free' | 'premium';
     subscriptionStatus?: 'active' | 'expired' | 'cancelled' | 'trial';
@@ -151,6 +152,10 @@ const userSchema = new Schema<IUser>({
   catalogVersion: {
     type: String,
     default: null,
+  },
+  hasGuideShown: {
+    type: Boolean,
+    default: false,
   },
   payment: {
     subscriptionType: {

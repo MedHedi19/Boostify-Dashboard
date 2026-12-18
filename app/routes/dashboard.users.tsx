@@ -1,9 +1,10 @@
 import { Link, useLoaderData } from "react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { Route } from "./+types/dashboard.users";
 import connectDB from "~/lib/db.server";
 import User from "~/models/User.server";
 import PersonalityTest from "~/models/PersonalityTest.server";
+import Pagination from "~/components/Pagination";
 
 const DISC_COLOR_STYLES: Record<string, { label: string; className: string }> = {
   R: { label: "Rouge (D)", className: "bg-red-100 text-red-800" },
@@ -77,6 +78,8 @@ export default function UsersManagement() {
   const { users: initialUsers } = useLoaderData<typeof loader>();
   const [users, setUsers] = useState(initialUsers);
   const [searchTerm, setSearchTerm] = useState("");
+  const [page, setPage] = useState(1);
+  const pageSize = 10;
 
   const handleDelete = (userId: string) => {
     if (confirm("Are you sure you want to delete this user?")) {
@@ -88,6 +91,11 @@ export default function UsersManagement() {
   const filteredUsers = users.filter(user =>
     `${user.firstName} ${user.lastName} ${user.email}`.toLowerCase().includes(searchTerm.toLowerCase())
   );
+  const pageUsers = filteredUsers.slice((page - 1) * pageSize, page * pageSize);
+
+  useEffect(() => {
+    setPage(1);
+  }, [searchTerm]);
 
   return (
     <div className="space-y-6">
@@ -152,7 +160,7 @@ export default function UsersManagement() {
             </tr>
           </thead>
           <tbody className="bg-white divide-y divide-gray-200">
-            {filteredUsers.map((user) => (
+            {pageUsers.map((user) => (
               <tr key={user.id} className="hover:bg-gray-50 transition-colors">
                 <td className="px-6 py-4 whitespace-nowrap">
                   <Link to={`/dashboard/users/${user.id}`} className="flex items-center space-x-3 group">
@@ -254,19 +262,13 @@ export default function UsersManagement() {
         </table>
       </div>
 
-      {/* Pagination */}
-      <div className="flex items-center justify-between bg-white rounded-xl shadow-sm p-4 border border-gray-200">
-        <p className="text-sm text-gray-600">
-          Showing <span className="font-medium">{filteredUsers.length}</span> of{" "}
-          <span className="font-medium">{users.length}</span> users
-        </p>
-        <div className="flex items-center space-x-2">
-          <button className="px-3 py-1 border border-gray-300 rounded hover:bg-gray-50">Previous</button>
-          <button className="px-3 py-1 bg-blue-600 text-white rounded">1</button>
-          <button className="px-3 py-1 border border-gray-300 rounded hover:bg-gray-50">2</button>
-          <button className="px-3 py-1 border border-gray-300 rounded hover:bg-gray-50">3</button>
-          <button className="px-3 py-1 border border-gray-300 rounded hover:bg-gray-50">Next</button>
-        </div>
+      <div className="bg-white rounded-xl shadow-sm px-4 pb-2 border border-gray-200">
+        <Pagination
+          page={page}
+          pageSize={pageSize}
+          total={filteredUsers.length}
+          onPageChange={setPage}
+        />
       </div>
 
     </div>

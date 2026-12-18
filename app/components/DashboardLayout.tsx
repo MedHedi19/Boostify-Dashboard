@@ -1,11 +1,22 @@
-import { Outlet } from "react-router";
+import { Outlet, useNavigation } from "react-router";
 import Sidebar from "~/components/Sidebar";
 
 export default function DashboardLayout() {
+  const navigation = useNavigation();
+  const isNavigating = navigation.state !== "idle";
+
   return (
     <div className="flex min-h-screen bg-gray-50">
       <Sidebar />
-      <main className="flex-1 ml-64">
+      <main className="flex-1 ml-64 relative">
+        {isNavigating && (
+          <div
+            className="pointer-events-none absolute inset-x-0 top-0 z-40 h-0.5 overflow-hidden bg-teal-100"
+            aria-hidden
+          >
+            <div className="h-full w-1/3 animate-[nav-progress_1s_ease-in-out_infinite] bg-teal-500" />
+          </div>
+        )}
         <header className="bg-white shadow-sm border-b border-gray-200">
           <div className="px-8 py-4 flex items-center justify-between">
             <h2 className="text-xl font-semibold text-gray-800">Admin Dashboard</h2>
@@ -20,10 +31,21 @@ export default function DashboardLayout() {
             </div>
           </div>
         </header>
-        <div className="p-8">
+        <div
+          className={`p-8 transition-opacity duration-150 ${
+            isNavigating ? "opacity-60 pointer-events-none" : "opacity-100"
+          }`}
+        >
           <Outlet />
         </div>
       </main>
+      <style>{`
+        @keyframes nav-progress {
+          0% { transform: translateX(-100%); }
+          50% { transform: translateX(150%); }
+          100% { transform: translateX(350%); }
+        }
+      `}</style>
     </div>
   );
 }

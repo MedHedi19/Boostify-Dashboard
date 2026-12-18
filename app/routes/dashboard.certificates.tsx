@@ -1,10 +1,11 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useLoaderData, Link } from "react-router";
 import connectDB from '../lib/db.server';
 import QuizResultModel from '../models/QuizResult.server';
 import User from '../models/User.server';
 import UpskillingProgress from '../models/UpskillingProgress.server';
 import PersonalityTest from '../models/PersonalityTest.server';
+import Pagination from '~/components/Pagination';
 
 const DISC_CARD_CLASS: Record<string, string> = {
   R: 'border-red-200 bg-red-50',
@@ -49,10 +50,36 @@ export default function CertificatesManagement() {
   const nonValidatedUsers = usersList.filter((u: any) => (u.completedChallenges || 0) < 21);
   const [selectedBox, setSelectedBox] = useState<'none' | 'all' | 'certified' | 'inProgress'>('none');
   const [userSearch, setUserSearch] = useState('');
+  const [page, setPage] = useState(1);
+  const pageSize = 12;
 
   const getInitials = (name = '') => {
     return name.split(' ').map(s => s[0]).join('').slice(0, 2).toUpperCase();
   };
+
+  const matchesUserSearch = (u: any) => {
+    if (!userSearch) return true;
+    const q = userSearch.toLowerCase();
+    const name = `${u.firstName || ''} ${u.lastName || ''}`.toLowerCase();
+    return name.includes(q) || (u.email || '').toLowerCase().includes(q);
+  };
+
+  const filteredAllUsers = usersList.filter(matchesUserSearch);
+  const filteredCertifiedUsers = validatedUsers.filter(matchesUserSearch);
+  const filteredInProgressUsers = nonValidatedUsers.filter(matchesUserSearch);
+
+  const activeFilteredUsers =
+    selectedBox === 'certified'
+      ? filteredCertifiedUsers
+      : selectedBox === 'inProgress'
+        ? filteredInProgressUsers
+        : filteredAllUsers;
+
+  const pageUsers = activeFilteredUsers.slice((page - 1) * pageSize, page * pageSize);
+
+  useEffect(() => {
+    setPage(1);
+  }, [userSearch, selectedBox]);
 
   const toggleValidate = async (id: string) => {
     setResults((prev) => prev.map(r => r._id === id ? { ...r, validated: !r.validated } : r));
@@ -110,7 +137,7 @@ export default function CertificatesManagement() {
       </div>
 
       <div className="mb-6">
-        {(selectedBox === 'all' || (results.length === 0 && selectedBox === 'none' && !loading)) && (
+        {(selectedBox === 'all' || selectedBox === 'none') && (
           <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
             <div className="flex items-center justify-between mb-4">
               <div>
@@ -128,18 +155,12 @@ export default function CertificatesManagement() {
               </div>
             </div>
 
-            {usersList.length === 0 ? (
+            {filteredAllUsers.length === 0 ? (
               <div className="text-sm text-gray-600">Aucun utilisateur trouvé.</div>
             ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                {usersList
-                  .filter(u => {
-                    if (!userSearch) return true;
-                    const q = userSearch.toLowerCase();
-                    const name = `${u.firstName || ''} ${u.lastName || ''}`.toLowerCase();
-                    return name.includes(q) || (u.email || '').toLowerCase().includes(q);
-                  })
-                  .map((u: any) => (
+              <>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                  {pageUsers.map((u: any) => (
                     <Link
                       to={`/dashboard/certificates/${u._id.toString()}`}
                       key={u._id.toString()}
@@ -165,7 +186,14 @@ export default function CertificatesManagement() {
                       </div>
                     </Link>
                   ))}
-              </div>
+                </div>
+                <Pagination
+                  page={page}
+                  pageSize={pageSize}
+                  total={filteredAllUsers.length}
+                  onPageChange={setPage}
+                />
+              </>
             )}
           </div>
         )}
@@ -188,18 +216,12 @@ export default function CertificatesManagement() {
               </div>
             </div>
 
-            {validatedUsers.length === 0 ? (
+            {filteredCertifiedUsers.length === 0 ? (
               <div className="text-sm text-gray-600">Aucun utilisateur certifié.</div>
             ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                {validatedUsers
-                  .filter(u => {
-                    if (!userSearch) return true;
-                    const q = userSearch.toLowerCase();
-                    const name = `${u.firstName || ''} ${u.lastName || ''}`.toLowerCase();
-                    return name.includes(q) || (u.email || '').toLowerCase().includes(q);
-                  })
-                  .map((u: any) => (
+              <>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                  {pageUsers.map((u: any) => (
                     <Link
                       to={`/dashboard/certificates/${u._id.toString()}`}
                       key={u._id.toString()}
@@ -222,7 +244,14 @@ export default function CertificatesManagement() {
                       </div>
                     </Link>
                   ))}
-              </div>
+                </div>
+                <Pagination
+                  page={page}
+                  pageSize={pageSize}
+                  total={filteredCertifiedUsers.length}
+                  onPageChange={setPage}
+                />
+              </>
             )}
           </div>
         )}
@@ -245,18 +274,12 @@ export default function CertificatesManagement() {
               </div>
             </div>
 
-            {nonValidatedUsers.length === 0 ? (
+            {filteredInProgressUsers.length === 0 ? (
               <div className="text-sm text-gray-600">Aucun utilisateur en attente.</div>
             ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                {nonValidatedUsers
-                  .filter(u => {
-                    if (!userSearch) return true;
-                    const q = userSearch.toLowerCase();
-                    const name = `${u.firstName || ''} ${u.lastName || ''}`.toLowerCase();
-                    return name.includes(q) || (u.email || '').toLowerCase().includes(q);
-                  })
-                  .map((u: any) => (
+              <>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                  {pageUsers.map((u: any) => (
                     <Link
                       to={`/dashboard/certificates/${u._id.toString()}`}
                       key={u._id.toString()}
@@ -279,7 +302,14 @@ export default function CertificatesManagement() {
                       </div>
                     </Link>
                   ))}
-              </div>
+                </div>
+                <Pagination
+                  page={page}
+                  pageSize={pageSize}
+                  total={filteredInProgressUsers.length}
+                  onPageChange={setPage}
+                />
+              </>
             )}
           </div>
         )}
@@ -352,6 +382,7 @@ export async function loader() {
     const [results, totalUsers, users, upskillingProgresses, personalityTests] = await Promise.all([
       QuizResultModel.find({ quizKey: 'empowring' })
         .sort({ takenAt: -1 })
+        .select('_id quizKey score validated takenAt userId')
         .populate({ path: 'userId', select: '_id firstName lastName email profilePhoto certificateSentCount payment' })
         .lean(),
       User.countDocuments(),
@@ -359,12 +390,15 @@ export async function loader() {
         .select('_id firstName lastName email profilePhoto certificateSentCount payment createdAt')
         .sort({ createdAt: -1 })
         .lean(),
-      UpskillingProgress.find().lean(),
+      UpskillingProgress.find().select('userId challenges.completed').lean(),
       PersonalityTest.find({ completed: true }).select('userId dominantColor').lean(),
     ]);
 
     const discColorsByUserId = new Map(
       personalityTests.map((test) => [String(test.userId), test.dominantColor || null]),
+    );
+    const upskillingByUserId = new Map(
+      upskillingProgresses.map((p: any) => [String(p.userId), p]),
     );
 
     const mapped = results.map((r: any) => {
@@ -393,7 +427,7 @@ export async function loader() {
 
     const mappedUsers = users.map((u: any) => {
       const uId = String(u._id);
-      const upProg = upskillingProgresses.find((p: any) => String(p.userId) === uId);
+      const upProg = upskillingByUserId.get(uId);
       const completedChallenges = upProg?.challenges?.filter((c: any) => c.completed).length || 0;
 
       return {

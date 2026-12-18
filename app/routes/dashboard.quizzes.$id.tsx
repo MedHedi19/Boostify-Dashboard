@@ -59,16 +59,17 @@ export default function UserQuizDetail() {
 
     const quizProgressEntries = Array.isArray(userProgress?.quizProgress) ? userProgress.quizProgress : [];
     const completedCount = quizProgressEntries.filter((entry: any) => entry.completed).length;
-    const totalQuizzes = quizProgressEntries.length;
-    const globalScore = totalQuizzes > 0
+    // 7P coaching always has 7 modules; empty progress used to show 0/0
+    const totalQuizzes = Math.max(quizProgressEntries.length, 7);
+    const globalScore = quizProgressEntries.length > 0
         ? Math.round(
             quizProgressEntries.reduce((acc: number, curr: any) => {
                 const p = curr.percentage ?? (curr.totalQuestions > 0 ? (curr.score / curr.totalQuestions) * 100 : 0);
                 return acc + p;
-            }, 0) / totalQuizzes
+            }, 0) / quizProgressEntries.length
         )
         : 0;
-    const completionPercentage = totalQuizzes > 0 ? Math.round((completedCount / totalQuizzes) * 100) : 0;
+    const completionPercentage = Math.round((completedCount / totalQuizzes) * 100);
 
     const quizModulesById = useMemo(() => {
         const map = new Map<string, any>();

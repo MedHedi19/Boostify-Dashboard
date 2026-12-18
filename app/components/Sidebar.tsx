@@ -1,4 +1,4 @@
-import { NavLink, useLocation } from "react-router";
+import { NavLink, useLocation, useNavigation } from "react-router";
 
 interface NavItem {
   name: string;
@@ -18,8 +18,16 @@ const navItems: NavItem[] = [
   { name: "Admins", path: "/dashboard/admins", icon: "👨‍💼" },
 ];
 
+function pathMatches(pathname: string, itemPath: string, end: boolean) {
+  if (end) return pathname === itemPath;
+  return pathname === itemPath || pathname.startsWith(`${itemPath}/`);
+}
+
 export default function Sidebar() {
   const location = useLocation();
+  const navigation = useNavigation();
+  const pendingPath =
+    navigation.state !== "idle" ? navigation.location?.pathname : null;
 
   return (
     <aside className="w-56 bg-gradient-to-b from-slate-900 via-slate-900 to-slate-950 text-white min-h-screen fixed left-0 top-0 overflow-y-auto z-50 shadow-2xl border-r border-slate-800/50">
@@ -30,22 +38,33 @@ export default function Sidebar() {
         </div>
         <nav className="space-y-0.5">
           {navItems.map((item) => {
+            const end = item.path === "/dashboard";
+            const isPending =
+              !!pendingPath && pathMatches(pendingPath, item.path, end);
+            const isCurrent = pathMatches(location.pathname, item.path, end);
+
             return (
               <NavLink
                 key={item.path}
                 to={item.path}
-                end={item.path === "/dashboard"}
+                end={end}
+                prefetch="intent"
                 className={({ isActive }) =>
-                  `group flex items-center space-x-2.5 px-3 py-2 rounded-lg transition-all duration-300 relative ${isActive
-                    ? "bg-gradient-to-r from-teal-500 to-teal-600 text-white shadow-lg shadow-teal-500/30"
-                    : "text-slate-300 hover:bg-slate-800/50 hover:text-white hover:shadow-md"
-                  }`
+                  `group flex items-center space-x-2.5 px-3 py-2 rounded-lg transition-all duration-150 relative ${
+                    isActive || isPending
+                      ? "bg-gradient-to-r from-teal-500 to-teal-600 text-white shadow-lg shadow-teal-500/30"
+                      : "text-slate-300 hover:bg-slate-800/50 hover:text-white hover:shadow-md"
+                  } ${isPending && !isActive ? "opacity-80 ring-1 ring-teal-300/40" : ""}`
                 }
               >
                 <span className="text-base group-hover:scale-110 transition-transform duration-300">{item.icon}</span>
                 <span className="text-sm font-medium tracking-wide">{item.name}</span>
-                {location.pathname === item.path && (
-                  <div className="absolute right-2 w-1 h-1 bg-white rounded-full shadow-lg shadow-white/50" />
+                {(isCurrent || isPending) && (
+                  <div
+                    className={`absolute right-2 w-1.5 h-1.5 rounded-full ${
+                      isPending ? "bg-amber-300 animate-pulse" : "bg-white shadow-lg shadow-white/50"
+                    }`}
+                  />
                 )}
               </NavLink>
             );
