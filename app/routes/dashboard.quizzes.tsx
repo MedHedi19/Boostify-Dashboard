@@ -1,9 +1,7 @@
 import { useEffect, useState } from "react";
-import { useLoaderData, Link } from "react-router";
+import { useLoaderData, Link, useNavigate } from "react-router";
 import connectDB from '../lib/db.server';
 import QuizResultModel from '../models/QuizResult.server';
-import User from '../models/User.server';
-import UserProgress from '../models/UserProgress.server';
 import PersonalityTest from '../models/PersonalityTest.server';
 import Pagination from '~/components/Pagination';
 
@@ -43,7 +41,15 @@ type QuizResult = {
 
 export default function QuizzesManagement() {
   // use server loader data to avoid API routing mismatch
-  const loaderData = useLoaderData() as { results: QuizResult[]; totalUsers?: number; users?: any[] } | undefined;
+  const loaderData = useLoaderData() as {
+    results: QuizResult[];
+    totalUsers?: number;
+    users?: any[];
+    summary?: { total: number; validated: number; nonValidated: number };
+    pagination?: { page: number; limit: number; total: number; totalPages: number };
+    filters?: { search?: string; scope?: string; ratingMin?: number | null; ratingMax?: number | null; completedMin?: number | null; completedMax?: number | null };
+  } | undefined;
+  const navigate = useNavigate();
   const [results, setResults] = useState<QuizResult[]>(loaderData?.results || []);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -51,39 +57,63 @@ export default function QuizzesManagement() {
   const usersList = loaderData?.users || [];
   const validatedUsers = usersList.filter((u: any) => (u.globalScore || 0) >= 85);
   const nonValidatedUsers = usersList.filter((u: any) => (u.globalScore || 0) < 85);
-  const [selectedBox, setSelectedBox] = useState<'none' | 'all' | 'validated' | 'nonValidated'>('none');
-  const totalUsers = loaderData?.totalUsers ?? results.length;
-  const [userSearch, setUserSearch] = useState('');
-  const [page, setPage] = useState(1);
+  const [selectedBox, setSelectedBox] = useState<'none' | 'all' | 'validated' | 'nonValidated'>(loaderData?.filters?.scope === 'validated' ? 'validated' : loaderData?.filters?.scope === 'nonValidated' ? 'nonValidated' : 'none');
+  const [userSearch, setUserSearch] = useState(loaderData?.filters?.search || '');
+  const [ratingFilter, setRatingFilter] = useState(loaderData?.filters?.ratingMin === 70 ? '70_plus' : loaderData?.filters?.ratingMin === 30 ? '30_69' : loaderData?.filters?.ratingMax === 29 ? 'under_30' : '');
+  const [completionFilter, setCompletionFilter] = useState(loaderData?.filters?.completedMin === 7 ? '7_completed' : loaderData?.filters?.completedMin === 5 ? '5_plus' : loaderData?.filters?.completedMin === 1 ? '1_plus' : '');
+  const [page, setPage] = useState(loaderData?.pagination?.page || 1);
   const pageSize = 12;
+  const totalUsers = loaderData?.summary?.total ?? loaderData?.totalUsers ?? results.length;
+  const validatedCount = loaderData?.summary?.validated ?? validatedUsers.length;
+  const nonValidatedCount = loaderData?.summary?.nonValidated ?? nonValidatedUsers.length;
 
   const getInitials = (name = '') => {
     return name.split(' ').map(s => s[0]).join('').slice(0, 2).toUpperCase();
   };
 
-  const matchesUserSearch = (u: any) => {
-    if (!userSearch) return true;
-    const q = userSearch.toLowerCase();
-    const name = `${u.firstName || ''} ${u.lastName || ''}`.toLowerCase();
-    return name.includes(q) || (u.email || '').toLowerCase().includes(q);
+  const getSubscriptionLabel = (user: any) => {
+    return user.certificatePaid ? 'PAID' : 'NOT PAID';
   };
 
-  const filteredAllUsers = usersList.filter(matchesUserSearch);
-  const filteredValidatedUsers = validatedUsers.filter(matchesUserSearch);
-  const filteredNonValidatedUsers = nonValidatedUsers.filter(matchesUserSearch);
+  const buildUsersQuery = (nextPage = 1) => {
+    const params = new URLSearchParams();
+    params.set('page', String(nextPage));
+    params.set('limit', String(pageSize));
+    if (userSearch.trim()) params.set('search', userSearch.trim());
+    if (selectedBox !== 'none' && selectedBox !== 'all') params.set('scope', selectedBox);
+    if (ratingFilter === '70_plus') params.set('ratingMin', '70');
+    if (ratingFilter === '30_69') { params.set('ratingMin', '30'); params.set('ratingMax', '69'); }
+    if (ratingFilter === 'under_30') params.set('ratingMax', '29');
+    if (completionFilter === '1_plus') params.set('completedMin', '1');
+    if (completionFilter === '5_plus') params.set('completedMin', '5');
+    if (completionFilter === '7_completed') params.set('completedMin', '7');
+    return params;
+  };
 
-  const activeFilteredUsers =
-    selectedBox === 'validated'
-      ? filteredValidatedUsers
-      : selectedBox === 'nonValidated'
-        ? filteredNonValidatedUsers
-        : filteredAllUsers;
+  const goToUsersPage = (nextPage: number) => {
+    setPage(nextPage);
+    navigate(`/dashboard/quizzes?${buildUsersQuery(nextPage).toString()}`);
+  };
 
-  const pageUsers = activeFilteredUsers.slice((page - 1) * pageSize, page * pageSize);
+  const resetUsersFilters = () => {
+    setUserSearch('');
+    setRatingFilter('');
+    setCompletionFilter('');
+    setSelectedBox('none');
+    setPage(1);
+    navigate('/dashboard/quizzes?page=1&limit=12', { replace: true });
+  };
 
   useEffect(() => {
-    setPage(1);
-  }, [userSearch, selectedBox]);
+    const timer = window.setTimeout(() => {
+      if (page !== 1) setPage(1);
+      navigate(`/dashboard/quizzes?${buildUsersQuery(1).toString()}`, { replace: true });
+    }, 350);
+    return () => window.clearTimeout(timer);
+  }, [userSearch, selectedBox, ratingFilter, completionFilter]);
+
+  const pageUsers = usersList;
+  const activeTotal = loaderData?.pagination?.total ?? pageUsers.length;
 
   const toggleValidate = async (id: string) => {
     // optimistic UI
@@ -148,7 +178,7 @@ export default function QuizzesManagement() {
             <div className="mt-3 text-sm text-gray-600"></div>
           </div>
           {/* Validated box */}
-          <div className={`flex-1 bg-gradient-to-b from-indigo-50 to-white rounded-xl shadow-sm border border-indigo-100 p-4 h-40 flex flex-col justify-between`}>
+          <div onClick={() => setSelectedBox(selectedBox === 'validated' ? 'none' : 'validated')} className={`flex-1 bg-gradient-to-b from-indigo-50 to-white rounded-xl shadow-sm border border-indigo-100 p-4 h-40 flex flex-col justify-between cursor-pointer transition-all ${selectedBox === 'validated' ? 'ring-2 ring-indigo-500' : 'hover:scale-[1.01]'}`}>
             <div className="flex items-center justify-between">
               <div>
                 <h3 className="text-lg font-semibold text-indigo-900">Utilisateurs validés</h3>
@@ -156,7 +186,7 @@ export default function QuizzesManagement() {
               </div>
               <div className="flex items-center space-x-3">
                 <button onClick={() => setSelectedBox(selectedBox === 'validated' ? 'none' : 'validated')} className="text-center">
-                  <div className="text-2xl font-bold text-indigo-900">{validatedUsers.length}</div>
+                  <div className="text-2xl font-bold text-indigo-900">{validatedCount}</div>
                   <div className="text-xs text-indigo-600">validés</div>
                 </button>
                 <div className="flex -space-x-2">
@@ -170,8 +200,8 @@ export default function QuizzesManagement() {
                       )}
                     </button>
                   ))}
-                  {validatedUsers.length > 6 && (
-                    <div className="h-10 w-10 rounded-full bg-gray-100 flex items-center justify-center text-sm text-gray-700 ring-2 ring-white">+{validatedUsers.length - 6}</div>
+                  {validatedCount > 6 && (
+                    <div className="h-10 w-10 rounded-full bg-gray-100 flex items-center justify-center text-sm text-gray-700 ring-2 ring-white">+{validatedCount - 6}</div>
                   )}
                 </div>
               </div>
@@ -196,7 +226,7 @@ export default function QuizzesManagement() {
           </div>
 
           {/* Non-validated box */}
-          <div onClick={() => setSelectedBox(selectedBox === 'nonValidated' ? 'none' : 'nonValidated')} className={`flex-1 bg-gradient-to-b from-yellow-50 to-white rounded-xl shadow-sm border border-yellow-100 p-4 h-40 flex flex-col justify-between`}>
+          <div onClick={() => setSelectedBox(selectedBox === 'nonValidated' ? 'none' : 'nonValidated')} className={`flex-1 bg-gradient-to-b from-yellow-50 to-white rounded-xl shadow-sm border border-yellow-100 p-4 h-40 flex flex-col justify-between cursor-pointer transition-all ${selectedBox === 'nonValidated' ? 'ring-2 ring-yellow-500' : 'hover:scale-[1.01]'}`}>
             <div className="flex items-center justify-between">
               <div>
                 <h3 className="text-lg font-semibold text-yellow-900">Utilisateurs non validés</h3>
@@ -204,12 +234,12 @@ export default function QuizzesManagement() {
               </div>
               <div className="flex items-center space-x-3">
                 <button onClick={() => setSelectedBox(selectedBox === 'nonValidated' ? 'none' : 'nonValidated')} className="text-center">
-                  <div className="text-2xl font-bold text-yellow-900">{nonValidatedUsers.length}</div>
+                  <div className="text-2xl font-bold text-yellow-900">{nonValidatedCount}</div>
                   <div className="text-xs text-yellow-600">non validés</div>
                 </button>
                 <div className="flex -space-x-2">
                   {nonValidatedUsers.slice(0, 6).map(u => (
-                    <button key={u._id} onClick={() => { setExpanded(prev => ({ ...prev, [u._id]: !prev[u._id] })); setSelectedBox('nonValidated'); }} title={u.userName} className="h-10 w-10 rounded-full ring-2 ring-white shadow-sm overflow-hidden" style={{ backgroundColor: '#fff7ed' }}>
+                    <button key={u._id} onClick={(event) => { event.stopPropagation(); setExpanded(prev => ({ ...prev, [u._id]: !prev[u._id] })); setSelectedBox('nonValidated'); }} title={u.userName} className="h-10 w-10 rounded-full ring-2 ring-white shadow-sm overflow-hidden" style={{ backgroundColor: '#fff7ed' }}>
                       {u.user?.profilePhoto ? (
                         // eslint-disable-next-line @next/next/no-img-element
                         <img src={u.user.profilePhoto} alt={u.userName} className="h-full w-full object-cover" referrerPolicy="no-referrer" />
@@ -218,8 +248,8 @@ export default function QuizzesManagement() {
                       )}
                     </button>
                   ))}
-                  {nonValidatedUsers.length > 6 && (
-                    <div className="h-10 w-10 rounded-full bg-gray-100 flex items-center justify-center text-sm text-gray-700 ring-2 ring-white">+{nonValidatedUsers.length - 6}</div>
+                  {nonValidatedCount > 6 && (
+                    <div className="h-10 w-10 rounded-full bg-gray-100 flex items-center justify-center text-sm text-gray-700 ring-2 ring-white">+{nonValidatedCount - 6}</div>
                   )}
                 </div>
               </div>
@@ -237,7 +267,7 @@ export default function QuizzesManagement() {
                 <h3 className="text-lg font-semibold text-gray-900">Tous les utilisateurs</h3>
                 <p className="text-sm text-gray-500">Liste des utilisateurs enregistrés</p>
               </div>
-              <div className="flex items-center space-x-3">
+              <div className="flex flex-wrap items-center justify-end gap-2">
                 <input
                   type="text"
                   placeholder="Rechercher par nom ou email..."
@@ -245,10 +275,25 @@ export default function QuizzesManagement() {
                   onChange={(e) => setUserSearch(e.target.value)}
                   className="px-3 py-2 border border-gray-200 rounded-md shadow-sm w-64"
                 />
+                <select value={ratingFilter} onChange={(e) => setRatingFilter(e.target.value)} className="rounded-md border border-gray-200 bg-white px-3 py-2 text-sm shadow-sm">
+                  <option value="">All ratings</option>
+                  <option value="70_plus">70% and above</option>
+                  <option value="30_69">30% – 69%</option>
+                  <option value="under_30">Under 30%</option>
+                </select>
+                <select value={completionFilter} onChange={(e) => setCompletionFilter(e.target.value)} className="rounded-md border border-gray-200 bg-white px-3 py-2 text-sm shadow-sm">
+                  <option value="">All progress</option>
+                  <option value="1_plus">At least 1P</option>
+                  <option value="5_plus">At least 5P</option>
+                  <option value="7_completed">7P completed</option>
+                </select>
+                <button type="button" onClick={resetUsersFilters} className="rounded-md border border-gray-300 bg-white px-3 py-2 text-sm font-medium text-gray-700 shadow-sm transition hover:bg-gray-50">
+                  Reset
+                </button>
               </div>
             </div>
 
-            {filteredAllUsers.length === 0 ? (
+            {pageUsers.length === 0 ? (
               <div className="text-sm text-gray-600">Aucun utilisateur trouvé.</div>
             ) : (
               <>
@@ -266,27 +311,30 @@ export default function QuizzesManagement() {
                         ) : (
                           <div className="h-12 w-12 rounded-full bg-gray-100 flex items-center justify-center mr-4 text-gray-700 font-semibold">{(u.firstName?.[0] || '') + (u.lastName?.[0] || '')}</div>
                         )}
-                        <div className="flex-1">
-                          <div className="font-medium text-gray-900 group-hover:text-blue-600">{u.firstName} {u.lastName}</div>
+                        <div className="min-w-0 flex-1">
+                          <div className="min-w-0 truncate font-medium text-gray-900 group-hover:text-blue-600" title={`${u.firstName} ${u.lastName}`}>{u.firstName} {u.lastName}</div>
                           <div className="text-sm text-gray-500">{u.email || '—'}</div>
                         </div>
                         <div className="text-sm text-gray-600 text-right">
                           <div className="font-semibold text-gray-800">{u.completedQuizzes ?? 0}/{u.totalQuizzes ?? 0}</div>
+                          <div className="text-xs text-gray-500">{u.globalScore ?? 0}%</div>
                         </div>
                       </div>
                       <div className="mt-3 flex items-center justify-between text-sm text-gray-500">
-                        <div>Subscription: {u.payment?.subscriptionType || '—'}</div>
+                        <Link to={`/dashboard/user-reports/${u._id.toString()}#certificate-payment`} className={`max-w-[55%] truncate font-semibold hover:underline ${u.certificatePaid ? 'text-green-700' : 'text-red-600'}`} title="Manage certificate payment">Certificate payment: {getSubscriptionLabel(u)}</Link>
                         <div>Join: {new Date(u.createdAt || u._id?.getTimestamp?.() || Date.now()).toLocaleDateString()}</div>
                       </div>
                     </Link>
                   ))}
                 </div>
+                <div className="mt-6 border-t border-gray-100 pt-4">
                 <Pagination
                   page={page}
                   pageSize={pageSize}
-                  total={filteredAllUsers.length}
-                  onPageChange={setPage}
+                  total={activeTotal}
+                  onPageChange={goToUsersPage}
                 />
+                </div>
               </>
             )}
           </div>
@@ -307,10 +355,13 @@ export default function QuizzesManagement() {
                   onChange={(e) => setUserSearch(e.target.value)}
                   className="px-3 py-2 border border-gray-200 rounded-md shadow-sm w-64"
                 />
+                <button type="button" onClick={resetUsersFilters} className="rounded-md border border-gray-300 bg-white px-3 py-2 text-sm font-medium text-gray-700 shadow-sm transition hover:bg-gray-50">
+                  Reset
+                </button>
               </div>
             </div>
 
-            {filteredValidatedUsers.length === 0 ? (
+            {pageUsers.length === 0 ? (
               <div className="text-sm text-gray-600">Aucun utilisateur validé.</div>
             ) : (
               <>
@@ -328,8 +379,8 @@ export default function QuizzesManagement() {
                         ) : (
                           <div className="h-12 w-12 rounded-full bg-indigo-100 flex items-center justify-center mr-4 text-indigo-700 font-semibold">{(u.firstName?.[0] || '') + (u.lastName?.[0] || '')}</div>
                         )}
-                        <div className="flex-1">
-                          <div className="font-medium text-gray-900">{u.firstName} {u.lastName}</div>
+                        <div className="min-w-0 flex-1">
+                          <div className="min-w-0 truncate font-medium text-gray-900" title={`${u.firstName} ${u.lastName}`}>{u.firstName} {u.lastName}</div>
                           <div className="text-sm text-gray-500">{u.email || '—'}</div>
                         </div>
                         <div className="text-sm text-gray-600 text-right">
@@ -343,8 +394,8 @@ export default function QuizzesManagement() {
                 <Pagination
                   page={page}
                   pageSize={pageSize}
-                  total={filteredValidatedUsers.length}
-                  onPageChange={setPage}
+                  total={activeTotal}
+                  onPageChange={goToUsersPage}
                 />
               </>
             )}
@@ -358,7 +409,7 @@ export default function QuizzesManagement() {
                 <h3 className="text-lg font-semibold text-gray-900">Utilisateurs non validés</h3>
                 <p className="text-sm text-gray-500">En progression — Empowring / Upskilling</p>
               </div>
-              <div className="flex items-center space-x-3">
+              <div className="flex flex-wrap items-center justify-end gap-2">
                 <input
                   type="text"
                   placeholder="Rechercher par nom ou email..."
@@ -366,10 +417,25 @@ export default function QuizzesManagement() {
                   onChange={(e) => setUserSearch(e.target.value)}
                   className="px-3 py-2 border border-gray-200 rounded-md shadow-sm w-64"
                 />
+                <select value={ratingFilter} onChange={(e) => setRatingFilter(e.target.value)} className="rounded-md border border-gray-200 bg-white px-3 py-2 text-sm shadow-sm">
+                  <option value="">All ratings</option>
+                  <option value="70_plus">70% and above</option>
+                  <option value="30_69">30% – 69%</option>
+                  <option value="under_30">Under 30%</option>
+                </select>
+                <select value={completionFilter} onChange={(e) => setCompletionFilter(e.target.value)} className="rounded-md border border-gray-200 bg-white px-3 py-2 text-sm shadow-sm">
+                  <option value="">All progress</option>
+                  <option value="1_plus">At least 1P</option>
+                  <option value="5_plus">At least 5P</option>
+                  <option value="7_completed">7P completed</option>
+                </select>
+                <button type="button" onClick={resetUsersFilters} className="rounded-md border border-gray-300 bg-white px-3 py-2 text-sm font-medium text-gray-700 shadow-sm transition hover:bg-gray-50">
+                  Reset
+                </button>
               </div>
             </div>
 
-            {filteredNonValidatedUsers.length === 0 ? (
+            {pageUsers.length === 0 ? (
               <div className="text-sm text-gray-600">Aucun utilisateur en progression.</div>
             ) : (
               <>
@@ -387,8 +453,8 @@ export default function QuizzesManagement() {
                         ) : (
                           <div className="h-12 w-12 rounded-full bg-yellow-100 flex items-center justify-center mr-4 text-yellow-700 font-semibold">{(u.firstName?.[0] || '') + (u.lastName?.[0] || '')}</div>
                         )}
-                        <div className="flex-1">
-                          <div className="font-medium text-gray-900">{u.firstName} {u.lastName}</div>
+                        <div className="min-w-0 flex-1">
+                          <div className="min-w-0 truncate font-medium text-gray-900" title={`${u.firstName} ${u.lastName}`}>{u.firstName} {u.lastName}</div>
                           <div className="text-sm text-gray-500">{u.email || '—'}</div>
                         </div>
                         <div className="text-sm text-gray-600 text-right">
@@ -402,8 +468,8 @@ export default function QuizzesManagement() {
                 <Pagination
                   page={page}
                   pageSize={pageSize}
-                  total={filteredNonValidatedUsers.length}
-                  onPageChange={setPage}
+                  total={activeTotal}
+                  onPageChange={goToUsersPage}
                 />
               </>
             )}
@@ -480,31 +546,31 @@ export async function loader({ request }: any) {
   await connectDB();
 
   try {
-    // Run all three isolated database queries concurrently for faster execution
-    const [results, totalUsers, users, userProgresses, personalityTests] = await Promise.all([
+    const requestUrl = new URL(request.url);
+    const backendUrl = process.env.BACKEND_API_URL || 'https://api.juniorscv.com';
+    const coachingUsersUrl = new URL('/partner/coaching-users', backendUrl);
+    for (const key of ['page', 'limit', 'search', 'scope', 'ratingMin', 'ratingMax', 'completedMin', 'completedMax']) {
+      const value = requestUrl.searchParams.get(key);
+      if (value) coachingUsersUrl.searchParams.set(key, value);
+    }
+    if (!coachingUsersUrl.searchParams.has('limit')) coachingUsersUrl.searchParams.set('limit', '12');
+
+    const [results, coachingUsersResponse, personalityTests] = await Promise.all([
       QuizResultModel.find({ quizKey: 'empowring' })
         .sort({ takenAt: -1 })
         .select('_id quizKey score validated takenAt userId')
         .populate({ path: 'userId', select: '_id firstName lastName email profilePhoto certificateSentCount payment' })
         .lean(),
-      User.countDocuments(),
-      User.find()
-        .select('_id firstName lastName email profilePhoto certificateSentCount payment createdAt')
-        .sort({ createdAt: -1 })
-        .lean(),
-      UserProgress.find()
-        .select('userId quizProgress.completed quizProgress.percentage quizProgress.score quizProgress.totalQuestions')
-        .lean(),
+      fetch(coachingUsersUrl).then(async (response) => {
+        if (!response.ok) throw new Error(`Coaching users API returned ${response.status}`);
+        return response.json();
+      }),
       PersonalityTest.find({ completed: true }).select('userId dominantColor').lean(),
     ]);
 
     const discColorsByUserId = new Map(
       personalityTests.map((test) => [String(test.userId), test.dominantColor || null]),
     );
-    const progressByUserId = new Map(
-      userProgresses.map((p: any) => [String(p.userId), p]),
-    );
-
     // Map results to extract internal user object gracefully
     const mapped = results.map((r: any) => {
       const u = r.userId;
@@ -531,42 +597,21 @@ export async function loader({ request }: any) {
       };
     });
 
-    // Map users to include completedQuizzes and globalScore from userProgresses
-    const mappedUsers = users.map((u: any) => {
-      const uId = String(u._id);
-      const userProg = progressByUserId.get(uId);
-      const quizProgressEntries = Array.isArray(userProg?.quizProgress) ? userProg.quizProgress : [];
-      const completedQuizzes = quizProgressEntries.filter((q: any) => q.completed).length;
-      // 7P coaching always has 7 modules; empty progress used to show 0/0
-      const totalQuizzes = Math.max(quizProgressEntries.length, 7);
-      const globalScore = quizProgressEntries.length > 0
-        ? Math.round(
-          quizProgressEntries.reduce((acc: number, curr: any) => {
-            const p = curr.percentage ?? (curr.totalQuestions > 0 ? (curr.score / curr.totalQuestions) * 100 : 0);
-            return acc + p;
-          }, 0) / quizProgressEntries.length
-        )
-        : 0;
+    const apiUsers = (coachingUsersResponse.users || []).map((u: any) => ({
+      ...u,
+      discColor: discColorsByUserId.get(String(u._id)) || null,
+    }));
 
-      return {
-        _id: uId, // Ensure this is a string
-        firstName: u.firstName,
-        lastName: u.lastName,
-        email: u.email,
-        profilePhoto: u.profilePhoto,
-        discColor: discColorsByUserId.get(uId) || null,
-        certificateSentCount: u.certificateSentCount,
-        payment: u.payment,
-        createdAt: u.createdAt,
-        completedQuizzes,
-        totalQuizzes,
-        globalScore
-      };
-    });
-
-    return { results: mapped, totalUsers, users: mappedUsers };
+    return {
+      results: mapped,
+      totalUsers: coachingUsersResponse.summary?.total || 0,
+      users: apiUsers,
+      summary: coachingUsersResponse.summary,
+      pagination: coachingUsersResponse.pagination,
+      filters: coachingUsersResponse.filters,
+    };
   } catch (e) {
     console.warn('Failed to load quizzes management data concurrently', e);
-    return { results: [], totalUsers: 0, users: [] };
+    return { results: [], totalUsers: 0, users: [], summary: { total: 0, validated: 0, nonValidated: 0 }, pagination: { page: 1, limit: 12, total: 0, totalPages: 0 }, filters: {} };
   }
 }

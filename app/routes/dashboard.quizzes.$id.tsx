@@ -225,9 +225,13 @@ export default function UserQuizDetail() {
                     <p className="text-gray-500 mb-4 font-inter">{user.email}</p>
 
                     <div className="flex flex-wrap gap-3 justify-center md:justify-start">
-                        <span className="px-4 py-1.5 bg-blue-50 text-blue-700 rounded-full text-sm font-semibold border border-blue-100 font-inter">
-                            {user.payment?.subscriptionType || 'Gratuit'}
-                        </span>
+                        <Link
+                            to={`/dashboard/user-reports/${user._id}#certificate-payment`}
+                            className={`px-4 py-1.5 rounded-full text-sm font-semibold border font-inter transition-colors hover:underline ${user.certificatePaid ? 'bg-green-50 text-green-700 border-green-200' : 'bg-red-50 text-red-700 border-red-200'}`}
+                            title="Manage certificate payment"
+                        >
+                            Certificate: {user.certificatePaid ? 'Paid' : 'Not Paid'}
+                        </Link>
                         <span className="px-4 py-1.5 bg-green-50 text-green-700 rounded-full text-sm font-semibold border border-green-100 font-inter">
                             {completedCount}/{totalQuizzes || 0} Quiz complétés
                         </span>

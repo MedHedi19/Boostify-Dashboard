@@ -8,7 +8,7 @@ export default function DashboardLayout() {
   return (
     <div className="flex min-h-screen bg-gray-50">
       <Sidebar />
-      <main className="flex-1 ml-64 relative">
+      <main className="min-w-0 flex-1 ml-64 relative">
         {isNavigating && (
           <div
             className="pointer-events-none absolute inset-x-0 top-0 z-40 h-0.5 overflow-hidden bg-teal-100"
@@ -17,7 +17,7 @@ export default function DashboardLayout() {
             <div className="h-full w-1/3 animate-[nav-progress_1s_ease-in-out_infinite] bg-teal-500" />
           </div>
         )}
-        <header className="bg-white shadow-sm border-b border-gray-200">
+        <header className="w-full bg-white shadow-sm border-b border-gray-200">
           <div className="px-8 py-4 flex items-center justify-between">
             <h2 className="text-xl font-semibold text-gray-800">Admin Dashboard</h2>
             <div className="flex items-center space-x-4">
@@ -36,7 +36,9 @@ export default function DashboardLayout() {
             isNavigating ? "opacity-60 pointer-events-none" : "opacity-100"
           }`}
         >
-          <Outlet />
+          <div className="min-w-0">
+            <Outlet />
+          </div>
         </div>
       </main>
       <style>{`

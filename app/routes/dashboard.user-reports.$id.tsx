@@ -15,7 +15,7 @@ const EMPOWERING_PRICE = '69 DT';
 
 export async function loader({ params }: Route.LoaderArgs) {
   await connectDB();
-  const user = await User.findById(params.id).select('_id firstName lastName email profilePhoto createdAt certificatePaid certificatePaidAt certificatePaidNote empoweringPaid empoweringPaidAt empoweringPaidNote').lean();
+  const user = await User.findById(params.id).select('_id firstName lastName email phone profilePhoto createdAt certificatePaid certificatePaidAt certificatePaidNote empoweringPaid empoweringPaidAt empoweringPaidNote').lean();
   if (!user) throw new Response('User not found', { status: 404 });
 
   const [disc, coaching, challenge, vark, empowering] = await Promise.all([
@@ -29,7 +29,7 @@ export async function loader({ params }: Route.LoaderArgs) {
   const report = {
     user: {
       id: String(user._id), firstName: user.firstName, lastName: user.lastName,
-      email: user.email, profilePhoto: user.profilePhoto || null, createdAt: user.createdAt,
+      email: user.email, phone: user.phone || null, profilePhoto: user.profilePhoto || null, createdAt: user.createdAt,
       certificatePaid: (user as any).certificatePaid ?? false,
       certificatePaidAt: (user as any).certificatePaidAt ?? null,
       certificatePaidNote: (user as any).certificatePaidNote ?? null,
@@ -93,6 +93,7 @@ function UserReport({ report }: { report: ReturnType<typeof useLoaderData<typeof
   const [showPaymentModal, setShowPaymentModal] = useState(false);
   const [showCertModal, setShowCertModal] = useState(false);
   const [paymentError, setPaymentError] = useState<string | null>(null);
+
 
   const handleMarkAsPaid = async () => {
     setPaymentLoading(true);
@@ -175,7 +176,7 @@ function UserReport({ report }: { report: ReturnType<typeof useLoaderData<typeof
     <Link to="/dashboard/user-reports" className="inline-flex items-center text-sm font-medium text-blue-700 hover:text-blue-900">← Back to User Reports</Link>
     <header className="flex flex-wrap items-center gap-4 rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
       {user.profilePhoto ? <img src={user.profilePhoto} alt="" className="h-16 w-16 rounded-full border object-cover" referrerPolicy="no-referrer" /> : <div className="flex h-16 w-16 items-center justify-center rounded-full bg-blue-100 text-xl font-bold text-blue-800">{`${user.firstName?.[0] || ''}${user.lastName?.[0] || ''}`}</div>}
-      <div><h1 className="text-2xl font-bold text-gray-900">{user.firstName} {user.lastName}</h1><p className="text-gray-600">{user.email}</p><p className="mt-1 text-xs text-gray-500">Joined {localDate(user.createdAt)}</p></div>
+      <div><h1 className="text-2xl font-bold text-gray-900">{user.firstName} {user.lastName}</h1><p className="text-gray-600">{user.email}</p><p className="mt-1 text-sm text-gray-600">Phone: {user.phone || 'Not provided'}</p><p className="mt-1 text-xs text-gray-500">Joined {localDate(user.createdAt)}</p></div>
     </header>
 
     <nav role="tablist" aria-label="User test results" className="flex gap-2 overflow-x-auto rounded-xl border border-gray-200 bg-white p-2 shadow-sm">
@@ -226,7 +227,7 @@ function UserReport({ report }: { report: ReturnType<typeof useLoaderData<typeof
     </div>
 
     {/* ── Certificate Payment Section ───────────────────────────────────── */}
-    <section className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+    <section id="certificate-payment" className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
       <div className="mb-5 border-b border-gray-100 pb-4 flex items-center justify-between flex-wrap gap-3">
         <div>
           <h2 className="text-xl font-bold text-gray-900">🎓 Certificate ({CERTIFICATE_PRICE})</h2>
@@ -279,7 +280,7 @@ function UserReport({ report }: { report: ReturnType<typeof useLoaderData<typeof
     </section>
 
     {/* ── Empowering Challenge Payment Section ───────────────────────────── */}
-    <section className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+    <section id="empowering-payment" className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
       <div className="mb-5 border-b border-gray-100 pb-4 flex items-center justify-between flex-wrap gap-3">
         <div>
           <h2 className="text-xl font-bold text-gray-900">Empowering Challenge Payment ({EMPOWERING_PRICE})</h2>

@@ -1,9 +1,7 @@
 import { useEffect, useState } from "react";
-import { useLoaderData, Link } from "react-router";
+import { useLoaderData, Link, useNavigate } from "react-router";
 import connectDB from '../lib/db.server';
 import QuizResultModel from '../models/QuizResult.server';
-import User from '../models/User.server';
-import UpskillingProgress from '../models/UpskillingProgress.server';
 import PersonalityTest from '../models/PersonalityTest.server';
 import Pagination from '~/components/Pagination';
 
@@ -40,7 +38,15 @@ type QuizResult = {
 };
 
 export default function CertificatesManagement() {
-  const loaderData = useLoaderData() as { results: QuizResult[]; totalUsers?: number; users?: any[] } | undefined;
+  const loaderData = useLoaderData() as {
+    results: QuizResult[];
+    totalUsers?: number;
+    users?: any[];
+    summary?: { total: number; certified: number; inProgress: number };
+    pagination?: { page: number; limit: number; total: number; totalPages: number };
+    filters?: { search?: string; scope?: string; completedMin?: number | null; completedMax?: number | null };
+  } | undefined;
+  const navigate = useNavigate();
   const [results, setResults] = useState<QuizResult[]>(loaderData?.results || []);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -48,38 +54,55 @@ export default function CertificatesManagement() {
   const usersList = loaderData?.users || [];
   const validatedUsers = usersList.filter((u: any) => (u.completedChallenges || 0) === 21);
   const nonValidatedUsers = usersList.filter((u: any) => (u.completedChallenges || 0) < 21);
-  const [selectedBox, setSelectedBox] = useState<'none' | 'all' | 'certified' | 'inProgress'>('none');
-  const [userSearch, setUserSearch] = useState('');
-  const [page, setPage] = useState(1);
+  const [selectedBox, setSelectedBox] = useState<'none' | 'all' | 'certified' | 'inProgress'>(loaderData?.filters?.scope === 'certified' ? 'certified' : loaderData?.filters?.scope === 'inProgress' ? 'inProgress' : 'none');
+  const [userSearch, setUserSearch] = useState(loaderData?.filters?.search || '');
+  const [completionFilter, setCompletionFilter] = useState(loaderData?.filters?.completedMin === 21 ? '21_completed' : loaderData?.filters?.completedMin === 10 ? '10_plus' : loaderData?.filters?.completedMin === 5 ? '5_plus' : loaderData?.filters?.completedMin === 1 ? '1_plus' : '');
+  const [page, setPage] = useState(loaderData?.pagination?.page || 1);
   const pageSize = 12;
+  const totalUsers = loaderData?.summary?.total ?? loaderData?.totalUsers ?? 0;
+  const certifiedCount = loaderData?.summary?.certified ?? validatedUsers.length;
+  const inProgressCount = loaderData?.summary?.inProgress ?? nonValidatedUsers.length;
 
   const getInitials = (name = '') => {
     return name.split(' ').map(s => s[0]).join('').slice(0, 2).toUpperCase();
   };
 
-  const matchesUserSearch = (u: any) => {
-    if (!userSearch) return true;
-    const q = userSearch.toLowerCase();
-    const name = `${u.firstName || ''} ${u.lastName || ''}`.toLowerCase();
-    return name.includes(q) || (u.email || '').toLowerCase().includes(q);
+  const buildUsersQuery = (nextPage = 1) => {
+    const params = new URLSearchParams();
+    params.set('page', String(nextPage));
+    params.set('limit', String(pageSize));
+    if (userSearch.trim()) params.set('search', userSearch.trim());
+    if (selectedBox !== 'none' && selectedBox !== 'all') params.set('scope', selectedBox);
+    if (completionFilter === '1_plus') params.set('completedMin', '1');
+    if (completionFilter === '5_plus') params.set('completedMin', '5');
+    if (completionFilter === '10_plus') params.set('completedMin', '10');
+    if (completionFilter === '21_completed') params.set('completedMin', '21');
+    return params;
   };
 
-  const filteredAllUsers = usersList.filter(matchesUserSearch);
-  const filteredCertifiedUsers = validatedUsers.filter(matchesUserSearch);
-  const filteredInProgressUsers = nonValidatedUsers.filter(matchesUserSearch);
+  const goToUsersPage = (nextPage: number) => {
+    setPage(nextPage);
+    navigate(`/dashboard/certificates?${buildUsersQuery(nextPage).toString()}`);
+  };
 
-  const activeFilteredUsers =
-    selectedBox === 'certified'
-      ? filteredCertifiedUsers
-      : selectedBox === 'inProgress'
-        ? filteredInProgressUsers
-        : filteredAllUsers;
-
-  const pageUsers = activeFilteredUsers.slice((page - 1) * pageSize, page * pageSize);
+  const resetUsersFilters = () => {
+    setUserSearch('');
+    setCompletionFilter('');
+    setSelectedBox('none');
+    setPage(1);
+    navigate('/dashboard/certificates?page=1&limit=12', { replace: true });
+  };
 
   useEffect(() => {
-    setPage(1);
-  }, [userSearch, selectedBox]);
+    const timer = window.setTimeout(() => {
+      if (page !== 1) setPage(1);
+      navigate(`/dashboard/certificates?${buildUsersQuery(1).toString()}`, { replace: true });
+    }, 350);
+    return () => window.clearTimeout(timer);
+  }, [userSearch, selectedBox, completionFilter]);
+
+  const pageUsers = usersList;
+  const activeTotal = loaderData?.pagination?.total ?? pageUsers.length;
 
   const toggleValidate = async (id: string) => {
     setResults((prev) => prev.map(r => r._id === id ? { ...r, validated: !r.validated } : r));
@@ -113,7 +136,7 @@ export default function CertificatesManagement() {
             className={`flex-1 bg-gradient-to-b from-green-50 to-white rounded-xl shadow-sm border border-green-100 p-4 h-32 cursor-pointer flex flex-col justify-center transition-all ${selectedBox === 'all' ? 'ring-2 ring-green-500 scale-[1.02]' : 'hover:scale-[1.01]'}`}
           >
             <h3 className="text-lg font-semibold text-green-900">Tous les utilisateurs</h3>
-            <p className="text-sm text-green-700">Base de données complète ({usersList.length})</p>
+            <p className="text-sm text-green-700">Base de données complète ({totalUsers})</p>
           </div>
 
           {/* Box 2 */}
@@ -122,7 +145,7 @@ export default function CertificatesManagement() {
             className={`flex-1 bg-gradient-to-b from-indigo-50 to-white rounded-xl shadow-sm border border-indigo-100 p-4 h-32 cursor-pointer flex flex-col justify-center transition-all ${selectedBox === 'certified' ? 'ring-2 ring-indigo-500 scale-[1.02]' : 'hover:scale-[1.01]'}`}
           >
             <h3 className="text-lg font-semibold text-indigo-900">Utilisateurs certifiés</h3>
-            <p className="text-sm text-indigo-700">{validatedUsers.length}/{usersList.length} Utilisateurs (21/21 Défis)</p>
+            <p className="text-sm text-indigo-700">{certifiedCount}/{totalUsers} Utilisateurs (21/21 Défis)</p>
           </div>
 
           {/* Box 3 */}
@@ -131,7 +154,7 @@ export default function CertificatesManagement() {
             className={`flex-1 bg-gradient-to-b from-yellow-50 to-white rounded-xl shadow-sm border border-yellow-100 p-4 h-32 cursor-pointer flex flex-col justify-center transition-all ${selectedBox === 'inProgress' ? 'ring-2 ring-yellow-500 scale-[1.02]' : 'hover:scale-[1.01]'}`}
           >
             <h3 className="text-lg font-semibold text-yellow-900">En attente de certification</h3>
-            <p className="text-sm text-yellow-700">{nonValidatedUsers.length}/{usersList.length} Utilisateurs (Progression en cours)</p>
+            <p className="text-sm text-yellow-700">{inProgressCount}/{totalUsers} Utilisateurs (Progression en cours)</p>
           </div>
         </div>
       </div>
@@ -152,10 +175,18 @@ export default function CertificatesManagement() {
                   onChange={(e) => setUserSearch(e.target.value)}
                   className="px-3 py-2 border border-gray-200 rounded-md shadow-sm w-64"
                 />
+                <select value={completionFilter} onChange={(e) => setCompletionFilter(e.target.value)} className="rounded-md border border-gray-200 bg-white px-3 py-2 text-sm shadow-sm">
+                  <option value="">Tous les progrès</option>
+                  <option value="1_plus">Au moins 1 jour</option>
+                  <option value="5_plus">Au moins 5 jours</option>
+                  <option value="10_plus">Au moins 10 jours</option>
+                  <option value="21_completed">21 jours terminés</option>
+                </select>
+                <button type="button" onClick={resetUsersFilters} className="rounded-md border border-gray-300 bg-white px-3 py-2 text-sm font-medium text-gray-700 shadow-sm transition hover:bg-gray-50">Reset</button>
               </div>
             </div>
 
-            {filteredAllUsers.length === 0 ? (
+            {pageUsers.length === 0 ? (
               <div className="text-sm text-gray-600">Aucun utilisateur trouvé.</div>
             ) : (
               <>
@@ -181,8 +212,14 @@ export default function CertificatesManagement() {
                         </div>
                       </div>
                       <div className="mt-3 flex items-center justify-between text-sm text-gray-500">
-                        <div>Abonnement: {u.payment?.subscriptionType || '—'}</div>
-                        <div>Inscrit le: {new Date(u.createdAt).toLocaleDateString()}</div>
+                        <Link
+                          to={`/dashboard/user-reports/${u._id.toString()}#empowering-payment`}
+                          className={`font-semibold hover:underline ${u.empoweringPaid ? 'text-green-700' : 'text-red-600'}`}
+                          title="Gérer le paiement du challenge 21 jours"
+                        >
+                          Paiement 21 jours: {u.empoweringPaid ? 'PAYÉ' : 'NON PAYÉ'}
+                        </Link>
+                        <div>Join: {new Date(u.createdAt).toLocaleDateString()}</div>
                       </div>
                     </Link>
                   ))}
@@ -190,8 +227,8 @@ export default function CertificatesManagement() {
                 <Pagination
                   page={page}
                   pageSize={pageSize}
-                  total={filteredAllUsers.length}
-                  onPageChange={setPage}
+                  total={activeTotal}
+                  onPageChange={goToUsersPage}
                 />
               </>
             )}
@@ -213,10 +250,11 @@ export default function CertificatesManagement() {
                   onChange={(e) => setUserSearch(e.target.value)}
                   className="px-3 py-2 border border-gray-200 rounded-md shadow-sm w-64"
                 />
+                <button type="button" onClick={resetUsersFilters} className="rounded-md border border-gray-300 bg-white px-3 py-2 text-sm font-medium text-gray-700 shadow-sm transition hover:bg-gray-50">Reset</button>
               </div>
             </div>
 
-            {filteredCertifiedUsers.length === 0 ? (
+            {pageUsers.length === 0 ? (
               <div className="text-sm text-gray-600">Aucun utilisateur certifié.</div>
             ) : (
               <>
@@ -248,8 +286,8 @@ export default function CertificatesManagement() {
                 <Pagination
                   page={page}
                   pageSize={pageSize}
-                  total={filteredCertifiedUsers.length}
-                  onPageChange={setPage}
+                  total={activeTotal}
+                  onPageChange={goToUsersPage}
                 />
               </>
             )}
@@ -271,10 +309,18 @@ export default function CertificatesManagement() {
                   onChange={(e) => setUserSearch(e.target.value)}
                   className="px-3 py-2 border border-gray-200 rounded-md shadow-sm w-64"
                 />
+                <select value={completionFilter} onChange={(e) => setCompletionFilter(e.target.value)} className="rounded-md border border-gray-200 bg-white px-3 py-2 text-sm shadow-sm">
+                  <option value="">Tous les progrès</option>
+                  <option value="1_plus">Au moins 1 jour</option>
+                  <option value="5_plus">Au moins 5 jours</option>
+                  <option value="10_plus">Au moins 10 jours</option>
+                  <option value="21_completed">21 jours terminés</option>
+                </select>
+                <button type="button" onClick={resetUsersFilters} className="rounded-md border border-gray-300 bg-white px-3 py-2 text-sm font-medium text-gray-700 shadow-sm transition hover:bg-gray-50">Reset</button>
               </div>
             </div>
 
-            {filteredInProgressUsers.length === 0 ? (
+            {pageUsers.length === 0 ? (
               <div className="text-sm text-gray-600">Aucun utilisateur en attente.</div>
             ) : (
               <>
@@ -306,8 +352,8 @@ export default function CertificatesManagement() {
                 <Pagination
                   page={page}
                   pageSize={pageSize}
-                  total={filteredInProgressUsers.length}
-                  onPageChange={setPage}
+                  total={activeTotal}
+                  onPageChange={goToUsersPage}
                 />
               </>
             )}
@@ -376,31 +422,34 @@ export default function CertificatesManagement() {
   );
 }
 
-export async function loader() {
+export async function loader({ request }: any) {
   try {
     await connectDB();
-    const [results, totalUsers, users, upskillingProgresses, personalityTests] = await Promise.all([
+    const requestUrl = new URL(request.url);
+    const backendUrl = process.env.BACKEND_API_URL || 'https://api.juniorscv.com';
+    const empoweringUsersUrl = new URL('/partner/empowering-users', backendUrl);
+    for (const key of ['page', 'limit', 'search', 'scope', 'completedMin', 'completedMax']) {
+      const value = requestUrl.searchParams.get(key);
+      if (value) empoweringUsersUrl.searchParams.set(key, value);
+    }
+    if (!empoweringUsersUrl.searchParams.has('limit')) empoweringUsersUrl.searchParams.set('limit', '12');
+
+    const [results, empoweringUsersResponse, personalityTests] = await Promise.all([
       QuizResultModel.find({ quizKey: 'empowring' })
         .sort({ takenAt: -1 })
         .select('_id quizKey score validated takenAt userId')
         .populate({ path: 'userId', select: '_id firstName lastName email profilePhoto certificateSentCount payment' })
         .lean(),
-      User.countDocuments(),
-      User.find()
-        .select('_id firstName lastName email profilePhoto certificateSentCount payment createdAt')
-        .sort({ createdAt: -1 })
-        .lean(),
-      UpskillingProgress.find().select('userId challenges.completed').lean(),
+      fetch(empoweringUsersUrl).then(async (response) => {
+        if (!response.ok) throw new Error(`Empowering users API returned ${response.status}`);
+        return response.json();
+      }),
       PersonalityTest.find({ completed: true }).select('userId dominantColor').lean(),
     ]);
 
     const discColorsByUserId = new Map(
       personalityTests.map((test) => [String(test.userId), test.dominantColor || null]),
     );
-    const upskillingByUserId = new Map(
-      upskillingProgresses.map((p: any) => [String(p.userId), p]),
-    );
-
     const mapped = results.map((r: any) => {
       const u = r.userId;
       const uId = u?._id ? String(u._id) : (u ? String(u) : "");
@@ -425,28 +474,21 @@ export async function loader() {
       };
     });
 
-    const mappedUsers = users.map((u: any) => {
-      const uId = String(u._id);
-      const upProg = upskillingByUserId.get(uId);
-      const completedChallenges = upProg?.challenges?.filter((c: any) => c.completed).length || 0;
+    const apiUsers = (empoweringUsersResponse.users || []).map((u: any) => ({
+      ...u,
+      discColor: discColorsByUserId.get(String(u._id)) || null,
+    }));
 
-      return {
-        _id: uId,
-        firstName: u.firstName,
-        lastName: u.lastName,
-        email: u.email,
-        profilePhoto: u.profilePhoto,
-        discColor: discColorsByUserId.get(uId) || null,
-        certificateSentCount: u.certificateSentCount,
-        payment: u.payment,
-        createdAt: u.createdAt,
-        completedChallenges
-      };
-    });
-
-    return { results: mapped, totalUsers, users: mappedUsers };
+    return {
+      results: mapped,
+      totalUsers: empoweringUsersResponse.summary?.total || 0,
+      users: apiUsers,
+      summary: empoweringUsersResponse.summary,
+      pagination: empoweringUsersResponse.pagination,
+      filters: empoweringUsersResponse.filters,
+    };
   } catch (e) {
     console.warn('Failed to load certificates management data', e);
-    return { results: [], totalUsers: 0, users: [] };
+    return { results: [], totalUsers: 0, users: [], summary: { total: 0, certified: 0, inProgress: 0 }, pagination: { page: 1, limit: 12, total: 0, totalPages: 0 }, filters: {} };
   }
 }

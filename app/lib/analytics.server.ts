@@ -26,12 +26,36 @@ export type DailySignupPoint = {
   registrations: number;
 };
 
+export type RetentionPoint = {
+  cohort: string;
+  users: number;
+  day1: number | null;
+  day7: number | null;
+  day30: number | null;
+};
+
+export type CompletionComparisonPoint = {
+  label: string;
+  started: number;
+  completed: number;
+  completionRate: number;
+  users?: ActiveUserSummary[];
+};
+
+export type ActiveUserSummary = {
+  id: string;
+  name: string;
+  email: string;
+  profilePhoto?: string | null;
+};
+
 export type RankedCatalogItem = {
   key: string;
   label: string;
   subLabel?: string | null;
   catalogVersion: "2030" | "legacy";
   count: number;
+  users?: ActiveUserSummary[];
 };
 
 export type AppleDailyPoint = {
@@ -97,6 +121,16 @@ export type AnalyticsData = {
   prevMonthMtd: number;
   mtdGrowth: number | null;
   activeLearners30d: number;
+  dau: number;
+  wau: number;
+  mau: number;
+  activeUsers: {
+    dau: ActiveUserSummary[];
+    wau: ActiveUserSummary[];
+    mau: ActiveUserSummary[];
+  };
+  retention: RetentionPoint[];
+  completionComparison: CompletionComparisonPoint[];
 
   googleLoginUsers: number;
   appleLoginUsers: number;
@@ -104,6 +138,12 @@ export type AnalyticsData = {
   linkedinLoginUsers: number;
   emailPasswordUsers: number;
   validPhoneUsers: number;
+  authUsers: {
+    google: ActiveUserSummary[];
+    apple: ActiveUserSummary[];
+    emailPassword: ActiveUserSummary[];
+    validPhone: ActiveUserSummary[];
+  };
 
   latestMonth: string | null;
   latestMonthUsers: number;
@@ -121,6 +161,16 @@ export type AnalyticsData = {
     challengesCompleted: number;
     varkCompleted: number;
     avgChallengeDays: number;
+    users: {
+      registered: ActiveUserSummary[];
+      guideCompleted: ActiveUserSummary[];
+      discCompleted: ActiveUserSummary[];
+      quiz7pStarted: ActiveUserSummary[];
+      quiz7pCompleted: ActiveUserSummary[];
+      challengesStarted: ActiveUserSummary[];
+      challengesCompleted: ActiveUserSummary[];
+      varkCompleted: ActiveUserSummary[];
+    };
   };
 
   revenue: {
@@ -137,6 +187,8 @@ export type AnalyticsData = {
   distributions: {
     disc: { R: number; J: number; B: number; V: number };
     vark: { V: number; A: number; R: number; K: number };
+    discUsers: { R: ActiveUserSummary[]; J: ActiveUserSummary[]; B: ActiveUserSummary[]; V: ActiveUserSummary[] };
+    varkUsers: { V: ActiveUserSummary[]; A: ActiveUserSummary[]; R: ActiveUserSummary[]; K: ActiveUserSummary[] };
     catalog: { catalog2030: number; legacy: number; unselected: number };
   };
 
@@ -251,7 +303,7 @@ export async function getAdminAnalytics(): Promise<AnalyticsData> {
   ] = await Promise.all([
     User.find()
       .select(
-        "createdAt updatedAt phone password socialAuth hasGuideShown domaine speciality domainCode specialtyId catalogVersion certificatePaid empoweringPaid certificateSentCount"
+        "firstName lastName email profilePhoto createdAt updatedAt phone password socialAuth hasGuideShown domaine speciality domainCode specialtyId catalogVersion certificatePaid empoweringPaid certificateSentCount"
       )
       .lean(),
     PersonalityTest.find()
@@ -290,8 +342,8 @@ export async function getAdminAnalytics(): Promise<AnalyticsData> {
   let catalogLegacyUsers = 0;
   let catalogUnselectedUsers = 0;
 
-  const domainGroups = new Map<string, RankedCatalogItem>();
-  const specialtyGroups = new Map<string, RankedCatalogItem>();
+  const domainGroups = new Map<string, RankedCatalogItem & { userIds: string[] }>();
+  const specialtyGroups = new Map<string, RankedCatalogItem & { userIds: string[] }>();
 
   for (const user of users as any[]) {
     const createdAt = user.createdAt ? new Date(user.createdAt) : null;
@@ -341,8 +393,10 @@ export async function getAdminAnalytics(): Promise<AnalyticsData> {
           (user.domainCode ? `Domaine ${user.domainCode}` : `Domaine #${user.domaine}`),
         catalogVersion: version,
         count: 0,
+        userIds: [] as string[],
       };
       dItem.count += 1;
+      dItem.userIds.push(String(user._id));
       domainGroups.set(dKey, dItem);
 
       if (user.specialtyId || user.speciality != null) {
@@ -359,23 +413,45 @@ export async function getAdminAnalytics(): Promise<AnalyticsData> {
           subLabel: labels?.domainLabel || null,
           catalogVersion: version,
           count: 0,
+          userIds: [] as string[],
         };
         sItem.count += 1;
+        sItem.userIds.push(String(user._id));
         specialtyGroups.set(sKey, sItem);
       }
     }
   }
 
   const activeUserIds30d = new Set<string>();
+  const activeUserIds1d = new Set<string>();
+  const activeUserIds7d = new Set<string>();
+  const activityByUser = new Map<string, Date[]>();
+
+  const recordActivity = (userId: unknown, dateValue: unknown) => {
+    if (!userId || !dateValue) return;
+    const date = new Date(dateValue as string | Date);
+    if (Number.isNaN(date.getTime())) return;
+    const id = String(userId);
+    const dates = activityByUser.get(id) || [];
+    dates.push(date);
+    activityByUser.set(id, dates);
+    if (date >= thirtyDaysAgo) activeUserIds30d.add(id);
+    if (date >= sevenDaysAgo) activeUserIds7d.add(id);
+    if (date >= new Date(now.getTime() - 24 * 60 * 60 * 1000)) activeUserIds1d.add(id);
+  };
+
+  for (const user of users as any[]) {
+    recordActivity(user._id, user.createdAt);
+    recordActivity(user._id, user.updatedAt);
+  }
 
   const discCounts = { R: 0, J: 0, B: 0, V: 0 };
   const discByMonth = new Map<string, number>();
   let discCompletedUsers = 0;
 
   for (const test of personalityTests as any[]) {
-    if (test.updatedAt && new Date(test.updatedAt) >= thirtyDaysAgo && test.userId) {
-      activeUserIds30d.add(String(test.userId));
-    }
+    recordActivity(test.userId, test.updatedAt);
+    recordActivity(test.userId, test.completedAt);
     if (test.completed) {
       discCompletedUsers += 1;
       const color = test.dominantColor === "G" ? "V" : test.dominantColor === "Y" ? "J" : test.dominantColor;
@@ -394,9 +470,7 @@ export async function getAdminAnalytics(): Promise<AnalyticsData> {
   let quiz7pCompletedUsers = 0;
 
   for (const progress of userProgresses as any[]) {
-    if (progress.updatedAt && new Date(progress.updatedAt) >= thirtyDaysAgo && progress.userId) {
-      activeUserIds30d.add(String(progress.userId));
-    }
+    recordActivity(progress.userId, progress.updatedAt);
     const list = Array.isArray(progress.quizProgress) ? progress.quizProgress : [];
     if (list.length > 0) {
       quiz7pStartedUsers += 1;
@@ -413,9 +487,9 @@ export async function getAdminAnalytics(): Promise<AnalyticsData> {
   const challengesByMonth = new Map<string, number>();
 
   for (const up of upskillingProgresses as any[]) {
-    if (up.updatedAt && new Date(up.updatedAt) >= thirtyDaysAgo && up.userId) {
-      activeUserIds30d.add(String(up.userId));
-    }
+    recordActivity(up.userId, up.updatedAt);
+    recordActivity(up.userId, up.startedAt);
+    recordActivity(up.userId, up.completedAt);
     challengesStartedUsers += 1;
     const doneDays = Array.isArray(up.challenges)
       ? up.challenges.filter((c: any) => c.completed).length
@@ -435,9 +509,8 @@ export async function getAdminAnalytics(): Promise<AnalyticsData> {
   let varkCompletedUsers = 0;
 
   for (const vark of varkTests as any[]) {
-    if (vark.updatedAt && new Date(vark.updatedAt) >= thirtyDaysAgo && vark.userId) {
-      activeUserIds30d.add(String(vark.userId));
-    }
+    recordActivity(vark.userId, vark.updatedAt);
+    recordActivity(vark.userId, vark.completedAt);
     if (vark.completed) {
       varkCompletedUsers += 1;
       if (vark.dominantStyle && vark.dominantStyle in varkCounts) {
@@ -485,6 +558,120 @@ export async function getAdminAnalytics(): Promise<AnalyticsData> {
   const certificateRevenueDt = certificatePaidCount * CERTIFICATE_PRICE_DT;
   const empoweringRevenueDt = empoweringPaidCount * EMPOWERING_PRICE_DT;
 
+  const retention = (users as any[])
+    .map((user) => {
+      const createdAt = user.createdAt ? new Date(user.createdAt) : null;
+      if (!createdAt || Number.isNaN(createdAt.getTime())) return null;
+      const ageDays = Math.floor((now.getTime() - createdAt.getTime()) / (24 * 60 * 60 * 1000));
+      const activityDates = activityByUser.get(String(user._id)) || [];
+      const retainedAtDay = (day: number) => {
+        if (ageDays < day) return null;
+        const targetStart = createdAt.getTime() + day * 24 * 60 * 60 * 1000;
+        const targetEnd = targetStart + 24 * 60 * 60 * 1000;
+        return activityDates.some((date) => date.getTime() >= targetStart && date.getTime() < targetEnd) ? 1 : 0;
+      };
+      return { createdAt, ageDays, day1: retainedAtDay(1), day7: retainedAtDay(7), day30: retainedAtDay(30) };
+    })
+    .filter(Boolean) as Array<{ createdAt: Date; ageDays: number; day1: number | null; day7: number | null; day30: number | null }>;
+
+  const retentionByMonth = new Map<string, RetentionPoint & { day1Count: number; day7Count: number; day30Count: number; day1Eligible: number; day7Eligible: number; day30Eligible: number }>();
+  for (const user of retention) {
+    const cohort = monthKey(user.createdAt);
+    const point = retentionByMonth.get(cohort) || { cohort, users: 0, day1: null, day7: null, day30: null, day1Count: 0, day7Count: 0, day30Count: 0, day1Eligible: 0, day7Eligible: 0, day30Eligible: 0 };
+    point.users += 1;
+    if (user.day1 !== null) point.day1Eligible += 1;
+    if (user.day7 !== null) point.day7Eligible += 1;
+    if (user.day30 !== null) point.day30Eligible += 1;
+    if (user.day1 === 1) point.day1Count += 1;
+    if (user.day7 === 1) point.day7Count += 1;
+    if (user.day30 === 1) point.day30Count += 1;
+    retentionByMonth.set(cohort, point);
+  }
+  const retentionPoints = [...retentionByMonth.values()].slice(-6).map((point) => ({
+    cohort: point.cohort,
+    users: point.users,
+    day1: point.day1Eligible ? Math.round((point.day1Count / point.day1Eligible) * 100) : null,
+    day7: point.day7Eligible ? Math.round((point.day7Count / point.day7Eligible) * 100) : null,
+    day30: point.day30Eligible ? Math.round((point.day30Count / point.day30Eligible) * 100) : null,
+  }));
+
+  const completionComparison = [
+    { label: "DISC", started: personalityTests.length, completed: discCompletedUsers },
+    { label: "7P Coaching", started: quiz7pStartedUsers, completed: quiz7pCompletedUsers },
+    { label: "21-Day Challenge", started: challengesStartedUsers, completed: challengesCompletedUsers },
+    { label: "VARK", started: varkTests.length, completed: varkCompletedUsers },
+  ].map((item) => ({ ...item, completionRate: item.started ? Math.round((item.completed / item.started) * 100) : 0 }));
+
+  const idsFromUsers = (predicate: (user: any) => boolean) =>
+    new Set((users as any[]).filter(predicate).map((user) => String(user._id)));
+  const idsFromRecords = (records: any[], predicate: (record: any) => boolean) =>
+    new Set(records.filter((record) => record.userId && predicate(record)).map((record) => String(record.userId)));
+  const quizStartedIds = idsFromRecords(userProgresses as any[], (progress) => Array.isArray(progress.quizProgress) && progress.quizProgress.length > 0);
+  const quizCompletedIds = idsFromRecords(userProgresses as any[], (progress) => {
+    const list = Array.isArray(progress.quizProgress) ? progress.quizProgress : [];
+    const completedCount = list.filter((q: any) => q.completed).length;
+    return completedCount >= 7 || (list.length >= 7 && completedCount === list.length);
+  });
+  const challengeStartedIds = idsFromRecords(upskillingProgresses as any[], () => true);
+  const challengeCompletedIds = idsFromRecords(upskillingProgresses as any[], (progress) => {
+    const doneDays = Array.isArray(progress.challenges) ? progress.challenges.filter((c: any) => c.completed).length : 0;
+    return Boolean(progress.completedAt) || doneDays >= 21;
+  });
+  const activeMetricUserLists = {
+    registered: idsFromUsers(() => true),
+    guideCompleted: idsFromUsers((user) => Boolean(user.hasGuideShown)),
+    discCompleted: idsFromRecords(personalityTests as any[], (test) => Boolean(test.completed)),
+    quiz7pStarted: quizStartedIds,
+    quiz7pCompleted: quizCompletedIds,
+    challengesStarted: challengeStartedIds,
+    challengesCompleted: challengeCompletedIds,
+    varkCompleted: idsFromRecords(varkTests as any[], (test) => Boolean(test.completed)),
+  };
+
+  const activeUserSummary = (ids: Set<string>): ActiveUserSummary[] =>
+    (users as any[])
+      .filter((user) => ids.has(String(user._id)))
+      .map((user) => ({
+        id: String(user._id),
+        name: `${user.firstName || ""} ${user.lastName || ""}`.trim() || "Unnamed user",
+        email: user.email || "No email",
+        profilePhoto: user.profilePhoto || null,
+      }))
+      .sort((a, b) => a.name.localeCompare(b.name));
+
+  const completionComparisonWithUsers = completionComparison.map((item) => ({
+    ...item,
+    users: activeUserSummary(
+      item.label === "DISC"
+        ? activeMetricUserLists.discCompleted
+        : item.label === "7P Coaching"
+          ? activeMetricUserLists.quiz7pCompleted
+          : item.label === "21-Day Challenge"
+            ? activeMetricUserLists.challengesCompleted
+            : activeMetricUserLists.varkCompleted
+    ),
+  }));
+  const authUserIds = {
+    google: idsFromUsers((user) => Boolean(user.socialAuth?.googleId)),
+    apple: idsFromUsers((user) => Boolean(user.socialAuth?.appleId)),
+    emailPassword: idsFromUsers((user) => Boolean(user.password)),
+    validPhone: idsFromUsers((user) => hasValidPhone(user.phone)),
+  };
+
+  const discUserIds = { R: new Set<string>(), J: new Set<string>(), B: new Set<string>(), V: new Set<string>() };
+  for (const test of personalityTests as any[]) {
+    const color = test.dominantColor === "G" ? "V" : test.dominantColor === "Y" ? "J" : test.dominantColor;
+    if (test.completed && test.userId && color && color in discUserIds) {
+      discUserIds[color as keyof typeof discUserIds].add(String(test.userId));
+    }
+  }
+  const varkUserIds = { V: new Set<string>(), A: new Set<string>(), R: new Set<string>(), K: new Set<string>() };
+  for (const test of varkTests as any[]) {
+    if (test.completed && test.userId && test.dominantStyle && test.dominantStyle in varkUserIds) {
+      varkUserIds[test.dominantStyle as keyof typeof varkUserIds].add(String(test.userId));
+    }
+  }
+
   return {
     totalUsers: users.length,
     signupsToday,
@@ -494,6 +681,16 @@ export async function getAdminAnalytics(): Promise<AnalyticsData> {
     prevMonthMtd,
     mtdGrowth,
     activeLearners30d: activeUserIds30d.size,
+    dau: activeUserIds1d.size,
+    wau: activeUserIds7d.size,
+    mau: activeUserIds30d.size,
+    activeUsers: {
+      dau: activeUserSummary(activeUserIds1d),
+      wau: activeUserSummary(activeUserIds7d),
+      mau: activeUserSummary(activeUserIds30d),
+    },
+    retention: retentionPoints,
+    completionComparison: completionComparisonWithUsers,
 
     googleLoginUsers,
     appleLoginUsers,
@@ -501,6 +698,12 @@ export async function getAdminAnalytics(): Promise<AnalyticsData> {
     linkedinLoginUsers,
     emailPasswordUsers,
     validPhoneUsers,
+    authUsers: {
+      google: activeUserSummary(authUserIds.google),
+      apple: activeUserSummary(authUserIds.apple),
+      emailPassword: activeUserSummary(authUserIds.emailPassword),
+      validPhone: activeUserSummary(authUserIds.validPhone),
+    },
 
     latestMonth: latest?.month || null,
     latestMonthUsers: latest?.registeredUsers || 0,
@@ -521,6 +724,16 @@ export async function getAdminAnalytics(): Promise<AnalyticsData> {
         challengesStartedUsers > 0
           ? Number((totalChallengeDaysDone / challengesStartedUsers).toFixed(1))
           : 0,
+      users: {
+        registered: activeUserSummary(activeMetricUserLists.registered),
+        guideCompleted: activeUserSummary(activeMetricUserLists.guideCompleted),
+        discCompleted: activeUserSummary(activeMetricUserLists.discCompleted),
+        quiz7pStarted: activeUserSummary(activeMetricUserLists.quiz7pStarted),
+        quiz7pCompleted: activeUserSummary(activeMetricUserLists.quiz7pCompleted),
+        challengesStarted: activeUserSummary(activeMetricUserLists.challengesStarted),
+        challengesCompleted: activeUserSummary(activeMetricUserLists.challengesCompleted),
+        varkCompleted: activeUserSummary(activeMetricUserLists.varkCompleted),
+      },
     },
 
     revenue: {
@@ -537,6 +750,18 @@ export async function getAdminAnalytics(): Promise<AnalyticsData> {
     distributions: {
       disc: discCounts,
       vark: varkCounts,
+      discUsers: {
+        R: activeUserSummary(discUserIds.R),
+        J: activeUserSummary(discUserIds.J),
+        B: activeUserSummary(discUserIds.B),
+        V: activeUserSummary(discUserIds.V),
+      },
+      varkUsers: {
+        V: activeUserSummary(varkUserIds.V),
+        A: activeUserSummary(varkUserIds.A),
+        R: activeUserSummary(varkUserIds.R),
+        K: activeUserSummary(varkUserIds.K),
+      },
       catalog: {
         catalog2030: catalog2030Users,
         legacy: catalogLegacyUsers,
@@ -544,8 +769,14 @@ export async function getAdminAnalytics(): Promise<AnalyticsData> {
       },
     },
 
-    topDomains: [...domainGroups.values()].sort((a, b) => b.count - a.count).slice(0, 10),
-    topSpecialties: [...specialtyGroups.values()].sort((a, b) => b.count - a.count).slice(0, 10),
+    topDomains: [...domainGroups.values()]
+      .sort((a, b) => b.count - a.count)
+      .slice(0, 10)
+      .map((item) => ({ ...item, users: activeUserSummary(new Set(item.userIds)) })),
+    topSpecialties: [...specialtyGroups.values()]
+      .sort((a, b) => b.count - a.count)
+      .slice(0, 10)
+      .map((item) => ({ ...item, users: activeUserSummary(new Set(item.userIds)) })),
     dailySignups: buildRecentDaysWindow(now, 30).map((date) => ({
       date,
       registrations: usersByDay.get(date) || 0,

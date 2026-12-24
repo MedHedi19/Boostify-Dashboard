@@ -3,11 +3,9 @@ import mongoose from "mongoose";
 import { Link, useFetcher, useLoaderData, useRevalidator } from "react-router";
 import connectDB from "../lib/db.server";
 
-type LocalizedText = {
-  fr?: string;
-  en?: string;
-  ar?: string;
-};
+const SUPPORTED_LANGUAGES = ["fr", "en", "ar", "de", "esp", "it", "ko", "ja", "zh", "pt", "tr", "ru"] as const;
+type LanguageCode = (typeof SUPPORTED_LANGUAGES)[number];
+type LocalizedText = Partial<Record<LanguageCode, string>>;
 
 type QuizQuestion = {
   _id: string;
@@ -36,30 +34,20 @@ type ActionResult = {
   error?: string;
 };
 
-type LanguageView = "all" | "fr" | "en" | "ar";
+type LanguageView = "all" | LanguageCode;
 
-type DraftOption = {
-  id: string;
-  fr: string;
-  en: string;
-  ar: string;
-};
+type DraftOption = LocalizedText & { id: string };
 
 const toText = (value?: string) => (typeof value === "string" ? value.trim() : "");
 
-const normalizeLocalizedText = (value: any): LocalizedText => ({
-  fr: toText(value?.fr),
-  en: toText(value?.en),
-  ar: toText(value?.ar),
-});
+const normalizeLocalizedText = (value: any): LocalizedText =>
+  Object.fromEntries(SUPPORTED_LANGUAGES.map((language) => [language, toText(value?.[language])])) as LocalizedText;
 
 const hasAllLocalizedValues = (value?: LocalizedText) =>
   Boolean(value && toText(value.fr) && toText(value.en) && toText(value.ar));
 
 const localizedEquals = (left?: LocalizedText, right?: LocalizedText) =>
-  toText(left?.fr) === toText(right?.fr) &&
-  toText(left?.en) === toText(right?.en) &&
-  toText(left?.ar) === toText(right?.ar);
+  SUPPORTED_LANGUAGES.every((language) => toText(left?.[language]) === toText(right?.[language]));
 
 const parseJsonField = <T,>(raw: FormDataEntryValue | null, fallback: T): T => {
   if (typeof raw !== "string") {
@@ -78,23 +66,15 @@ const getLocalizedText = (value: LocalizedText | undefined, language: Exclude<La
     return "";
   }
 
-  return toText(value[language]) || toText(value.fr) || toText(value.en) || toText(value.ar);
+  return toText(value[language]) || SUPPORTED_LANGUAGES.map((locale) => toText(value[locale])).find(Boolean) || "";
 };
 
 const isOptionCorrect = (option?: LocalizedText, correct?: LocalizedText) => {
-  const optionFr = toText(option?.fr);
-  const optionEn = toText(option?.en);
-  const optionAr = toText(option?.ar);
-
-  const correctFr = toText(correct?.fr);
-  const correctEn = toText(correct?.en);
-  const correctAr = toText(correct?.ar);
-
-  return (
-    (optionFr && correctFr && optionFr === correctFr) ||
-    (optionEn && correctEn && optionEn === correctEn) ||
-    (optionAr && correctAr && optionAr === correctAr)
-  );
+  return SUPPORTED_LANGUAGES.some((language) => {
+    const optionValue = toText(option?.[language]);
+    const correctValue = toText(correct?.[language]);
+    return Boolean(optionValue && correctValue && optionValue === correctValue);
+  });
 };
 
 const textMatches = (query: string, value?: string) => {
@@ -105,11 +85,12 @@ const textMatches = (query: string, value?: string) => {
   return toText(value).toLowerCase().includes(query);
 };
 
+const createEmptyLocalizedText = (): LocalizedText =>
+  Object.fromEntries(SUPPORTED_LANGUAGES.map((language) => [language, ""])) as LocalizedText;
+
 const createDraftOption = (): DraftOption => ({
   id: `${Date.now()}-${Math.random().toString(16).slice(2)}`,
-  fr: "",
-  en: "",
-  ar: "",
+  ...createEmptyLocalizedText(),
 });
 
 const mapLocalizedOptionsToDraft = (options: LocalizedText[] | undefined): DraftOption[] => {
@@ -120,17 +101,56 @@ const mapLocalizedOptionsToDraft = (options: LocalizedText[] | undefined): Draft
 
   return source.map((option) => ({
     id: `${Date.now()}-${Math.random().toString(16).slice(2)}`,
-    fr: toText(option?.fr),
-    en: toText(option?.en),
-    ar: toText(option?.ar),
+    ...normalizeLocalizedText(option),
   }));
 };
 
-const draftOptionToLocalized = (option: DraftOption): LocalizedText => ({
-  fr: toText(option.fr),
-  en: toText(option.en),
-  ar: toText(option.ar),
-});
+const draftOptionToLocalized = (option: DraftOption): LocalizedText => normalizeLocalizedText(option);
+
+const hasAnyLocalizedValues = (value?: LocalizedText) =>
+  SUPPORTED_LANGUAGES.some((language) => Boolean(toText(value?.[language])));
+
+function LocalizedInputs({
+  value,
+  onChange,
+  prefix,
+}: {
+  value: LocalizedText;
+  onChange: (language: LanguageCode, value: string) => void;
+  prefix: string;
+}) {
+  return (
+    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      {SUPPORTED_LANGUAGES.map((language) => (
+        <label key={language} className="space-y-1">
+          <span className="text-[11px] font-bold uppercase tracking-wide text-gray-500">
+            {language} {language === "fr" || language === "en" || language === "ar" ? "*" : ""}
+          </span>
+          <input
+            type="text"
+            value={value[language] || ""}
+            onChange={(event) => onChange(language, event.target.value)}
+            placeholder={`${prefix} ${language.toUpperCase()}`}
+            className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm"
+          />
+        </label>
+      ))}
+    </div>
+  );
+}
+
+function LocalizedValuesGrid({ value }: { value?: LocalizedText }) {
+  return (
+    <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+      {SUPPORTED_LANGUAGES.map((language) => (
+        <p key={language} className="text-sm text-gray-900 font-inter">
+          <span className="mr-1 text-[11px] font-bold uppercase text-gray-500">{language}:</span>
+          {value?.[language] || "-"}
+        </p>
+      ))}
+    </div>
+  );
+}
 
 export async function loader({ params }: any) {
   await connectDB();
@@ -251,7 +271,7 @@ export async function action({ request, params }: any) {
 
     const normalizedOptions = parsedOptions
       .map((option) => normalizeLocalizedText(option))
-      .filter((option) => toText(option.fr) || toText(option.en) || toText(option.ar));
+      .filter((option) => hasAnyLocalizedValues(option));
 
     if (normalizedOptions.some((option) => !hasAllLocalizedValues(option))) {
       return Response.json({ error: "Every option must include FR, EN, and AR values." }, { status: 400 });
@@ -340,7 +360,7 @@ export async function action({ request, params }: any) {
 
     const normalizedOptions = parsedOptions
       .map((option) => normalizeLocalizedText(option))
-      .filter((option) => toText(option.fr) || toText(option.en) || toText(option.ar));
+      .filter((option) => hasAnyLocalizedValues(option));
 
     if (normalizedOptions.some((option) => !hasAllLocalizedValues(option))) {
       return Response.json({ error: "Every option must include FR, EN, and AR values." }, { status: 400 });
@@ -439,14 +459,14 @@ export default function ModuleQuestionsManagementPage() {
   const [feedbackMessage, setFeedbackMessage] = useState<string>("");
 
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
-  const [draftQuestion, setDraftQuestion] = useState<LocalizedText>({ fr: "", en: "", ar: "" });
+  const [draftQuestion, setDraftQuestion] = useState<LocalizedText>(createEmptyLocalizedText());
   const [draftOptions, setDraftOptions] = useState<DraftOption[]>([createDraftOption(), createDraftOption()]);
   const [draftCorrectOptionId, setDraftCorrectOptionId] = useState<string>("");
   const [draftError, setDraftError] = useState<string>("");
 
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
   const [editingQuestionId, setEditingQuestionId] = useState<string>("");
-  const [editQuestion, setEditQuestion] = useState<LocalizedText>({ fr: "", en: "", ar: "" });
+  const [editQuestion, setEditQuestion] = useState<LocalizedText>(createEmptyLocalizedText());
   const [editOptions, setEditOptions] = useState<DraftOption[]>([createDraftOption(), createDraftOption()]);
   const [editCorrectOptionId, setEditCorrectOptionId] = useState<string>("");
   const [editError, setEditError] = useState<string>("");
@@ -465,9 +485,9 @@ export default function ModuleQuestionsManagementPage() {
     }
 
     return sortedQuestions.filter((question) => {
-      const questionTexts = [question?.question?.fr, question?.question?.en, question?.question?.ar];
-      const correctTexts = [question?.correct?.fr, question?.correct?.en, question?.correct?.ar];
-      const optionTexts = (question?.options || []).flatMap((option) => [option?.fr, option?.en, option?.ar]);
+      const questionTexts = SUPPORTED_LANGUAGES.map((language) => question?.question?.[language]);
+      const correctTexts = SUPPORTED_LANGUAGES.map((language) => question?.correct?.[language]);
+      const optionTexts = (question?.options || []).flatMap((option) => SUPPORTED_LANGUAGES.map((language) => option?.[language]));
 
       return [...questionTexts, ...correctTexts, ...optionTexts].some((value) =>
         textMatches(searchQuery, value)
@@ -504,7 +524,7 @@ export default function ModuleQuestionsManagementPage() {
         setFeedbackMessage(
           `Question added successfully with ${fetcher.data.optionCount || 0} option(s).`
         );
-        setDraftQuestion({ fr: "", en: "", ar: "" });
+        setDraftQuestion(createEmptyLocalizedText());
         setDraftOptions([createDraftOption(), createDraftOption()]);
         setDraftCorrectOptionId("");
         setDraftError("");
@@ -530,9 +550,7 @@ export default function ModuleQuestionsManagementPage() {
 
   const languageButtons: { key: LanguageView; label: string }[] = [
     { key: "all", label: "All" },
-    { key: "fr", label: "FR" },
-    { key: "en", label: "EN" },
-    { key: "ar", label: "AR" },
+    ...SUPPORTED_LANGUAGES.map((language) => ({ key: language, label: language.toUpperCase() })),
   ];
 
   const toggleQuestion = (questionId: string) => {
@@ -590,7 +608,7 @@ export default function ModuleQuestionsManagementPage() {
   const resetDraftForm = () => {
     const firstOption = createDraftOption();
     const secondOption = createDraftOption();
-    setDraftQuestion({ fr: "", en: "", ar: "" });
+    setDraftQuestion(createEmptyLocalizedText());
     setDraftOptions([firstOption, secondOption]);
     setDraftCorrectOptionId(firstOption.id);
     setDraftError("");
@@ -610,7 +628,7 @@ export default function ModuleQuestionsManagementPage() {
     const firstOption = createDraftOption();
     const secondOption = createDraftOption();
     setEditingQuestionId("");
-    setEditQuestion({ fr: "", en: "", ar: "" });
+    setEditQuestion(createEmptyLocalizedText());
     setEditOptions([firstOption, secondOption]);
     setEditCorrectOptionId(firstOption.id);
     setEditError("");
@@ -628,20 +646,14 @@ export default function ModuleQuestionsManagementPage() {
     if (!matchedCorrectOption && hasAllLocalizedValues(question.correct)) {
       const correctAsOption: DraftOption = {
         id: `${Date.now()}-${Math.random().toString(16).slice(2)}`,
-        fr: toText(question.correct?.fr),
-        en: toText(question.correct?.en),
-        ar: toText(question.correct?.ar),
+        ...normalizeLocalizedText(question.correct),
       };
       nextOptions = [...mappedOptions, correctAsOption];
       nextCorrectOptionId = correctAsOption.id;
     }
 
     setEditingQuestionId(String(question._id));
-    setEditQuestion({
-      fr: toText(question.question?.fr),
-      en: toText(question.question?.en),
-      ar: toText(question.question?.ar),
-    });
+    setEditQuestion(normalizeLocalizedText(question.question));
     setEditOptions(nextOptions);
     setEditCorrectOptionId(nextCorrectOptionId);
     setEditError("");
@@ -718,7 +730,7 @@ export default function ModuleQuestionsManagementPage() {
   };
 
   const hasAllLanguages = (value: LocalizedText) =>
-    toText(value.fr).length > 0 && toText(value.en).length > 0 && toText(value.ar).length > 0;
+    Boolean(toText(value.fr) && toText(value.en) && toText(value.ar));
 
   const handleDraftSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -745,16 +757,8 @@ export default function ModuleQuestionsManagementPage() {
     }
 
     const payload = {
-      question: {
-        fr: toText(draftQuestion.fr),
-        en: toText(draftQuestion.en),
-        ar: toText(draftQuestion.ar),
-      },
-      options: draftOptions.map((option) => ({
-        fr: toText(option.fr),
-        en: toText(option.en),
-        ar: toText(option.ar),
-      })),
+      question: normalizeLocalizedText(draftQuestion),
+      options: draftOptions.map((option) => normalizeLocalizedText(option)),
       correctIndex,
     };
 
@@ -801,16 +805,8 @@ export default function ModuleQuestionsManagementPage() {
 
     const payload = {
       questionId: editingQuestionId,
-      question: {
-        fr: toText(editQuestion.fr),
-        en: toText(editQuestion.en),
-        ar: toText(editQuestion.ar),
-      },
-      options: editOptions.map((option) => ({
-        fr: toText(option.fr),
-        en: toText(option.en),
-        ar: toText(option.ar),
-      })),
+      question: normalizeLocalizedText(editQuestion),
+      options: editOptions.map((option) => normalizeLocalizedText(option)),
       correctIndex,
     };
 
@@ -1002,20 +998,7 @@ export default function ModuleQuestionsManagementPage() {
                   <section>
                     <h3 className="text-xs font-bold text-gray-500 uppercase tracking-wide mb-3 font-inter">Question text</h3>
                     {languageView === "all" ? (
-                      <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-                        <div className="rounded-xl border border-blue-100 bg-blue-50 p-3">
-                          <p className="text-[11px] font-bold text-blue-700 uppercase tracking-wide mb-1">FR</p>
-                          <p className="text-sm text-gray-900 font-inter">{question.question?.fr || "-"}</p>
-                        </div>
-                        <div className="rounded-xl border border-indigo-100 bg-indigo-50 p-3">
-                          <p className="text-[11px] font-bold text-indigo-700 uppercase tracking-wide mb-1">EN</p>
-                          <p className="text-sm text-gray-900 font-inter">{question.question?.en || "-"}</p>
-                        </div>
-                        <div className="rounded-xl border border-cyan-100 bg-cyan-50 p-3">
-                          <p className="text-[11px] font-bold text-cyan-700 uppercase tracking-wide mb-1">AR</p>
-                          <p className="text-sm text-gray-900 font-inter">{question.question?.ar || "-"}</p>
-                        </div>
-                      </div>
+                      <LocalizedValuesGrid value={question.question} />
                     ) : (
                       <div className="rounded-xl border border-blue-100 bg-blue-50 p-3">
                         <p className="text-[11px] font-bold text-blue-700 uppercase tracking-wide mb-1">{languageView.toUpperCase()}</p>
@@ -1052,11 +1035,7 @@ export default function ModuleQuestionsManagementPage() {
                             </div>
 
                             {languageView === "all" ? (
-                              <div className="grid grid-cols-1 md:grid-cols-3 gap-2">
-                                <p className="text-sm text-gray-900 font-inter"><span className="text-[11px] font-bold text-gray-500 mr-1">FR:</span>{option?.fr || "-"}</p>
-                                <p className="text-sm text-gray-900 font-inter"><span className="text-[11px] font-bold text-gray-500 mr-1">EN:</span>{option?.en || "-"}</p>
-                                <p className="text-sm text-gray-900 font-inter"><span className="text-[11px] font-bold text-gray-500 mr-1">AR:</span>{option?.ar || "-"}</p>
-                              </div>
+                              <LocalizedValuesGrid value={option} />
                             ) : (
                               <p className="text-sm text-gray-900 font-inter">
                                 {getLocalizedText(option, languageView) || "-"}
@@ -1093,30 +1072,12 @@ export default function ModuleQuestionsManagementPage() {
 
             <form onSubmit={handleDraftSubmit} className="p-6 space-y-6">
               <section className="space-y-3">
-                <h3 className="text-sm font-bold text-gray-900 font-inter">Question (3 languages)</h3>
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-                  <input
-                    type="text"
-                    value={draftQuestion.fr || ""}
-                    onChange={(event) => setDraftQuestion((current) => ({ ...current, fr: event.target.value }))}
-                    placeholder="Question FR"
-                    className="rounded-lg border border-gray-200 px-3 py-2 text-sm"
-                  />
-                  <input
-                    type="text"
-                    value={draftQuestion.en || ""}
-                    onChange={(event) => setDraftQuestion((current) => ({ ...current, en: event.target.value }))}
-                    placeholder="Question EN"
-                    className="rounded-lg border border-gray-200 px-3 py-2 text-sm"
-                  />
-                  <input
-                    type="text"
-                    value={draftQuestion.ar || ""}
-                    onChange={(event) => setDraftQuestion((current) => ({ ...current, ar: event.target.value }))}
-                    placeholder="Question AR"
-                    className="rounded-lg border border-gray-200 px-3 py-2 text-sm"
-                  />
-                </div>
+                <h3 className="text-sm font-bold text-gray-900 font-inter">Question (12 languages)</h3>
+                <LocalizedInputs
+                  value={draftQuestion}
+                  prefix="Question"
+                  onChange={(language, value) => setDraftQuestion((current) => ({ ...current, [language]: value }))}
+                />
               </section>
 
               <section className="space-y-3">
@@ -1165,26 +1126,10 @@ export default function ModuleQuestionsManagementPage() {
                       </div>
 
                       <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-                        <input
-                          type="text"
-                          value={option.fr}
-                          onChange={(event) => updateDraftOption(option.id, "fr", event.target.value)}
-                          placeholder="Option FR"
-                          className="rounded-lg border border-gray-200 px-3 py-2 text-sm bg-white"
-                        />
-                        <input
-                          type="text"
-                          value={option.en}
-                          onChange={(event) => updateDraftOption(option.id, "en", event.target.value)}
-                          placeholder="Option EN"
-                          className="rounded-lg border border-gray-200 px-3 py-2 text-sm bg-white"
-                        />
-                        <input
-                          type="text"
-                          value={option.ar}
-                          onChange={(event) => updateDraftOption(option.id, "ar", event.target.value)}
-                          placeholder="Option AR"
-                          className="rounded-lg border border-gray-200 px-3 py-2 text-sm bg-white"
+                        <LocalizedInputs
+                          value={option}
+                          prefix="Option"
+                          onChange={(language, value) => updateDraftOption(option.id, language, value)}
                         />
                       </div>
                     </div>
@@ -1238,30 +1183,12 @@ export default function ModuleQuestionsManagementPage() {
 
             <form onSubmit={handleEditSubmit} className="p-6 space-y-6">
               <section className="space-y-3">
-                <h3 className="text-sm font-bold text-gray-900 font-inter">Question (3 languages)</h3>
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-                  <input
-                    type="text"
-                    value={editQuestion.fr || ""}
-                    onChange={(event) => setEditQuestion((current) => ({ ...current, fr: event.target.value }))}
-                    placeholder="Question FR"
-                    className="rounded-lg border border-gray-200 px-3 py-2 text-sm"
-                  />
-                  <input
-                    type="text"
-                    value={editQuestion.en || ""}
-                    onChange={(event) => setEditQuestion((current) => ({ ...current, en: event.target.value }))}
-                    placeholder="Question EN"
-                    className="rounded-lg border border-gray-200 px-3 py-2 text-sm"
-                  />
-                  <input
-                    type="text"
-                    value={editQuestion.ar || ""}
-                    onChange={(event) => setEditQuestion((current) => ({ ...current, ar: event.target.value }))}
-                    placeholder="Question AR"
-                    className="rounded-lg border border-gray-200 px-3 py-2 text-sm"
-                  />
-                </div>
+                <h3 className="text-sm font-bold text-gray-900 font-inter">Question (12 languages)</h3>
+                <LocalizedInputs
+                  value={editQuestion}
+                  prefix="Question"
+                  onChange={(language, value) => setEditQuestion((current) => ({ ...current, [language]: value }))}
+                />
               </section>
 
               <section className="space-y-3">
@@ -1310,26 +1237,10 @@ export default function ModuleQuestionsManagementPage() {
                       </div>
 
                       <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-                        <input
-                          type="text"
-                          value={option.fr}
-                          onChange={(event) => updateEditOption(option.id, "fr", event.target.value)}
-                          placeholder="Option FR"
-                          className="rounded-lg border border-gray-200 px-3 py-2 text-sm bg-white"
-                        />
-                        <input
-                          type="text"
-                          value={option.en}
-                          onChange={(event) => updateEditOption(option.id, "en", event.target.value)}
-                          placeholder="Option EN"
-                          className="rounded-lg border border-gray-200 px-3 py-2 text-sm bg-white"
-                        />
-                        <input
-                          type="text"
-                          value={option.ar}
-                          onChange={(event) => updateEditOption(option.id, "ar", event.target.value)}
-                          placeholder="Option AR"
-                          className="rounded-lg border border-gray-200 px-3 py-2 text-sm bg-white"
+                        <LocalizedInputs
+                          value={option}
+                          prefix="Option"
+                          onChange={(language, value) => updateEditOption(option.id, language, value)}
                         />
                       </div>
                     </div>

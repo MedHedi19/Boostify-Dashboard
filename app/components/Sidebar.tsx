@@ -30,7 +30,7 @@ export default function Sidebar() {
     navigation.state !== "idle" ? navigation.location?.pathname : null;
 
   return (
-    <aside className="w-56 bg-gradient-to-b from-slate-900 via-slate-900 to-slate-950 text-white min-h-screen fixed left-0 top-0 overflow-y-auto z-50 shadow-2xl border-r border-slate-800/50">
+    <aside className="w-64 bg-gradient-to-b from-slate-900 via-slate-900 to-slate-950 text-white min-h-screen fixed left-0 top-0 overflow-y-auto z-50 shadow-2xl border-r border-slate-800/50">
       <div className="px-4 py-5">
         <div className="mb-6 flex flex-col items-center justify-center">
           <img src="/BoostifyLogo.jpg" alt="Boostify Skills" className="h-10 w-auto drop-shadow-lg rounded-lg" />

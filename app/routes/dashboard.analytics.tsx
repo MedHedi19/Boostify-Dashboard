@@ -1,7 +1,8 @@
-import { useLoaderData } from "react-router";
-import { useState } from "react";
+import { Link, useLoaderData } from "react-router";
+import { useState, type ReactNode } from "react";
 import {
   getAdminAnalytics,
+  type ActiveUserSummary,
   type AnalyticsMonth,
   type DailySignupPoint,
   type RankedCatalogItem,
@@ -102,6 +103,217 @@ function DailyBarChart({ daily }: { daily: DailySignupPoint[] }) {
         <span>{daily[14] ? formatShortDay(daily[14].date) : ""}</span>
         <span>{daily.at(-1) ? formatShortDay(daily.at(-1)!.date) : ""}</span>
       </div>
+    </div>
+  );
+}
+
+function ActiveUserList({ users }: { users: ActiveUserSummary[] }) {
+  return users.length ? users.map((user) => (
+    <Link key={user.id} to={`/dashboard/user-reports/${user.id}`} className="flex items-center gap-3 rounded-xl px-2 py-2 hover:bg-gray-50">
+      {user.profilePhoto ? (
+        <img src={user.profilePhoto} alt="" className="h-8 w-8 rounded-full object-cover" />
+      ) : (
+        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-indigo-100 text-xs font-bold text-indigo-700">
+          {user.name.slice(0, 1).toUpperCase()}
+        </div>
+      )}
+      <div className="min-w-0">
+        <p className="truncate text-sm font-medium text-gray-900">{user.name}</p>
+        <p className="truncate text-xs text-gray-500">{user.email}</p>
+      </div>
+    </Link>
+  )) : <p className="px-3 py-6 text-center text-sm text-gray-500">No users found for this period.</p>;
+}
+
+function UserMetricInteraction({
+  label,
+  count,
+  users,
+  children,
+}: {
+  label: string;
+  count: number;
+  users?: ActiveUserSummary[];
+  children: ReactNode;
+}) {
+  const [preview, setPreview] = useState(false);
+  const [modal, setModal] = useState(false);
+  if (!users) return <>{children}</>;
+
+  return (
+    <div className="relative" onMouseEnter={() => setPreview(true)} onMouseLeave={() => setPreview(false)}>
+      <button type="button" onClick={() => setModal(true)} className="block w-full rounded-lg text-left hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-indigo-500/30">
+        {children}
+      </button>
+      {preview && !modal && (
+        <div className="absolute left-0 top-full z-40 mt-1 w-72 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-xl">
+          <div className="border-b border-gray-100 px-3 py-2">
+            <p className="text-sm font-semibold text-gray-900">{label} users</p>
+            <p className="text-xs text-gray-500">{count.toLocaleString()} users · click to open all</p>
+          </div>
+          <div className="max-h-52 overflow-y-auto p-1"><ActiveUserList users={users.slice(0, 8)} /></div>
+        </div>
+      )}
+      {modal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 p-4" role="dialog" aria-modal="true" aria-label={`${label} users`}>
+          <button type="button" aria-label="Close modal" className="absolute inset-0 cursor-default" onClick={() => setModal(false)} />
+          <div className="relative z-10 w-full max-w-lg overflow-hidden rounded-2xl bg-white shadow-2xl">
+            <div className="flex items-start justify-between border-b border-gray-100 px-5 py-4">
+              <div><h3 className="text-lg font-semibold text-gray-900">{label} users</h3><p className="mt-1 text-sm text-gray-500">{count.toLocaleString()} users</p></div>
+              <button type="button" onClick={() => setModal(false)} className="rounded-lg px-2 py-1 text-xl text-gray-400 hover:bg-gray-100" aria-label="Close">×</button>
+            </div>
+            <div className="max-h-[60vh] overflow-y-auto p-3"><ActiveUserList users={users} /></div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function ActiveUsersChart({
+  dau,
+  wau,
+  mau,
+  activeUsers,
+}: {
+  dau: number;
+  wau: number;
+  mau: number;
+  activeUsers: { dau: ActiveUserSummary[]; wau: ActiveUserSummary[]; mau: ActiveUserSummary[] };
+}) {
+  const [openMetric, setOpenMetric] = useState<string | null>(null);
+  const [modalMetric, setModalMetric] = useState<string | null>(null);
+  const points = [
+    { key: "dau", label: "DAU", value: dau, detail: "Active in the last 24 hours", color: "bg-blue-600", users: activeUsers.dau },
+    { key: "wau", label: "WAU", value: wau, detail: "Active in the last 7 days", color: "bg-violet-600", users: activeUsers.wau },
+    { key: "mau", label: "MAU", value: mau, detail: "Active in the last 30 days", color: "bg-emerald-600", users: activeUsers.mau },
+  ];
+  const max = Math.max(mau, 1);
+
+  return (
+    <div className="space-y-4">
+      {points.map((point) => (
+        <div
+          key={point.label}
+          className="relative rounded-xl px-1 py-1"
+          onMouseEnter={() => setOpenMetric(point.key)}
+          onMouseLeave={() => setOpenMetric(null)}
+        >
+          <div className="mb-1 flex items-center justify-between text-sm">
+            <button
+              type="button"
+              className="font-semibold text-gray-800 hover:text-indigo-700"
+              onClick={() => setModalMetric(point.key)}
+            >
+              {point.label}
+            </button>
+            <span className="font-bold text-gray-900">{point.value.toLocaleString()}</span>
+          </div>
+          <button
+            type="button"
+            aria-label={`Show ${point.label} users`}
+            onClick={() => setModalMetric(point.key)}
+            className="block h-3 w-full overflow-hidden rounded-full bg-gray-100 text-left focus:outline-none focus:ring-2 focus:ring-indigo-500/30"
+          >
+            <div className={`h-full rounded-full ${point.color}`} style={{ width: `${Math.max(point.value ? 4 : 0, (point.value / max) * 100)}%` }} />
+          </button>
+          <p className="mt-1 text-xs text-gray-500">{point.detail}</p>
+          {openMetric === point.key && (
+            <div className="absolute left-0 top-full z-40 mt-2 w-full min-w-[290px] overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-xl">
+              <div className="border-b border-gray-100 px-4 py-3">
+                <p className="font-semibold text-gray-900">{point.label} users</p>
+                <p className="text-xs text-gray-500">{point.users.length.toLocaleString()} users in this period</p>
+              </div>
+              <div className="max-h-72 overflow-y-auto p-2">
+                <ActiveUserList users={point.users} />
+              </div>
+            </div>
+          )}
+        </div>
+      ))}
+      {modalMetric && (() => {
+        const point = points.find((item) => item.key === modalMetric);
+        if (!point) return null;
+        return (
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 p-4" role="dialog" aria-modal="true" aria-labelledby="active-users-modal-title">
+            <button type="button" aria-label="Close modal" className="absolute inset-0 cursor-default" onClick={() => setModalMetric(null)} />
+            <div className="relative z-10 w-full max-w-lg overflow-hidden rounded-2xl bg-white shadow-2xl">
+              <div className="flex items-start justify-between border-b border-gray-100 px-5 py-4">
+                <div>
+                  <h3 id="active-users-modal-title" className="text-lg font-semibold text-gray-900">{point.label} users</h3>
+                  <p className="mt-1 text-sm text-gray-500">{point.users.length.toLocaleString()} users active in this period</p>
+                </div>
+                <button type="button" onClick={() => setModalMetric(null)} className="rounded-lg px-2 py-1 text-xl text-gray-400 hover:bg-gray-100 hover:text-gray-700" aria-label="Close">×</button>
+              </div>
+              <div className="max-h-[60vh] overflow-y-auto p-3">
+                <ActiveUserList users={point.users} />
+              </div>
+            </div>
+          </div>
+        );
+      })()}
+    </div>
+  );
+}
+
+function CompletionComparisonChart({
+  items,
+}: {
+  items: Array<{ label: string; started: number; completed: number; completionRate: number; users?: ActiveUserSummary[] }>;
+}) {
+  return (
+    <div className="space-y-4">
+      {items.map((item) => (
+        <UserMetricInteraction key={item.label} label={item.label} count={item.completed} users={item.users}>
+        <div>
+          <div className="mb-1 flex items-center justify-between gap-3 text-sm">
+            <span className="font-semibold text-gray-800">{item.label}</span>
+            <span className="text-right text-xs text-gray-600">
+              {item.completed.toLocaleString()} / {item.started.toLocaleString()} ({item.completionRate}%)
+            </span>
+          </div>
+          <div className="h-3 overflow-hidden rounded-full bg-gray-100">
+            <div className="h-full rounded-full bg-teal-600" style={{ width: `${item.completionRate}%` }} />
+          </div>
+        </div>
+        </UserMetricInteraction>
+      ))}
+    </div>
+  );
+}
+
+function RetentionTable({
+  retention,
+}: {
+  retention: Array<{ cohort: string; users: number; day1: number | null; day7: number | null; day30: number | null }>;
+}) {
+  return (
+    <div className="overflow-x-auto">
+      <table className="w-full min-w-[460px] text-sm">
+        <thead>
+          <tr className="border-b border-gray-100 text-left text-xs uppercase tracking-wide text-gray-500">
+            <th className="pb-3 font-semibold">Cohort</th>
+            <th className="pb-3 text-right font-semibold">Users</th>
+            <th className="pb-3 text-right font-semibold">Day 1</th>
+            <th className="pb-3 text-right font-semibold">Day 7</th>
+            <th className="pb-3 text-right font-semibold">Day 30</th>
+          </tr>
+        </thead>
+        <tbody>
+          {retention.map((row) => (
+            <tr key={row.cohort} className="border-b border-gray-50 last:border-0">
+              <td className="py-3 font-medium text-gray-800">{formatMonth(row.cohort)}</td>
+              <td className="py-3 text-right text-gray-700">{row.users.toLocaleString()}</td>
+              {[row.day1, row.day7, row.day30].map((value, index) => (
+                <td key={index} className="py-3 text-right font-semibold text-indigo-700">
+                  {value === null ? "—" : `${value}%`}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      {!retention.length && <p className="py-6 text-center text-sm text-gray-500">No retention data available yet.</p>}
     </div>
   );
 }
@@ -275,7 +487,8 @@ function RankedList({
       ) : (
         <div className="mt-4 space-y-3">
           {items.map((item) => (
-            <div key={item.key} className="space-y-1">
+            <UserMetricInteraction key={item.key} label={item.label} count={item.count} users={item.users}>
+            <div className="space-y-1">
               <div className="flex items-center justify-between gap-2 text-sm">
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2">
@@ -303,6 +516,7 @@ function RankedList({
                 />
               </div>
             </div>
+            </UserMetricInteraction>
           ))}
         </div>
       )}
@@ -401,30 +615,30 @@ export default function Analytics() {
       : `${analytics.mtdGrowth >= 0 ? "+" : ""}${analytics.mtdGrowth}% vs same period last month`;
 
   const funnelSteps = [
-    { label: "Registered Accounts", count: analytics.funnel.registered, color: "bg-blue-600" },
-    { label: "Onboarding Guide Completed", count: analytics.funnel.guideCompleted, color: "bg-indigo-600" },
-    { label: "DISC Personality Completed", count: analytics.funnel.discCompleted, color: "bg-violet-600" },
-    { label: "7P Coaching Started", count: analytics.funnel.quiz7pStarted, color: "bg-purple-600" },
-    { label: "7P Coaching Completed (All 7)", count: analytics.funnel.quiz7pCompleted, color: "bg-fuchsia-600" },
-    { label: "21-Day Challenge Started", count: analytics.funnel.challengesStarted, color: "bg-amber-500" },
-    { label: "21-Day Challenge Completed", count: analytics.funnel.challengesCompleted, color: "bg-emerald-600" },
-    { label: "VARK Test Completed", count: analytics.funnel.varkCompleted, color: "bg-teal-600" },
+    { label: "Registered Accounts", count: analytics.funnel.registered, color: "bg-blue-600", users: analytics.funnel.users.registered },
+    { label: "Onboarding Guide Completed", count: analytics.funnel.guideCompleted, color: "bg-indigo-600", users: analytics.funnel.users.guideCompleted },
+    { label: "DISC Personality Completed", count: analytics.funnel.discCompleted, color: "bg-violet-600", users: analytics.funnel.users.discCompleted },
+    { label: "7P Coaching Started", count: analytics.funnel.quiz7pStarted, color: "bg-purple-600", users: analytics.funnel.users.quiz7pStarted },
+    { label: "7P Coaching Completed (All 7)", count: analytics.funnel.quiz7pCompleted, color: "bg-fuchsia-600", users: analytics.funnel.users.quiz7pCompleted },
+    { label: "21-Day Challenge Started", count: analytics.funnel.challengesStarted, color: "bg-amber-500", users: analytics.funnel.users.challengesStarted },
+    { label: "21-Day Challenge Completed", count: analytics.funnel.challengesCompleted, color: "bg-emerald-600", users: analytics.funnel.users.challengesCompleted },
+    { label: "VARK Test Completed", count: analytics.funnel.varkCompleted, color: "bg-teal-600", users: analytics.funnel.users.varkCompleted },
   ];
 
   const discTotal = Object.values(analytics.distributions.disc).reduce((a, b) => a + b, 0);
   const discItems = [
-    { key: "R", label: "Red — Dominant (D)", count: analytics.distributions.disc.R, bar: "bg-red-500" },
-    { key: "J", label: "Yellow — Influent (I)", count: analytics.distributions.disc.J, bar: "bg-yellow-400" },
-    { key: "V", label: "Green — Stable (S)", count: analytics.distributions.disc.V, bar: "bg-green-500" },
-    { key: "B", label: "Blue — Conscientious (C)", count: analytics.distributions.disc.B, bar: "bg-blue-500" },
+    { key: "R", label: "Red — Dominant (D)", count: analytics.distributions.disc.R, bar: "bg-red-500", users: analytics.distributions.discUsers.R },
+    { key: "J", label: "Yellow — Influent (I)", count: analytics.distributions.disc.J, bar: "bg-yellow-400", users: analytics.distributions.discUsers.J },
+    { key: "V", label: "Green — Stable (S)", count: analytics.distributions.disc.V, bar: "bg-green-500", users: analytics.distributions.discUsers.V },
+    { key: "B", label: "Blue — Conscientious (C)", count: analytics.distributions.disc.B, bar: "bg-blue-500", users: analytics.distributions.discUsers.B },
   ];
 
   const varkTotal = Object.values(analytics.distributions.vark).reduce((a, b) => a + b, 0);
   const varkItems = [
-    { key: "V", label: "Visual", count: analytics.distributions.vark.V, bar: "bg-sky-500" },
-    { key: "A", label: "Auditory", count: analytics.distributions.vark.A, bar: "bg-indigo-500" },
-    { key: "R", label: "Read / Write", count: analytics.distributions.vark.R, bar: "bg-amber-500" },
-    { key: "K", label: "Kinesthetic", count: analytics.distributions.vark.K, bar: "bg-emerald-500" },
+    { key: "V", label: "Visual", count: analytics.distributions.vark.V, bar: "bg-sky-500", users: analytics.distributions.varkUsers.V },
+    { key: "A", label: "Auditory", count: analytics.distributions.vark.A, bar: "bg-indigo-500", users: analytics.distributions.varkUsers.A },
+    { key: "R", label: "Read / Write", count: analytics.distributions.vark.R, bar: "bg-amber-500", users: analytics.distributions.varkUsers.R },
+    { key: "K", label: "Kinesthetic", count: analytics.distributions.vark.K, bar: "bg-emerald-500", users: analytics.distributions.varkUsers.K },
   ];
 
   const appleStatusLabel =
@@ -478,6 +692,24 @@ export default function Analytics() {
           tone="purple"
         />
         <MetricCard
+          label="DAU"
+          value={analytics.dau.toLocaleString()}
+          hint="Active in the last 24 hours"
+          tone="blue"
+        />
+        <MetricCard
+          label="WAU"
+          value={analytics.wau.toLocaleString()}
+          hint="Active in the last 7 days"
+          tone="purple"
+        />
+        <MetricCard
+          label="MAU"
+          value={analytics.mau.toLocaleString()}
+          hint="Active in the last 30 days"
+          tone="green"
+        />
+        <MetricCard
           label="Total Cash Revenue"
           value={`${analytics.revenue.totalRevenueDt.toLocaleString()} DT`}
           hint={`${analytics.revenue.certificatePaidCount} certs (${analytics.revenue.certificateRevenueDt} DT) + ${analytics.revenue.empoweringPaidCount} empowering (${analytics.revenue.empoweringRevenueDt} DT)`}
@@ -525,6 +757,33 @@ export default function Analytics() {
         )}
       </section>
 
+      {/* Engagement, retention, and completion comparison */}
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+        <section className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
+          <h2 className="text-lg font-semibold text-gray-900">Active Users</h2>
+          <p className="mt-1 text-sm text-gray-500">Unique users with recorded activity in each period</p>
+          <div className="mt-5"><ActiveUsersChart dau={analytics.dau} wau={analytics.wau} mau={analytics.mau} activeUsers={analytics.activeUsers} /></div>
+        </section>
+        <section className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm lg:col-span-2">
+          <h2 className="text-lg font-semibold text-gray-900">Day 1 / 7 / 30 Retention</h2>
+          <p className="mt-1 text-sm text-gray-500">Percentage of each signup cohort active on the selected day</p>
+          <div className="mt-5"><RetentionTable retention={analytics.retention} /></div>
+          <p className="mt-3 text-xs text-gray-400">Recent cohorts show “—” until enough days have passed.</p>
+        </section>
+      </div>
+
+      <section className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
+        <h2 className="text-lg font-semibold text-gray-900">Completion-Rate Comparison</h2>
+        <p className="mt-1 text-sm text-gray-500">Started users compared with users who completed each program</p>
+        <div className="mt-5 grid grid-cols-1 gap-5 md:grid-cols-2">
+          <CompletionComparisonChart items={analytics.completionComparison} />
+          <div className="rounded-xl bg-teal-50 p-4 text-sm text-teal-900">
+            <p className="font-semibold">How to read this chart</p>
+            <p className="mt-2">A low percentage indicates where users are dropping off. Prioritize improving the program with the lowest completion rate.</p>
+          </div>
+        </div>
+      </section>
+
       {/* Funnel + Distributions */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <section className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
@@ -536,7 +795,8 @@ export default function Analytics() {
             {funnelSteps.map((step) => {
               const rate = pct(step.count, analytics.funnel.registered);
               return (
-                <div key={step.label} className="space-y-1">
+                <UserMetricInteraction key={step.label} label={step.label} count={step.count} users={step.users}>
+                <div className="space-y-1">
                   <div className="flex items-center justify-between text-sm">
                     <span className="font-medium text-gray-800">{step.label}</span>
                     <span className="font-semibold text-gray-900">
@@ -551,6 +811,7 @@ export default function Analytics() {
                     />
                   </div>
                 </div>
+                </UserMetricInteraction>
               );
             })}
           </div>
@@ -565,7 +826,8 @@ export default function Analytics() {
                   DISC ({discTotal} completed)
                 </p>
                 {discItems.map((item) => (
-                  <div key={item.key} className="space-y-1">
+                  <UserMetricInteraction key={item.key} label={item.label} count={item.count} users={item.users}>
+                  <div className="space-y-1">
                     <div className="flex justify-between text-xs">
                       <span className="font-medium text-gray-700">{item.label}</span>
                       <span className="font-semibold text-gray-900">
@@ -579,6 +841,7 @@ export default function Analytics() {
                       />
                     </div>
                   </div>
+                  </UserMetricInteraction>
                 ))}
               </div>
               <div className="space-y-2.5">
@@ -586,7 +849,8 @@ export default function Analytics() {
                   VARK ({varkTotal} completed)
                 </p>
                 {varkItems.map((item) => (
-                  <div key={item.key} className="space-y-1">
+                  <UserMetricInteraction key={item.key} label={item.label} count={item.count} users={item.users}>
+                  <div className="space-y-1">
                     <div className="flex justify-between text-xs">
                       <span className="font-medium text-gray-700">{item.label}</span>
                       <span className="font-semibold text-gray-900">
@@ -600,6 +864,7 @@ export default function Analytics() {
                       />
                     </div>
                   </div>
+                  </UserMetricInteraction>
                 ))}
               </div>
             </div>
@@ -608,18 +873,25 @@ export default function Analytics() {
           <section className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
             <h2 className="text-lg font-semibold text-gray-900">Authentication &amp; Profile Readiness</h2>
             <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 text-sm">
+              <UserMetricInteraction label="Google login" count={analytics.googleLoginUsers} users={analytics.authUsers.google}>
               <div className="rounded-xl bg-gray-50 p-3">
                 <p className="text-xs text-gray-500">Google</p>
                 <p className="mt-1 text-xl font-bold text-gray-900">{analytics.googleLoginUsers}</p>
               </div>
+              </UserMetricInteraction>
+              <UserMetricInteraction label="Apple login" count={analytics.appleLoginUsers} users={analytics.authUsers.apple}>
               <div className="rounded-xl bg-gray-50 p-3">
                 <p className="text-xs text-gray-500">Apple</p>
                 <p className="mt-1 text-xl font-bold text-gray-900">{analytics.appleLoginUsers}</p>
               </div>
+              </UserMetricInteraction>
+              <UserMetricInteraction label="Email / Password" count={analytics.emailPasswordUsers} users={analytics.authUsers.emailPassword}>
               <div className="rounded-xl bg-gray-50 p-3">
                 <p className="text-xs text-gray-500">Email / Password</p>
                 <p className="mt-1 text-xl font-bold text-gray-900">{analytics.emailPasswordUsers}</p>
               </div>
+              </UserMetricInteraction>
+              <UserMetricInteraction label="Valid phone number" count={analytics.validPhoneUsers} users={analytics.authUsers.validPhone}>
               <div className="rounded-xl bg-emerald-50 p-3">
                 <p className="text-xs text-emerald-700">Valid Phone Number</p>
                 <p className="mt-1 text-xl font-bold text-emerald-900">
@@ -629,6 +901,7 @@ export default function Analytics() {
                   </span>
                 </p>
               </div>
+              </UserMetricInteraction>
             </div>
           </section>
         </div>
