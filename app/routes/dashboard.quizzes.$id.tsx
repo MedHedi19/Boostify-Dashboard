@@ -4,7 +4,25 @@ import mongoose from "mongoose";
 import connectDB from "../lib/db.server";
 import User from "../models/User.server";
 import UserProgress from "../models/UserProgress.server";
+import PersonalityTest from "../models/PersonalityTest.server";
+import { discProfilesFr } from "../data/discProfiles";
 // import type { Route } from "./+types/dashboard.quizzes.$id"; // Temporarily disabled if typegen is slow
+
+const DISC_DETAILS: Record<string, { title: string; description: string; strengths: string[]; efforts: string[]; recommendations: string[] }> = {
+    R: { title: "Leader / Compétiteur", description: "Orienté vers l'action, les résultats et les défis. Aime prendre des décisions rapides et diriger.", strengths: ["Prise de décision rapide", "Leadership naturel", "Résolution de problèmes complexes"], efforts: ["Patience avec les autres", "Écoute active"], recommendations: ["Développer l'empathie", "Déléguer davantage", "Accepter le rythme des autres"] },
+    J: { title: "Communicant / Inspirateur", description: "Enthousiaste, créatif et orienté vers les relations humaines. Aime inspirer et convaincre.", strengths: ["Excellente communication", "Créativité & Innovation", "Capacité à motiver les équipes"], efforts: ["Suivi des détails", "Organisation du temps"], recommendations: ["Structurer les idées", "Finaliser les projets commencés", "Canaliser l'énergie"] },
+    V: { title: "Collaborateur / Médiateur", description: "Calme, loyal et à l'écoute. Valorise l'harmonie, la stabilité et le travail d'équipe.", strengths: ["Écoute active & Empathie", "Esprit d'équipe fort", "Gestion des conflits / Médiation"], efforts: ["Affirmation de soi", "Gestion du changement"], recommendations: ["Exprimer ses besoins clairement", "Sortir de sa zone de confort", "Dire non quand c'est nécessaire"] },
+    B: { title: "Analyste / Perfectionniste", description: "Rigoureux, méthodique et attentif aux détails. Recherche la précision et la qualité.", strengths: ["Analyse approfondie", "Rigueur & Précision", "Organisation méthodique"], efforts: ["Gestion du stress", "Prise de risque"], recommendations: ["Lâcher prise sur la perfection", "Communiquer de manière plus directe", "Accepter l'incertitude"] },
+};
+
+function getDiscKey(color?: string | null): 'R' | 'J' | 'V' | 'B' | null {
+    const normalized = String(color || '').toUpperCase();
+    if (normalized === 'R') return 'R';
+    if (normalized === 'J' || normalized === 'Y') return 'J';
+    if (normalized === 'V' || normalized === 'G') return 'V';
+    if (normalized === 'B') return 'B';
+    return null;
+}
 
 export async function loader({ params }: any) {
     await connectDB();
@@ -25,8 +43,9 @@ export async function loader({ params }: any) {
         throw new Response("User not found", { status: 404 });
     }
 
-    const [userProgress, quizModules] = await Promise.all([
+    const [userProgress, personalityTest, quizModules] = await Promise.all([
         UserProgress.findOne({ userId }).lean(),
+        PersonalityTest.findOne({ userId }).sort({ completed: -1, completedAt: -1, updatedAt: -1, _id: -1 }).lean(),
         mongoose.connection
             .collection("quizmodules")
             .find(
@@ -49,13 +68,15 @@ export async function loader({ params }: any) {
     return {
         user: JSON.parse(JSON.stringify(user)),
         userProgress: userProgress ? JSON.parse(JSON.stringify(userProgress)) : null,
+        personalityTest: personalityTest ? JSON.parse(JSON.stringify(personalityTest)) : null,
         quizModules: JSON.parse(JSON.stringify(quizModules || [])),
     };
 }
 
 export default function UserQuizDetail() {
-    const { user, userProgress, quizModules } = useLoaderData<typeof loader>();
+    const { user, userProgress, personalityTest, quizModules } = useLoaderData<typeof loader>();
     const [expandedModule, setExpandedModule] = useState<number | null>(null);
+    const [activeSection, setActiveSection] = useState<'coaching' | 'disc'>('coaching');
 
     const quizProgressEntries = Array.isArray(userProgress?.quizProgress) ? userProgress.quizProgress : [];
     const completedCount = quizProgressEntries.filter((entry: any) => entry.completed).length;
@@ -70,6 +91,21 @@ export default function UserQuizDetail() {
         )
         : 0;
     const completionPercentage = Math.round((completedCount / totalQuizzes) * 100);
+
+    const completedModuleScores = useMemo(() => (
+        quizProgressEntries
+            .filter((entry: any) => entry.completed)
+            .map((entry: any) => ({
+                name: entry.quizName || 'Module de coaching',
+                score: Math.round(entry.percentage ?? (entry.totalQuestions > 0 ? (entry.score / entry.totalQuestions) * 100 : 0)),
+            }))
+            .sort((a: any, b: any) => b.score - a.score)
+    ), [quizProgressEntries]);
+
+    const strongestModule = completedModuleScores[0] || null;
+    const weakestModule = completedModuleScores[completedModuleScores.length - 1] || null;
+    const discKey = getDiscKey(personalityTest?.dominantColor);
+    const discDetails = discKey ? DISC_DETAILS[discKey] : null;
 
     const quizModulesById = useMemo(() => {
         const map = new Map<string, any>();
@@ -239,10 +275,27 @@ export default function UserQuizDetail() {
                 </div>
             </div>
 
+            <div className="mb-8 flex flex-wrap gap-3 rounded-2xl border border-gray-200 bg-white p-2 shadow-sm">
+                <button
+                    type="button"
+                    onClick={() => setActiveSection('coaching')}
+                    className={`rounded-xl px-5 py-3 text-sm font-bold transition-colors ${activeSection === 'coaching' ? 'bg-blue-600 text-white shadow-sm' : 'text-gray-600 hover:bg-blue-50 hover:text-blue-700'}`}
+                >
+                    📋 7P Coaching
+                </button>
+                <button
+                    type="button"
+                    onClick={() => setActiveSection('disc')}
+                    className={`rounded-xl px-5 py-3 text-sm font-bold transition-colors ${activeSection === 'disc' ? 'bg-violet-600 text-white shadow-sm' : 'text-gray-600 hover:bg-violet-50 hover:text-violet-700'}`}
+                >
+                    🎭 DISC Profile
+                </button>
+            </div>
+
             {/* Main Content Grid */}
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
                 {/* Left Column: Progress Summary */}
-                <div className="lg:col-span-1 space-y-6">
+                {activeSection === 'coaching' && <div className="lg:col-span-1 space-y-6">
                     <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
                         <h2 className="text-lg font-bold text-gray-900 mb-6 font-inter">Résumé de Progression</h2>
 
@@ -283,10 +336,36 @@ export default function UserQuizDetail() {
                             </div>
                         </div>
                     </div>
-                </div>
+
+                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-1">
+                        <div className="rounded-2xl border border-green-100 bg-green-50 p-5">
+                            <p className="text-xs font-bold uppercase tracking-wider text-green-700">Point fort</p>
+                            {strongestModule ? (
+                                <>
+                                    <p className="mt-2 font-bold text-green-900">{strongestModule.name}</p>
+                                    <p className="mt-1 text-sm font-semibold text-green-700">Score : {strongestModule.score}%</p>
+                                </>
+                            ) : (
+                                <p className="mt-2 text-sm italic text-green-800">Aucun module terminé</p>
+                            )}
+                        </div>
+                        <div className="rounded-2xl border border-red-100 bg-red-50 p-5">
+                            <p className="text-xs font-bold uppercase tracking-wider text-red-700">Point faible</p>
+                            {weakestModule ? (
+                                <>
+                                    <p className="mt-2 font-bold text-red-900">{weakestModule.name}</p>
+                                    <p className="mt-1 text-sm font-semibold text-red-700">Score : {weakestModule.score}%</p>
+                                </>
+                            ) : (
+                                <p className="mt-2 text-sm italic text-red-800">Aucun module terminé</p>
+                            )}
+                        </div>
+                    </div>
+                </div>}
 
                 {/* Right Column: Quiz List */}
-                <div className="lg:col-span-2 space-y-4">
+                <div className={`${activeSection === 'disc' ? 'lg:col-span-3' : 'lg:col-span-2'} space-y-4`}>
+                    {activeSection === 'coaching' && <>
                     <h2 className="text-xl font-bold text-gray-900 mb-4 px-2 font-inter">Modules de Coaching</h2>
 
                     {(!userProgress || !userProgress.quizProgress || userProgress.quizProgress.length === 0) ? (
@@ -368,6 +447,58 @@ export default function UserQuizDetail() {
                                 )}
                             </div>
                         ))
+                    )}
+                    </>}
+
+                    {activeSection === 'disc' && discDetails && personalityTest?.completed && (
+                        <div className="mt-8 rounded-2xl border border-gray-200 bg-white p-6 shadow-sm space-y-6">
+                            <div className="border-b border-gray-100 pb-4">
+                                <h2 className="text-xl font-bold text-gray-900">Profil DISC &amp; recommandations</h2>
+                                <p className="mt-1 text-sm text-gray-500">{discDetails.title}</p>
+                            </div>
+
+                            <div>
+                                <h3 className="mb-2 text-xs font-semibold uppercase text-gray-500">Overview</h3>
+                                <p className="text-sm text-gray-700">{discDetails.description}</p>
+                            </div>
+
+                            <div>
+                                <h3 className="mb-2 text-xs font-semibold uppercase text-gray-500">Main Traits (Traits principaux)</h3>
+                                <div className="flex flex-wrap gap-2">
+                                    {discProfilesFr[discKey!].traits.map((trait: string) => (
+                                        <span key={trait} className="rounded-lg border border-purple-200 bg-purple-50 px-3 py-1 text-xs font-medium text-purple-700">✦ {trait}</span>
+                                    ))}
+                                </div>
+                            </div>
+
+                            <div className="grid grid-cols-1 gap-4 border-t border-gray-100 pt-4 md:grid-cols-2">
+                                <div>
+                                    <h3 className="mb-2 flex items-center gap-1 text-xs font-semibold uppercase text-green-700">💪 Strengths (Points forts)</h3>
+                                    <div className="space-y-1.5">
+                                        {discDetails.strengths.map((item) => <div key={item} className="rounded-lg border border-green-100 bg-green-50/70 p-2 text-xs text-gray-700">✓ {item}</div>)}
+                                    </div>
+                                </div>
+                                <div>
+                                    <h3 className="mb-2 flex items-center gap-1 text-xs font-semibold uppercase text-amber-700">🎯 Effort Points (Axes d'amélioration)</h3>
+                                    <div className="space-y-1.5">
+                                        {discDetails.efforts.map((item) => <div key={item} className="rounded-lg border border-amber-100 bg-amber-50/70 p-2 text-xs text-gray-700">▲ {item}</div>)}
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div className="border-t border-gray-100 pt-4">
+                                <h3 className="mb-2 flex items-center gap-1 text-xs font-semibold uppercase text-blue-700">🚀 Actionable Recommendations</h3>
+                                <div className="flex flex-wrap gap-2">
+                                    {discDetails.recommendations.map((item) => <span key={item} className="rounded-lg border border-blue-200 bg-blue-50 px-3 py-1.5 text-xs font-medium text-blue-700">💡 {item}</span>)}
+                                </div>
+                            </div>
+                        </div>
+                    )}
+                    {activeSection === 'disc' && !discDetails && (
+                        <div className="rounded-2xl border-2 border-dashed border-gray-200 bg-white p-12 text-center">
+                            <h2 className="text-lg font-bold text-gray-900">DISC non complété</h2>
+                            <p className="mt-1 text-sm text-gray-500">Cet utilisateur n'a pas encore terminé son test DISC.</p>
+                        </div>
                     )}
                 </div>
             </div>

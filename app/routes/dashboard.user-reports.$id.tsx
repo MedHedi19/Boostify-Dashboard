@@ -15,7 +15,7 @@ const EMPOWERING_PRICE = '69 DT';
 
 export async function loader({ params }: Route.LoaderArgs) {
   await connectDB();
-  const user = await User.findById(params.id).select('_id firstName lastName email phone profilePhoto createdAt certificatePaid certificatePaidAt certificatePaidNote empoweringPaid empoweringPaidAt empoweringPaidNote').lean();
+  const user = await User.findById(params.id).select('_id firstName lastName email phone profilePhoto createdAt certificatePaid certificatePaidAt certificatePaidNote empoweringPaid empoweringPaidAt empoweringPaidNote hasGuideShown domaine speciality domainCode specialtyId catalogVersion guideSituation guideObjective guideChallenge guideTimeInvestment').lean();
   if (!user) throw new Response('User not found', { status: 404 });
 
   const [disc, coaching, challenge, vark, empowering] = await Promise.all([
@@ -36,6 +36,16 @@ export async function loader({ params }: Route.LoaderArgs) {
       empoweringPaid: (user as any).empoweringPaid ?? false,
       empoweringPaidAt: (user as any).empoweringPaidAt ?? null,
       empoweringPaidNote: (user as any).empoweringPaidNote ?? null,
+      hasGuideShown: (user as any).hasGuideShown ?? false,
+      domaine: (user as any).domaine ?? null,
+      speciality: (user as any).speciality ?? null,
+      domainCode: (user as any).domainCode ?? null,
+      specialtyId: (user as any).specialtyId ?? null,
+      catalogVersion: (user as any).catalogVersion ?? null,
+      guideSituation: (user as any).guideSituation ?? null,
+      guideObjective: (user as any).guideObjective ?? null,
+      guideChallenge: (user as any).guideChallenge ?? null,
+      guideTimeInvestment: (user as any).guideTimeInvestment ?? null,
     },
     disc: disc ? {
       completed: disc.completed, dominantColor: disc.dominantColor || null,
@@ -63,6 +73,12 @@ export async function loader({ params }: Route.LoaderArgs) {
 const colorNames: Record<string, string> = { R: 'Red (D)', J: 'Yellow (I)', Y: 'Yellow (I)', V: 'Green (S)', G: 'Green (S)', B: 'Blue (C)' };
 const colorBar: Record<string, string> = { R: 'bg-red-500', J: 'bg-yellow-400', Y: 'bg-yellow-400', V: 'bg-green-500', G: 'bg-green-500', B: 'bg-blue-500' };
 const styleNames: Record<string, string> = { V: 'Visual', A: 'Auditory', R: 'Reading / Writing', K: 'Kinesthetic' };
+const guideLabels: Record<string, string> = {
+  student: 'Student', graduate: 'Recent graduate / job seeker', career_change: 'Career transition', junior: 'Junior professional', senior: 'Senior professional',
+  internship: 'Find an internship', job: 'Find a job', soft_skills: 'Improve soft skills',
+  self_knowledge: 'Lack of self-knowledge', confidence: 'Lack of confidence', communication: 'Difficult communication', interview: 'Difficult interviews',
+  '10min': '10 minutes / day', '30min': '30 minutes / day', '1h': '1 hour / day',
+};
 const styleIcons: Record<string, string> = { V: '👁️', A: '🔊', R: '📖', K: '🏃' };
 const localDate = (value?: string | Date | null) => value ? new Date(value).toLocaleDateString() : '—';
 const localized = (value: any) => typeof value === 'string' ? value : value?.en || value?.fr || value?.ar || '—';
@@ -166,10 +182,12 @@ function UserReport({ report }: { report: ReturnType<typeof useLoaderData<typeof
   };
 
   const tabs = [
+    { id: 'guide', icon: '🧭', label: 'Guide', detail: report.user.hasGuideShown ? 'Completed' : 'Not completed' },
     { id: 'disc', icon: '🎭', label: 'DISC', detail: disc?.completed ? 'Completed' : 'No result' },
     { id: 'coaching', icon: '📝', label: 'Coaching (7P)', detail: `${coaching.length} ${coaching.length === 1 ? 'quiz' : 'quizzes'}` },
     { id: 'vark', icon: '👁️', label: 'VARK', detail: vark?.completed ? 'Completed' : 'No result' },
     { id: 'challenge', icon: '🏆', label: '21-Day Challenge', detail: `${completedDays}/21 days` },
+    { id: 'payment', icon: '💳', label: 'Payment', detail: `${certPaid ? 'Certificate paid' : 'Certificate unpaid'} · ${empPaid ? 'Empowering paid' : 'Empowering unpaid'}` },
   ];
 
   return <div className="space-y-6">
@@ -186,6 +204,19 @@ function UserReport({ report }: { report: ReturnType<typeof useLoaderData<typeof
     </nav>
 
     <div id="report-panel" role="tabpanel" aria-labelledby={`tab-${activeTab}`} className="space-y-6">
+    {activeTab === 'guide' && <>
+    <Section title="Onboarding Guide" subtitle={report.user.hasGuideShown ? 'Answers provided by the user during onboarding' : 'The user has not completed the Guide'}>
+      {!report.user.hasGuideShown && !report.user.guideSituation && !report.user.guideObjective && !report.user.guideChallenge && !report.user.guideTimeInvestment && !report.user.domainCode && report.user.domaine === null ? (
+        <p className="text-gray-500">No Guide answers recorded.</p>
+      ) : <div className="grid gap-4 sm:grid-cols-2">
+        <div className="rounded-lg border border-blue-100 bg-blue-50 p-4"><p className="text-xs font-semibold uppercase tracking-wide text-blue-700">Current situation</p><p className="mt-1 font-semibold text-gray-900">{guideLabels[report.user.guideSituation || ''] || 'Not answered'}</p></div>
+        <div className="rounded-lg border border-green-100 bg-green-50 p-4"><p className="text-xs font-semibold uppercase tracking-wide text-green-700">Main objective</p><p className="mt-1 font-semibold text-gray-900">{guideLabels[report.user.guideObjective || ''] || 'Not answered'}</p></div>
+        <div className="rounded-lg border border-amber-100 bg-amber-50 p-4"><p className="text-xs font-semibold uppercase tracking-wide text-amber-700">Biggest challenge</p><p className="mt-1 font-semibold text-gray-900">{guideLabels[report.user.guideChallenge || ''] || 'Not answered'}</p></div>
+        <div className="rounded-lg border border-purple-100 bg-purple-50 p-4"><p className="text-xs font-semibold uppercase tracking-wide text-purple-700">Daily time investment</p><p className="mt-1 font-semibold text-gray-900">{guideLabels[report.user.guideTimeInvestment || ''] || 'Not answered'}</p></div>
+      </div>}
+    </Section>
+    </>}
+
     {activeTab === 'disc' && <>
     <Section title="DISC Personality Test" subtitle={disc?.completed ? `Completed ${localDate(disc.completedAt)}` : 'Not completed'}>
       {!disc ? <p className="text-gray-500">No DISC result recorded.</p> : <div className="space-y-4">
@@ -227,6 +258,7 @@ function UserReport({ report }: { report: ReturnType<typeof useLoaderData<typeof
     </div>
 
     {/* ── Certificate Payment Section ───────────────────────────────────── */}
+    {activeTab === 'payment' && <>
     <section id="certificate-payment" className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
       <div className="mb-5 border-b border-gray-100 pb-4 flex items-center justify-between flex-wrap gap-3">
         <div>
@@ -328,6 +360,8 @@ function UserReport({ report }: { report: ReturnType<typeof useLoaderData<typeof
     </section>
 
     {/* ── Empowering Payment Confirmation Modal ─────────────────────────── */}
+    </>}
+
     {showEmpPaymentModal && (
       <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
         <div className="w-full max-w-md rounded-2xl bg-white p-8 shadow-2xl">

@@ -70,6 +70,26 @@ function MetricCard({
   );
 }
 
+function AnalyticsSectionHeader({
+  eyebrow,
+  title,
+  description,
+}: {
+  eyebrow: string;
+  title: string;
+  description: string;
+}) {
+  return (
+    <div className="flex items-start gap-3 border-l-4 border-indigo-500 pl-4">
+      <div>
+        <p className="text-xs font-bold uppercase tracking-[0.18em] text-indigo-600">{eyebrow}</p>
+        <h2 className="mt-1 text-2xl font-bold tracking-tight text-gray-950">{title}</h2>
+        <p className="mt-1 text-sm text-gray-500">{description}</p>
+      </div>
+    </div>
+  );
+}
+
 function DailyBarChart({ daily }: { daily: DailySignupPoint[] }) {
   const maxVal = Math.max(...daily.map((d) => d.registrations), 1);
 
@@ -167,6 +187,61 @@ function UserMetricInteraction({
         </div>
       )}
     </div>
+  );
+}
+
+const guideChartColors = ["#4f46e5", "#10b981", "#f59e0b", "#ec4899", "#06b6d4", "#8b5cf6"];
+
+function GuideDistributionChart({
+  title,
+  items,
+}: {
+  title: string;
+  items: Array<{ key: string; label: string; count: number; users: ActiveUserSummary[] }>;
+}) {
+  const total = items.reduce((sum, item) => sum + item.count, 0);
+  const max = Math.max(...items.map((item) => item.count), 1);
+  let cursor = 0;
+  const segments = items.map((item, index) => {
+    const start = cursor;
+    cursor += total ? (item.count / total) * 100 : 0;
+    return `${guideChartColors[index % guideChartColors.length]} ${start}% ${cursor}%`;
+  });
+
+  return (
+    <section className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
+      <div className="mb-4">
+        <h3 className="text-base font-semibold text-gray-900">{title}</h3>
+        <p className="mt-1 text-xs text-gray-500">Hover or click a category to see its users</p>
+      </div>
+      {!items.length ? <p className="rounded-xl border border-dashed border-gray-200 p-8 text-center text-sm text-gray-500">No Guide answers recorded yet.</p> : (
+        <div className="grid grid-cols-[1fr_130px] items-center gap-5">
+          <div className="flex h-48 items-end justify-around gap-2 border-b border-gray-200 px-1">
+            {items.map((item, index) => (
+              <UserMetricInteraction key={item.key} label={item.label} count={item.count} users={item.users}>
+                <div className="flex h-full min-w-0 flex-1 flex-col items-center justify-end gap-2 px-1">
+                  <span className="text-xs font-bold text-gray-700">{item.count}</span>
+                  <div className="w-full max-w-12 rounded-t-lg transition-opacity hover:opacity-80" style={{ height: `${Math.max(item.count ? 8 : 2, (item.count / max) * 100)}%`, backgroundColor: guideChartColors[index % guideChartColors.length] }} />
+                  <span className="w-full truncate text-center text-[10px] text-gray-600" title={item.label}>{item.label}</span>
+                </div>
+              </UserMetricInteraction>
+            ))}
+          </div>
+          <div className="space-y-3">
+            <div className="mx-auto h-28 w-28 rounded-full" style={{ background: `conic-gradient(${segments.join(", ")})` }} aria-label={`${title} pie chart`} />
+            {items.map((item, index) => (
+              <UserMetricInteraction key={`legend-${item.key}`} label={item.label} count={item.count} users={item.users}>
+                <div className="flex items-center gap-2 text-xs text-gray-700">
+                  <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ backgroundColor: guideChartColors[index % guideChartColors.length] }} />
+                  <span className="truncate" title={item.label}>{item.label}</span>
+                  <span className="ml-auto font-semibold">{total ? pct(item.count, total) : 0}%</span>
+                </div>
+              </UserMetricInteraction>
+            ))}
+          </div>
+        </div>
+      )}
+    </section>
   );
 }
 
@@ -641,6 +716,13 @@ export default function Analytics() {
     { key: "K", label: "Kinesthetic", count: analytics.distributions.vark.K, bar: "bg-emerald-500", users: analytics.distributions.varkUsers.K },
   ];
 
+  const guideCharts = [
+    { title: "Guide — Current situation", items: analytics.distributions.guide.situation },
+    { title: "Guide — Main objective", items: analytics.distributions.guide.objective },
+    { title: "Guide — Biggest challenge", items: analytics.distributions.guide.challenge },
+    { title: "Guide — Daily time investment", items: analytics.distributions.guide.timeInvestment },
+  ];
+
   const appleStatusLabel =
     analytics.apple.status === "connected"
       ? "Connected"
@@ -651,7 +733,7 @@ export default function Analytics() {
           : "Not connected";
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-10 pb-8">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="text-3xl font-bold text-gray-900">Analytics Dashboard</h1>
@@ -668,6 +750,8 @@ export default function Analytics() {
           </span>
         </div>
       </div>
+
+      <AnalyticsSectionHeader eyebrow="Overview" title="Platform at a glance" description="The most important numbers for your Boostify Skills community." />
 
       {/* Primary KPI Row */}
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
@@ -717,6 +801,8 @@ export default function Analytics() {
           badge="Live Payments"
         />
       </div>
+
+      <AnalyticsSectionHeader eyebrow="Growth & activity" title="How the platform is moving" description="Track registrations, active users, and retention over time." />
 
       {/* Growth Charts */}
       <section className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
@@ -772,6 +858,8 @@ export default function Analytics() {
         </section>
       </div>
 
+      <AnalyticsSectionHeader eyebrow="Program progress" title="Learning journey performance" description="See where users start, continue, and complete each experience." />
+
       <section className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
         <h2 className="text-lg font-semibold text-gray-900">Completion-Rate Comparison</h2>
         <p className="mt-1 text-sm text-gray-500">Started users compared with users who completed each program</p>
@@ -783,6 +871,8 @@ export default function Analytics() {
           </div>
         </div>
       </section>
+
+      <AnalyticsSectionHeader eyebrow="Journey & assessments" title="User journey and assessment profiles" description="Explore conversion stages, DISC/VARK results, and account readiness." />
 
       {/* Funnel + Distributions */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
@@ -907,6 +997,19 @@ export default function Analytics() {
         </div>
       </div>
 
+      <AnalyticsSectionHeader eyebrow="Onboarding insights" title="Guide answers" description="Understand users’ situation, goals, challenges, and available daily time." />
+
+      <section>
+        <div className="mb-4">
+          <p className="text-sm text-gray-500">Distribution of onboarding answers across users. Hover or click any category to inspect its users.</p>
+        </div>
+        <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
+          {guideCharts.map((chart) => <GuideDistributionChart key={chart.title} title={chart.title} items={chart.items} />)}
+        </div>
+      </section>
+
+      <AnalyticsSectionHeader eyebrow="Audience" title="Target domains and specialties" description="See what professional directions users are choosing." />
+
       {/* Top Domains & Specialties */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <RankedList
@@ -920,6 +1023,8 @@ export default function Analytics() {
           emptyLabel="No target specialty selections recorded yet."
         />
       </div>
+
+      <AnalyticsSectionHeader eyebrow="Revenue & acquisition" title="Store performance" description="Monitor app-store acquisition and platform revenue." />
 
       {/* Store Acquisition & Performance (Apple App Store & Google Play Console) */}
       <section className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm space-y-6">

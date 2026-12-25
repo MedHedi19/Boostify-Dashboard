@@ -14,7 +14,7 @@ export async function loader({ request }: { request: Request }) {
   const requestUrl = new URL(request.url);
   const backendUrl = process.env.BACKEND_API_URL || 'https://api.juniorscv.com';
   const apiUrl = new URL('/partner/empowering-users', backendUrl);
-  for (const key of ['page', 'limit', 'search', 'scope', 'completedMin', 'completedMax', 'certificatePaid', 'empoweringPaid']) {
+  for (const key of ['page', 'limit', 'search', 'scope', 'completedMin', 'completedMax', 'coachingMin', 'coachingMax', 'discColor', 'discStatus', 'certificatePaid', 'empoweringPaid']) {
     const value = requestUrl.searchParams.get(key);
     if (value) apiUrl.searchParams.set(key, value);
   }
@@ -31,6 +31,8 @@ export default function UserReports() {
   const users = loaderData?.users || [];
   const [search, setSearch] = useState(loaderData?.filters?.search || '');
   const [completionFilter, setCompletionFilter] = useState(loaderData?.filters?.completedMin?.toString() || '');
+  const [coachingFilter, setCoachingFilter] = useState(loaderData?.filters?.coachingMin === 85 ? 'expert' : loaderData?.filters?.coachingMin === 70 ? 'advanced' : loaderData?.filters?.coachingMin === 50 ? 'intermediate' : loaderData?.filters?.coachingMax === 49 ? 'beginner' : '');
+  const [discFilter, setDiscFilter] = useState(loaderData?.filters?.discStatus === 'not_completed' ? 'not_completed' : loaderData?.filters?.discColor || '');
   const [certificateFilter, setCertificateFilter] = useState(loaderData?.filters?.certificatePaid || '');
   const [empoweringFilter, setEmpoweringFilter] = useState(loaderData?.filters?.empoweringPaid || '');
   const [page, setPage] = useState(loaderData?.pagination?.page || 1);
@@ -40,6 +42,12 @@ export default function UserReports() {
     const params = new URLSearchParams({ page: String(nextPage), limit: String(pageSize) });
     if (search.trim()) params.set('search', search.trim());
     if (completionFilter) params.set('completedMin', completionFilter);
+    if (coachingFilter === 'expert') params.set('coachingMin', '85');
+    if (coachingFilter === 'advanced') { params.set('coachingMin', '70'); params.set('coachingMax', '84'); }
+    if (coachingFilter === 'intermediate') { params.set('coachingMin', '50'); params.set('coachingMax', '69'); }
+    if (coachingFilter === 'beginner') params.set('coachingMax', '49');
+    if (discFilter === 'not_completed') params.set('discStatus', 'not_completed');
+    if (['R', 'J', 'V', 'B'].includes(discFilter)) params.set('discColor', discFilter);
     if (certificateFilter) params.set('certificatePaid', certificateFilter);
     if (empoweringFilter) params.set('empoweringPaid', empoweringFilter);
     return params;
@@ -55,7 +63,7 @@ export default function UserReports() {
       navigate(`/dashboard/user-reports?${buildQuery(1).toString()}`, { replace: true });
     }, 350);
     return () => window.clearTimeout(timer);
-  }, [search, completionFilter, certificateFilter, empoweringFilter]);
+  }, [search, completionFilter, coachingFilter, discFilter, certificateFilter, empoweringFilter]);
 
   return (
     <div className="space-y-6">
@@ -94,6 +102,21 @@ export default function UserReports() {
             <option value="10">At least 10 challenges</option>
             <option value="21">21 challenges completed</option>
           </select>
+          <select value={coachingFilter} onChange={(event) => setCoachingFilter(event.target.value)} className="rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm">
+            <option value="">All coaching levels</option>
+            <option value="expert">Expert (85–100%)</option>
+            <option value="advanced">Advanced (70–84%)</option>
+            <option value="intermediate">Intermediate (50–69%)</option>
+            <option value="beginner">Beginner (0–49%)</option>
+          </select>
+          <select value={discFilter} onChange={(event) => setDiscFilter(event.target.value)} className="rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm">
+            <option value="">All DISC results</option>
+            <option value="not_completed">DISC not completed</option>
+            <option value="R">Rouge (D)</option>
+            <option value="J">Jaune (I)</option>
+            <option value="V">Vert (S)</option>
+            <option value="B">Bleu (C)</option>
+          </select>
           <select value={certificateFilter} onChange={(event) => setCertificateFilter(event.target.value)} className="rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm">
             <option value="">All certificate payments</option>
             <option value="paid">Certificate paid</option>
@@ -104,7 +127,7 @@ export default function UserReports() {
             <option value="paid">Empowering paid</option>
             <option value="unpaid">Empowering not paid</option>
           </select>
-          <button type="button" onClick={() => { setSearch(''); setCompletionFilter(''); setCertificateFilter(''); setEmpoweringFilter(''); setPage(1); navigate('/dashboard/user-reports?page=1&limit=10', { replace: true }); }} className="rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50">Reset</button>
+          <button type="button" onClick={() => { setSearch(''); setCompletionFilter(''); setCoachingFilter(''); setDiscFilter(''); setCertificateFilter(''); setEmpoweringFilter(''); setPage(1); navigate('/dashboard/user-reports?page=1&limit=10', { replace: true }); }} className="rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50">Reset</button>
         </div>
       </div>
 

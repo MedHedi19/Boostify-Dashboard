@@ -59,7 +59,17 @@ export default function QuizzesManagement() {
   const nonValidatedUsers = usersList.filter((u: any) => (u.globalScore || 0) < 85);
   const [selectedBox, setSelectedBox] = useState<'none' | 'all' | 'validated' | 'nonValidated'>(loaderData?.filters?.scope === 'validated' ? 'validated' : loaderData?.filters?.scope === 'nonValidated' ? 'nonValidated' : 'none');
   const [userSearch, setUserSearch] = useState(loaderData?.filters?.search || '');
-  const [ratingFilter, setRatingFilter] = useState(loaderData?.filters?.ratingMin === 70 ? '70_plus' : loaderData?.filters?.ratingMin === 30 ? '30_69' : loaderData?.filters?.ratingMax === 29 ? 'under_30' : '');
+  const [ratingFilter, setRatingFilter] = useState(
+    loaderData?.filters?.ratingMin === 85
+      ? 'expert'
+      : loaderData?.filters?.ratingMin === 70
+        ? 'advanced'
+        : loaderData?.filters?.ratingMin === 50
+          ? 'intermediate'
+          : loaderData?.filters?.ratingMax === 49
+            ? 'beginner'
+            : '',
+  );
   const [completionFilter, setCompletionFilter] = useState(loaderData?.filters?.completedMin === 7 ? '7_completed' : loaderData?.filters?.completedMin === 5 ? '5_plus' : loaderData?.filters?.completedMin === 1 ? '1_plus' : '');
   const [page, setPage] = useState(loaderData?.pagination?.page || 1);
   const pageSize = 12;
@@ -81,9 +91,10 @@ export default function QuizzesManagement() {
     params.set('limit', String(pageSize));
     if (userSearch.trim()) params.set('search', userSearch.trim());
     if (selectedBox !== 'none' && selectedBox !== 'all') params.set('scope', selectedBox);
-    if (ratingFilter === '70_plus') params.set('ratingMin', '70');
-    if (ratingFilter === '30_69') { params.set('ratingMin', '30'); params.set('ratingMax', '69'); }
-    if (ratingFilter === 'under_30') params.set('ratingMax', '29');
+    if (ratingFilter === 'expert') params.set('ratingMin', '85');
+    if (ratingFilter === 'advanced') { params.set('ratingMin', '70'); params.set('ratingMax', '84'); }
+    if (ratingFilter === 'intermediate') { params.set('ratingMin', '50'); params.set('ratingMax', '69'); }
+    if (ratingFilter === 'beginner') params.set('ratingMax', '49');
     if (completionFilter === '1_plus') params.set('completedMin', '1');
     if (completionFilter === '5_plus') params.set('completedMin', '5');
     if (completionFilter === '7_completed') params.set('completedMin', '7');
@@ -276,10 +287,11 @@ export default function QuizzesManagement() {
                   className="px-3 py-2 border border-gray-200 rounded-md shadow-sm w-64"
                 />
                 <select value={ratingFilter} onChange={(e) => setRatingFilter(e.target.value)} className="rounded-md border border-gray-200 bg-white px-3 py-2 text-sm shadow-sm">
-                  <option value="">All ratings</option>
-                  <option value="70_plus">70% and above</option>
-                  <option value="30_69">30% – 69%</option>
-                  <option value="under_30">Under 30%</option>
+                  <option value="">All levels</option>
+                  <option value="expert">Expert (85–100%)</option>
+                  <option value="advanced">Advanced (70–84%)</option>
+                  <option value="intermediate">Intermediate (50–69%)</option>
+                  <option value="beginner">Beginner (0–49%)</option>
                 </select>
                 <select value={completionFilter} onChange={(e) => setCompletionFilter(e.target.value)} className="rounded-md border border-gray-200 bg-white px-3 py-2 text-sm shadow-sm">
                   <option value="">All progress</option>
@@ -418,10 +430,11 @@ export default function QuizzesManagement() {
                   className="px-3 py-2 border border-gray-200 rounded-md shadow-sm w-64"
                 />
                 <select value={ratingFilter} onChange={(e) => setRatingFilter(e.target.value)} className="rounded-md border border-gray-200 bg-white px-3 py-2 text-sm shadow-sm">
-                  <option value="">All ratings</option>
-                  <option value="70_plus">70% and above</option>
-                  <option value="30_69">30% – 69%</option>
-                  <option value="under_30">Under 30%</option>
+                  <option value="">All levels</option>
+                  <option value="expert">Expert (85–100%)</option>
+                  <option value="advanced">Advanced (70–84%)</option>
+                  <option value="intermediate">Intermediate (50–69%)</option>
+                  <option value="beginner">Beginner (0–49%)</option>
                 </select>
                 <select value={completionFilter} onChange={(e) => setCompletionFilter(e.target.value)} className="rounded-md border border-gray-200 bg-white px-3 py-2 text-sm shadow-sm">
                   <option value="">All progress</option>

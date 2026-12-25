@@ -56,7 +56,7 @@ export default function CertificatesManagement() {
   const nonValidatedUsers = usersList.filter((u: any) => (u.completedChallenges || 0) < 21);
   const [selectedBox, setSelectedBox] = useState<'none' | 'all' | 'certified' | 'inProgress'>(loaderData?.filters?.scope === 'certified' ? 'certified' : loaderData?.filters?.scope === 'inProgress' ? 'inProgress' : 'none');
   const [userSearch, setUserSearch] = useState(loaderData?.filters?.search || '');
-  const [completionFilter, setCompletionFilter] = useState(loaderData?.filters?.completedMin === 21 ? '21_completed' : loaderData?.filters?.completedMin === 10 ? '10_plus' : loaderData?.filters?.completedMin === 5 ? '5_plus' : loaderData?.filters?.completedMin === 1 ? '1_plus' : '');
+  const [completionFilter, setCompletionFilter] = useState(loaderData?.filters?.completedMax === 0 ? 'none_started' : loaderData?.filters?.completedMin === 21 ? '21_completed' : loaderData?.filters?.completedMin === 10 ? '10_plus' : loaderData?.filters?.completedMin === 5 ? '5_plus' : loaderData?.filters?.completedMin === 1 ? '1_plus' : '');
   const [page, setPage] = useState(loaderData?.pagination?.page || 1);
   const pageSize = 12;
   const totalUsers = loaderData?.summary?.total ?? loaderData?.totalUsers ?? 0;
@@ -77,6 +77,7 @@ export default function CertificatesManagement() {
     if (completionFilter === '5_plus') params.set('completedMin', '5');
     if (completionFilter === '10_plus') params.set('completedMin', '10');
     if (completionFilter === '21_completed') params.set('completedMin', '21');
+    if (completionFilter === 'none_started') params.set('completedMax', '0');
     return params;
   };
 
@@ -177,6 +178,7 @@ export default function CertificatesManagement() {
                 />
                 <select value={completionFilter} onChange={(e) => setCompletionFilter(e.target.value)} className="rounded-md border border-gray-200 bg-white px-3 py-2 text-sm shadow-sm">
                   <option value="">Tous les progrès</option>
+                  <option value="none_started">Aucun jour commencé</option>
                   <option value="1_plus">Au moins 1 jour</option>
                   <option value="5_plus">Au moins 5 jours</option>
                   <option value="10_plus">Au moins 10 jours</option>
@@ -311,6 +313,7 @@ export default function CertificatesManagement() {
                 />
                 <select value={completionFilter} onChange={(e) => setCompletionFilter(e.target.value)} className="rounded-md border border-gray-200 bg-white px-3 py-2 text-sm shadow-sm">
                   <option value="">Tous les progrès</option>
+                  <option value="none_started">Aucun jour commencé</option>
                   <option value="1_plus">Au moins 1 jour</option>
                   <option value="5_plus">Au moins 5 jours</option>
                   <option value="10_plus">Au moins 10 jours</option>

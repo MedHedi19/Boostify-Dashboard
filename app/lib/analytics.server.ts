@@ -58,6 +58,13 @@ export type RankedCatalogItem = {
   users?: ActiveUserSummary[];
 };
 
+export type GuideDistributionItem = {
+  key: string;
+  label: string;
+  count: number;
+  users: ActiveUserSummary[];
+};
+
 export type AppleDailyPoint = {
   date: string;
   firstTimeDownloads: number;
@@ -189,6 +196,12 @@ export type AnalyticsData = {
     vark: { V: number; A: number; R: number; K: number };
     discUsers: { R: ActiveUserSummary[]; J: ActiveUserSummary[]; B: ActiveUserSummary[]; V: ActiveUserSummary[] };
     varkUsers: { V: ActiveUserSummary[]; A: ActiveUserSummary[]; R: ActiveUserSummary[]; K: ActiveUserSummary[] };
+    guide: {
+      situation: GuideDistributionItem[];
+      objective: GuideDistributionItem[];
+      challenge: GuideDistributionItem[];
+      timeInvestment: GuideDistributionItem[];
+    };
     catalog: { catalog2030: number; legacy: number; unselected: number };
   };
 
@@ -303,7 +316,7 @@ export async function getAdminAnalytics(): Promise<AnalyticsData> {
   ] = await Promise.all([
     User.find()
       .select(
-        "firstName lastName email profilePhoto createdAt updatedAt phone password socialAuth hasGuideShown domaine speciality domainCode specialtyId catalogVersion certificatePaid empoweringPaid certificateSentCount"
+        "firstName lastName email profilePhoto createdAt updatedAt phone password socialAuth hasGuideShown domaine speciality domainCode specialtyId catalogVersion guideSituation guideObjective guideChallenge guideTimeInvestment certificatePaid empoweringPaid certificateSentCount"
       )
       .lean(),
     PersonalityTest.find()
@@ -344,6 +357,28 @@ export async function getAdminAnalytics(): Promise<AnalyticsData> {
 
   const domainGroups = new Map<string, RankedCatalogItem & { userIds: string[] }>();
   const specialtyGroups = new Map<string, RankedCatalogItem & { userIds: string[] }>();
+  const guideLabels = {
+    situation: { student: "Student", graduate: "Recent graduate / job seeker", career_change: "Career transition", junior: "Junior professional", senior: "Senior professional" },
+    objective: { internship: "Find an internship", job: "Find a job", soft_skills: "Improve soft skills", career_change: "Change careers" },
+    challenge: { self_knowledge: "Lack of self-knowledge", confidence: "Lack of confidence", communication: "Difficult communication", interview: "Difficult interviews" },
+    timeInvestment: { "10min": "10 minutes / day", "30min": "30 minutes / day", "1h": "1 hour / day" },
+  } as const;
+  const guideGroups = {
+    situation: new Map<string, { key: string; label: string; count: number; userIds: string[] }>(),
+    objective: new Map<string, { key: string; label: string; count: number; userIds: string[] }>(),
+    challenge: new Map<string, { key: string; label: string; count: number; userIds: string[] }>(),
+    timeInvestment: new Map<string, { key: string; label: string; count: number; userIds: string[] }>(),
+  };
+
+  const recordGuideChoice = (kind: keyof typeof guideGroups, value: unknown, userId: unknown) => {
+    if (typeof value !== "string" || !value || !userId) return;
+    const labels = guideLabels[kind] as Record<string, string>;
+    const group = guideGroups[kind];
+    const item = group.get(value) || { key: value, label: labels[value] || value, count: 0, userIds: [] };
+    item.count += 1;
+    item.userIds.push(String(userId));
+    group.set(value, item);
+  };
 
   for (const user of users as any[]) {
     const createdAt = user.createdAt ? new Date(user.createdAt) : null;
@@ -370,6 +405,10 @@ export async function getAdminAnalytics(): Promise<AnalyticsData> {
     if (hasValidPhone(user.phone)) validPhoneUsers += 1;
 
     if (user.hasGuideShown) guideCompletedUsers += 1;
+    recordGuideChoice("situation", user.guideSituation, user._id);
+    recordGuideChoice("objective", user.guideObjective, user._id);
+    recordGuideChoice("challenge", user.guideChallenge, user._id);
+    recordGuideChoice("timeInvestment", user.guideTimeInvestment, user._id);
     if (user.certificatePaid) certificatePaidCount += 1;
     if (user.empoweringPaid) empoweringPaidCount += 1;
     certificatesSentCount += Number(user.certificateSentCount) || 0;
@@ -672,6 +711,11 @@ export async function getAdminAnalytics(): Promise<AnalyticsData> {
     }
   }
 
+  const guideDistribution = (group: Map<string, { key: string; label: string; count: number; userIds: string[] }>): GuideDistributionItem[] =>
+    [...group.values()]
+      .sort((a, b) => b.count - a.count || a.label.localeCompare(b.label))
+      .map((item) => ({ key: item.key, label: item.label, count: item.count, users: activeUserSummary(new Set(item.userIds)) }));
+
   return {
     totalUsers: users.length,
     signupsToday,
@@ -761,6 +805,12 @@ export async function getAdminAnalytics(): Promise<AnalyticsData> {
         A: activeUserSummary(varkUserIds.A),
         R: activeUserSummary(varkUserIds.R),
         K: activeUserSummary(varkUserIds.K),
+      },
+      guide: {
+        situation: guideDistribution(guideGroups.situation),
+        objective: guideDistribution(guideGroups.objective),
+        challenge: guideDistribution(guideGroups.challenge),
+        timeInvestment: guideDistribution(guideGroups.timeInvestment),
       },
       catalog: {
         catalog2030: catalog2030Users,

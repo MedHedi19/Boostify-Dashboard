@@ -30,6 +30,10 @@ export interface IUser extends Document {
   specialtyId?: string | null;
   catalogVersion?: string | null;
   hasGuideShown?: boolean;
+  guideSituation?: 'student' | 'graduate' | 'career_change' | 'junior' | 'senior' | null;
+  guideObjective?: 'internship' | 'job' | 'soft_skills' | 'career_change' | null;
+  guideChallenge?: 'self_knowledge' | 'confidence' | 'communication' | 'interview' | null;
+  guideTimeInvestment?: '10min' | '30min' | '1h' | null;
   payment?: {
     subscriptionType?: 'free' | 'premium';
     subscriptionStatus?: 'active' | 'expired' | 'cancelled' | 'trial';
@@ -157,6 +161,10 @@ const userSchema = new Schema<IUser>({
     type: Boolean,
     default: false,
   },
+  guideSituation: { type: String, default: null },
+  guideObjective: { type: String, default: null },
+  guideChallenge: { type: String, default: null },
+  guideTimeInvestment: { type: String, default: null },
   payment: {
     subscriptionType: {
       type: String,
